@@ -352,6 +352,31 @@
     white-space: nowrap;
     font-family: 'Vazirmatn', sans-serif;
   }
+
+  /* ==== استایل‌های مخصوص باکس High/Low بین دو تاریخ ==== */
+  .hl-range-result {
+    background: linear-gradient(135deg, #0b1220, #0f1a2e);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  .hl-range-result .hl-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .hl-range-result .hl-row:last-child { margin-bottom: 0; }
+  .hl-range-result .hl-label { color: var(--text-secondary); font-size: 0.9rem; }
+  .hl-range-result .hl-value { font-weight: 700; font-size: 1.1rem; }
+  .hl-range-result .hl-high { color: #f0c000; }
+  .hl-range-result .hl-low { color: #ef4444; }
+  .hl-range-result .hl-date { color: #64748b; font-size: 0.78rem; }
 </style>
 </head>
 <body>
@@ -613,6 +638,58 @@
       </div>
     </div>
 
+    <!-- ====== باکس جدید ۶: بزرگترین و کوچکترین عدد بین دو تاریخ ====== -->
+    <div class="card collapsible-card" data-section="6">
+      <div class="collapsible-header" onclick="toggleSection('6')">
+        <h3>۶) بزرگترین و کوچکترین عدد بین دو تاریخ</h3>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="collapsible-content">
+        <br>
+        <div class="small">
+          یک جفت‌ارز و بازه تاریخ دلخواه انتخاب کن. بزرگترین عدد و کوچکترین عدد از بین تمام مقادیر <strong>High</strong> و <strong>Low</strong> در آن بازه به همراه تاریخ وقوع نمایش داده می‌شود. (مهم نیست بزرگترین/کوچکترین مربوط به High باشد یا Low)
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label>جفت‌ارز</label>
+            <select id="hlStatSymbol"></select>
+          </div>
+          <div class="col">
+            <label>تاریخ شروع</label>
+            <input id="hlStatStartDate" type="date">
+          </div>
+          <div class="col">
+            <label>تاریخ پایان</label>
+            <input id="hlStatEndDate" type="date">
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button id="hlStatBtn">محاسبه بزرگترین و کوچکترین عدد</button>
+        </div>
+
+        <div id="hlStatResult" class="hl-range-result" style="display:none;">
+          <div class="hl-row">
+            <span class="hl-label">🔺 بزرگترین عدد:</span>
+            <span class="hl-value hl-high" id="hlStatMaxVal">---</span>
+          </div>
+          <div class="hl-row">
+            <span class="hl-label">تاریخ بزرگترین عدد:</span>
+            <span class="hl-date" id="hlStatMaxDate">---</span>
+          </div>
+          <div class="hl-row">
+            <span class="hl-label">🔻 کوچکترین عدد:</span>
+            <span class="hl-value hl-low" id="hlStatMinVal">---</span>
+          </div>
+          <div class="hl-row">
+            <span class="hl-label">تاریخ کوچکترین عدد:</span>
+            <span class="hl-date" id="hlStatMinDate">---</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div class="card small" style="background: var(--bg-card); padding: 16px;">
@@ -808,7 +885,7 @@ const STORAGE_KEY = 'cst_data_final_v5';
 const SECTIONS_ORDER_KEY = 'cst_sections_order';
 const SECTION_OPEN_KEY = 'cst_section_open_';
 let store = { symbols: {}, symbolOrder: [] };
-let sectionsOrder = [1, 2, 3, 4, 5];
+let sectionsOrder = [1, 2, 3, 4, 5, 6];
 let lastAlertShownAt = 0;
 const ALERT_THROTTLE_MS = 3000;
 
@@ -2036,14 +2113,18 @@ function toggleSection(sectionId) {
 // ================== توابع نمودار High/Low ==================
 function refreshHLSymbolSelect() {
   const sel = document.getElementById('hlSymbol');
-  if (!sel) return;
+  const selStat = document.getElementById('hlStatSymbol');
+  if (!sel || !selStat) return;
   const prev = sel.value;
+  const prevStat = selStat.value;
   sel.innerHTML = '';
+  selStat.innerHTML = '';
   if (store.symbolOrder.length === 0) {
     const opt = document.createElement('option');
     opt.value = '';
     opt.text = '-- جفت‌ارزی موجود نیست --';
     sel.appendChild(opt);
+    selStat.appendChild(opt.cloneNode(true));
     return;
   }
   store.symbolOrder.forEach(name => {
@@ -2051,8 +2132,10 @@ function refreshHLSymbolSelect() {
     opt.value = name;
     opt.text = name;
     sel.appendChild(opt);
+    selStat.appendChild(opt.cloneNode(true));
   });
   if (prev && store.symbolOrder.includes(prev)) sel.value = prev;
+  if (prevStat && store.symbolOrder.includes(prevStat)) selStat.value = prevStat;
 
   // رسم خودکار پس از پر شدن سلکت
   if (sel.value) {
@@ -2304,6 +2387,70 @@ function setupHLInteractions() {
   canvas.addEventListener('touchend', handleLeave);
 }
 
+// ================== تابع محاسبه بزرگترین و کوچکترین عدد ==================
+function calculateHLStats() {
+  const symName = document.getElementById('hlStatSymbol').value;
+  const startVal = document.getElementById('hlStatStartDate').value;
+  const endVal = document.getElementById('hlStatEndDate').value;
+  const resultDiv = document.getElementById('hlStatResult');
+
+  if (!symName) {
+    showToast('یک جفت‌ارز انتخاب کنید', 'error');
+    resultDiv.style.display = 'none';
+    return;
+  }
+  if (!startVal || !endVal) {
+    showToast('لطفاً تاریخ شروع و پایان را انتخاب کنید', 'error');
+    resultDiv.style.display = 'none';
+    return;
+  }
+  if (new Date(startVal) > new Date(endVal)) {
+    showToast('تاریخ شروع نمی‌تواند بعد از تاریخ پایان باشد', 'error');
+    resultDiv.style.display = 'none';
+    return;
+  }
+
+  const sym = store.symbols[symName];
+  if (!sym || !sym.history || sym.history.length === 0) {
+    showToast('برای این جفت‌ارز داده‌ای ذخیره نشده است', 'error');
+    resultDiv.style.display = 'none';
+    return;
+  }
+
+  const start = new Date(startVal); start.setHours(0,0,0,0);
+  const end = new Date(endVal); end.setHours(23,59,59,999);
+
+  const records = sym.history.filter(r => {
+    const d = new Date(r.date);
+    return d >= start && d <= end;
+  });
+
+  if (records.length === 0) {
+    showToast('در این بازه تاریخی رکوردی وجود ندارد', 'error');
+    resultDiv.style.display = 'none';
+    return;
+  }
+
+  let maxVal = -Infinity, maxDate = '';
+  let minVal = Infinity, minDate = '';
+
+  records.forEach(r => {
+    // بررسی High
+    if (r.high > maxVal) { maxVal = r.high; maxDate = r.date; }
+    if (r.high < minVal) { minVal = r.high; minDate = r.date; }
+    // بررسی Low
+    if (r.low > maxVal) { maxVal = r.low; maxDate = r.date; }
+    if (r.low < minVal) { minVal = r.low; minDate = r.date; }
+  });
+
+  document.getElementById('hlStatMaxVal').textContent = formatNumberSmart(maxVal, symName, null);
+  document.getElementById('hlStatMaxDate').textContent = maxDate;
+  document.getElementById('hlStatMinVal').textContent = formatNumberSmart(minVal, symName, null);
+  document.getElementById('hlStatMinDate').textContent = minDate;
+
+  resultDiv.style.display = 'block';
+}
+
 // ---------- init ----------
 document.addEventListener('DOMContentLoaded', () => {
   initApp();
@@ -2386,6 +2533,20 @@ function initApp() {
 
     setupHLInteractions();
     window._hlRedraw = drawHLChart;
+
+    // ====== مقداردهی اولیه باکس بزرگترین و کوچکترین عدد ======
+    const hlStatEndInput = document.getElementById('hlStatEndDate');
+    const hlStatStartInput = document.getElementById('hlStatStartDate');
+    if (hlStatEndInput && !hlStatEndInput.value) hlStatEndInput.value = hlToday.toISOString().slice(0, 10);
+    if (hlStatStartInput && !hlStatStartInput.value) hlStatStartInput.value = hlWeekAgo.toISOString().slice(0, 10);
+
+    document.getElementById('hlStatBtn').addEventListener('click', calculateHLStats);
+    // به‌روزرسانی خودکار هنگام تغییر جفت‌ارز
+    document.getElementById('hlStatSymbol').addEventListener('change', () => {
+      if (document.getElementById('hlStatResult').style.display === 'block') {
+        calculateHLStats();
+      }
+    });
 
     // رسم اولیه نمودار (اگر جفت‌ارز و تاریخ‌ها موجود باشند)
     setTimeout(() => drawHLChart(), 100);
