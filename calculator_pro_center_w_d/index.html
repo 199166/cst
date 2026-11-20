@@ -14,7 +14,6 @@
       --input-bg:#475569;
       --text-light:#f1f5f9;
     }
-    
     body{
       font-family: 'Vazirmatn', sans-serif; 
       background:var(--bg); 
@@ -24,493 +23,122 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-
-    input, button, select, textarea {
-      font-family: 'Vazirmatn', sans-serif;
-    }
-    
-    .card{
-      background:var(--card); 
-      border:1px solid rgba(255,255,255,0.08); 
-      border-radius:10px; 
-      padding:12px;
-    }
-    
+    input, button, select, textarea { font-family: 'Vazirmatn', sans-serif; }
+    .card{ background:var(--card); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:12px; }
     .section-header{
-      display:flex; 
-      align-items:center; 
-      justify-content:space-between; 
-      gap:8px; 
-      cursor:pointer; 
-      padding:.5rem; 
-      border-radius:8px; 
-      background:var(--input-bg); 
+      display:flex; align-items:center; justify-content:space-between; gap:8px; 
+      cursor:pointer; padding:.5rem; border-radius:8px; background:var(--input-bg); 
       border:1px solid rgba(255,255,255,0.08);
+      user-select: none;
     }
-    
-    .section-title{
-      font-weight:700;
-    }
-    
-    .muted{
-      color:var(--muted); 
-      font-size:.95rem;
-    }
-    
+    .section-header:hover { background: rgba(255,255,255,0.12); }
+    .section-title{ font-weight:700; }
+    .muted{ color:var(--muted); font-size:.95rem; }
     input[type="text"], input[type="date"], input[type="number"], select, textarea { 
-      background:var(--input-bg); 
-      border:1px solid rgba(255,255,255,0.1); 
-      color:var(--text-light); 
-      padding:.5rem; 
-      border-radius:6px; 
-      width:100%; 
-      outline: none;
-      transition: all 0.2s ease;
-      font-size: 1rem;
+      background:var(--input-bg); border:1px solid rgba(255,255,255,0.1); color:var(--text-light); 
+      padding:.5rem; border-radius:6px; width:100%; outline: none;
+      transition: all 0.2s ease; font-size: 1rem;
     }
-    
     input[type="text"]:focus, input[type="date"]:focus, input[type="number"]:focus, select:focus, textarea:focus { 
       border-color: rgba(59, 130, 246, 0.5);
       box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
     }
-    
-    input::placeholder{ 
-      color:#9ca3af; 
-    }
-    
-    .box-out{ 
-      padding:.35rem .6rem; 
-      border-radius:6px; 
-      display:inline-block; 
-      cursor:pointer; 
-      margin:.25rem 0; 
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-    }
-    
-    .box-red{ 
-      background:#7f1d1d; 
-      color:#fff; 
-      border-color: #991b1b;
-    }
-    
-    .box-green{ 
-      background:#064e3b; 
-      color:#fff; 
-      border-color: #065f46;
-    }
-    
-    .box-gray{ 
-      background:#4b5563; 
-      color:#fff; 
-      border-color: #6b7280;
-    }
-    
-    .box-blue{ 
-      background:#1e3a8a; 
-      color:#fff; 
-      border-color: #3730a3;
-    }
-
-    .box-farthest {
-      background:#7c2d12;
-      color:#fff;
-      border-color: #9a3412;
-    }
-    
-    .num-label{ 
-      font-weight:700; 
-      margin-left:.45rem; 
-      opacity:.95; 
-    }
-    
+    input::placeholder{ color:#9ca3af; }
+    .box-out{ padding:.35rem .6rem; border-radius:6px; display:inline-block; cursor:pointer; margin:.25rem 0; border: 1px solid transparent; transition: all 0.2s ease; }
+    .box-gray{ background:#4b5563; color:#fff; border-color: #6b7280; }
+    .num-label{ font-weight:700; margin-left:.45rem; opacity:.95; }
     .small-btn{ 
-      padding:0.5rem 0.75rem; 
-      border-radius:0.5rem; 
-      font-size:0.875rem; 
-      cursor:pointer; 
-      border: 2px solid rgba(255, 255, 255, 0.2);
-      background: var(--input-bg);
-      color: var(--text-light);
-      transition: all 0.3s ease;
-      outline: none;
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      font-weight: 500;
-      text-decoration: none;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      font-family: 'Vazirmatn', sans-serif;
+      padding:0.5rem 0.75rem; border-radius:0.5rem; font-size:0.875rem; cursor:pointer; 
+      border: 2px solid rgba(255, 255, 255, 0.2); background: var(--input-bg); color: var(--text-light);
+      transition: all 0.3s ease; outline: none; position: relative;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 40px; font-weight: 500; text-decoration: none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); font-family: 'Vazirmatn', sans-serif;
     }
-    
-    .small-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.4);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-    
-    .small-btn:focus {
-      outline: 2px solid rgba(59, 130, 246, 0.6);
-      outline-offset: 2px;
-      border-color: rgba(59, 130, 246, 0.8);
-    }
-    
-    .small-btn:active {
-      transform: translateY(0);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-    }
+    .small-btn:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.4); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); }
+    .small-btn:focus { outline: 2px solid rgba(59, 130, 246, 0.6); outline-offset: 2px; border-color: rgba(59, 130, 246, 0.8); }
+    .small-btn:active { transform: translateY(0); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); }
     
     .small-btn.bg-slate-600 { background: #475569; border-color: #64748b; color: #fff; }
     .small-btn.bg-slate-600:hover { background: #64748b; border-color: #94a3b8; }
-    
     .small-btn.bg-emerald-600 { background: #059669; border-color: #10b981; color: #fff; }
     .small-btn.bg-emerald-600:hover { background: #10b981; border-color: #34d399; }
-    
     .small-btn.bg-rose-600 { background: #dc2626; border-color: #ef4444; color: #fff; }
     .small-btn.bg-rose-600:hover { background: #ef4444; border-color: #f87171; }
-    
     .small-btn.bg-blue-600 { background: #2563eb; border-color: #3b82f6; color: #fff; }
     .small-btn.bg-blue-600:hover { background: #3b82f6; border-color: #60a5fa; }
-    
     .small-btn.bg-yellow-600 { background: #d97706; border-color: #f59e0b; color: #fff; }
     .small-btn.bg-yellow-600:hover { background: #f59e0b; border-color: #fbbf24; }
-    
     .small-btn.bg-indigo-600 { background: #4f46e5; border-color: #6366f1; color: #fff; }
     .small-btn.bg-indigo-600:hover { background: #6366f1; border-color: #818cf8; }
-    
     .small-btn.bg-purple-600 { background: #7c3aed; border-color: #8b5cf6; color: #fff; }
     .small-btn.bg-purple-600:hover { background: #8b5cf6; border-color: #a78bfa; }
-    
     .small-btn.bg-green-600 { background: #059669; border-color: #10b981; color: #fff; }
     .small-btn.bg-green-600:hover { background: #10b981; border-color: #34d399; }
-
-    .small-btn.bg-orange-600 { background: #ea580c; border-color: #f97316; color: #fff; }
-    .small-btn.bg-orange-600:hover { background: #f97316; border-color: #fb923c; }
     
-    .small-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
-    
-    .small-btn:disabled:hover {
-      background: inherit;
-      border-color: inherit;
-      transform: none;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-    
-    #categories_container .small-btn {
-      padding: 0.2rem 0.4rem !important;
-      font-size: 0.7rem !important;
-      min-height: 24px !important;
-      border-width: 1px !important;
-      white-space: nowrap;
-    }
-    
-    #categories_container select.small-btn {
-      padding: 0.15rem 0.3rem !important;
-      font-size: 0.65rem !important;
-      min-height: 22px !important;
-      max-width: 120px;
-    }
-    
-    #categories_container button.small-btn {
-      min-width: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    #categories_container li {
-      padding: 0.4rem 0.5rem !important;
-      gap: 0.3rem !important;
-    }
-    
-    #categories_container .flex.gap-1 {
-      flex-wrap: nowrap !important;
-      gap: 0.2rem !important;
-      min-width: fit-content;
-    }
+    #categories_container .small-btn { padding: 0.2rem 0.4rem !important; font-size: 0.7rem !important; min-height: 24px !important; border-width: 1px !important; white-space: nowrap; }
+    #categories_container select.small-btn { padding: 0.15rem 0.3rem !important; font-size: 0.65rem !important; min-height: 22px !important; max-width: 120px; }
+    #categories_container button.small-btn { min-width: 28px; display: flex; align-items: center; justify-content: center; }
+    #categories_container li { padding: 0.4rem 0.5rem !important; gap: 0.3rem !important; }
     
     .thin-scroll::-webkit-scrollbar{ width:8px; height:8px; }
     .thin-scroll::-webkit-scrollbar-thumb{ background:rgba(255,255,255,0.1); border-radius:8px; }
-    
     .hidden{ display:none !important; }
-    
-    .icon-btn{ 
-      background:var(--input-bg); 
-      border:1px solid rgba(255,255,255,0.08); 
-      padding:.35rem .5rem; 
-      border-radius:6px; 
-      cursor:pointer; 
-      color:var(--text-light);
-      transition: all 0.2s ease;
-    }
-    
-    .icon-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
-    
     .title-click{ display:flex; align-items:center; gap:8px; }
-    
-    .category-header{ 
-      background:rgba(255,255,255,0.08); 
-      padding:.5rem; 
-      border-radius:6px; 
-      margin:.5rem 0; 
-      cursor:pointer; 
-      border:1px solid rgba(255,255,255,0.08);
-      transition: all 0.2s ease;
-    }
-    
+    .category-header{ background:rgba(255,255,255,0.08); padding:.5rem; border-radius:6px; margin:.5rem 0; cursor:pointer; border:1px solid rgba(255,255,255,0.08); transition: all 0.2s ease; }
     .category-header:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.15); }
-    
     .category-content{ padding:.5rem; border-right:2px solid #0ea5a4; margin-right:.5rem; }
-    
     .danger-zone{ background:#7f1d1d; border:1px solid rgba(239,68,68,0.3); padding:12px; border-radius:8px; margin-top:12px; }
-    
-    .calendar-icon{ color:var(--text-light); font-size:1.2rem; }
-    
-    .show-picker-btn{ 
-      color:var(--text-light) !important; 
-      background:rgba(255,255,255,0.15) !important; 
-      border:1px solid rgba(255,255,255,0.2) !important; 
-      padding: 0.5rem;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    
-    .show-picker-btn:hover { background: rgba(255, 255, 255, 0.25) !important; border-color: rgba(255, 255, 255, 0.3) !important; }
-    
+    .show-picker-btn{ color:var(--text-light) !important; background:rgba(255,255,255,0.15) !important; border:1px solid rgba(255,255,255,0.2) !important; padding: 0.5rem; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; }
+    .show-picker-btn:hover { background: rgba(255, 255, 255, 0.25) !important; }
     .center-modal{ display:flex !important; align-items:center; justify-content:center; }
-    
     .category-item{ background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); }
-    
     .resizable-container { resize: vertical; overflow: auto; min-height: 120px; max-height: 400px; }
-    
     .history-compact { max-height: none !important; overflow: visible !important; }
-    
-    .history-entry-compact {
-      background: var(--input-bg);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 8px;
-      transition: all 0.2s ease;
-    }
-    
+    .history-entry-compact { background: var(--input-bg); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px; margin-bottom: 8px; transition: all 0.2s ease; }
     .history-entry-compact:hover { border-color: rgba(255,255,255,0.2); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
-
-    .backup-item {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 8px;
-    }
-    
+    .backup-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px; margin-bottom: 8px; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
-    
-    .stat-item {
-      background: rgba(255,255,255,0.05);
-      padding: 8px;
-      border-radius: 6px;
-      text-align: center;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    
-    .modal-overlay {
-      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(4px);
-      z-index: 1000;
-    }
-    
+    .stat-item { background: rgba(255,255,255,0.05); padding: 8px; border-radius: 6px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); z-index: 1000; }
     .modal-content { position: relative; max-height: 90vh; overflow-y: auto; margin: auto; }
-
-    .deleted-pair {
-      background: #7f1d1d; color: white; padding: 2px 6px;
-      border-radius: 4px; font-size: 0.75rem; margin-right: 4px;
-      border: 1px solid #991b1b;
-    }
-
-    .multi-date-controls {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 12px;
-    }
-    
-    .date-range-item {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 6px;
-      padding: 8px;
-      margin-bottom: 8px;
-    }
-    
-    .date-comparison-header {
-      background: rgba(59, 130, 246, 0.2);
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      border-radius: 6px;
-      padding: 8px;
-      margin-bottom: 8px;
-    }
-    
-    .comparison-group {
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 12px;
-      transition: all 0.2s ease;
-    }
-    
+    .deleted-pair { background: #7f1d1d; color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; margin-right: 4px; border: 1px solid #991b1b; }
+    .multi-date-controls { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px; margin-bottom: 12px; }
+    .date-range-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+    .date-comparison-header { background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+    .comparison-group { border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px; margin-bottom: 12px; transition: all 0.2s ease; }
     .comparison-group:hover { border-color: rgba(255,255,255,0.2); }
-
-    .signature {
-      color: white;
-      text-align: center;
-      padding: 16px;
-      font-family: 'Vazirmatn', system-ui;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      backdrop-filter: blur(5px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 14px;
-      font-weight: 500;
-      display: block;
-      margin: 30px auto;
-      width: fit-content;
-      max-width: 90%;
-      box-sizing: border-box;
-    }
-
-    @media only screen and (max-width: 768px) {
-      .small-btn {
-        min-height: 44px;
-        padding: 0.75rem 1rem;
-        font-size: 0.95rem;
-        border-width: 2px;
-      }
-      
-      input[type="text"], input[type="date"], input[type="number"], select, textarea {
-        font-size: 16px;
-      }
-      
-      #categories_container .small-btn {
-        padding: 0.15rem 0.3rem !important;
-        font-size: 0.75rem !important;
-        min-height: 28px !important;
-      }
-      
-      #categories_container select.small-btn {
-        padding: 0.1rem 0.25rem !important;
-        font-size: 0.7rem !important;
-        min-height: 26px !important;
-        max-width: 100px;
-      }
-      
-      #categories_container button.small-btn { min-width: 24px; }
-      
-      #categories_container li {
-        padding: 0.3rem 0.4rem !important;
-        gap: 0.2rem !important;
-        flex-wrap: wrap;
-      }
-      
-      #categories_container .flex.gap-1 {
-        gap: 0.15rem !important;
-        order: 2;
-        width: 100%;
-        justify-content: flex-start;
-        margin-top: 0.3rem;
-        padding-top: 0.3rem;
-        border-top: 1px solid rgba(255,255,255,0.1);
-      }
-      
-      #categories_container .flex-1 { order: 1; width: 100%; }
-      
-      .signature { font-size: 12px; padding: 15px; }
-      
-      .small-btn:active {
-        background: rgba(255, 255, 255, 0.2);
-        border-color: rgba(255, 255, 255, 0.4);
-        transform: scale(0.98);
-      }
-      
-      .box-out {
-        padding: 0.5rem 0.75rem;
-        min-height: 44px;
-        display: flex;
-        align-items: center;
-      }
-      
-      .stats-grid { grid-template-columns: 1fr; gap: 6px; }
-    }
-
-    @media only screen and (max-width: 480px) {
-      .signature { font-size: 12px; padding: 15px; }
-      .small-btn { padding: 0.875rem 1rem; font-size: 0.95rem; }
-    }
-
-    #toggle_icon {
-      transition: all 0.3s ease;
-      font-weight: bold;
-      display: inline-block;
-    }
-
+    .toast-notification { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; z-index: 9999; min-width: 280px; max-width: 90vw; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); opacity: 0; transform: translateX(-50%) translateY(-20px) scale(0.9); transition: all 0.3s ease; display: flex; align-items: center; gap: 8px; backdrop-filter: blur(10px); }
+    .toast-notification.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    .toast-success { background: rgba(34, 197, 94, 0.95); color: white; border: 1px solid rgba(34, 197, 94, 0.3); }
+    .toast-error { background: rgba(239, 68, 68, 0.95); color: white; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .date-range-item{ display:flex; align-items:center; gap:8px; flex-wrap:nowrap; }
+    .date-range-item input[type="date"]{ flex:1; }
+    .date-range-item button{ flex-shrink:0; }
+    .analysis-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px; margin-top: 8px; }
+    .analysis-box.closest { border-right: 3px solid #10b981; }
+    .analysis-box.farthest { border-right: 3px solid #f97316; }
+    
+    .pair-values-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    .pair-value-box { padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.2s ease; border: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px; }
+    .pair-value-box:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .pair-value-box.closest-value { background: #064e3b; color: #6ee7b7; border-color: #10b981; }
+    .pair-value-box.farthest-value { background: #7c2d12; color: #fdba74; border-color: #f97316; }
+    .pair-value-box .copy-hint { font-size: 0.7rem; opacity: 0.7; font-weight: 400; }
+    
+    #toggle_icon { transition: all 0.3s ease; font-weight: bold; display: inline-block; }
     #toggle_history_btn:hover #toggle_icon { transform: scale(1.2); }
     #toggle_history_btn.open { background: #374151 !important; border-color: #6b7280 !important; }
     #toggle_history_btn.closed { background: #475569 !important; border-color: #64748b !important; }
 
-    .toast-notification {
-      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-      padding: 12px 20px; border-radius: 8px;
-      font-size: 14px; font-weight: 500; z-index: 9999;
-      min-width: 280px; max-width: 90vw;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-      opacity: 0; transform: translateX(-50%) translateY(-20px) scale(0.9);
-      transition: all 0.3s ease;
-      display: flex; align-items: center; gap: 8px;
-      backdrop-filter: blur(10px);
-      font-family: 'Vazirmatn', sans-serif;
-    }
-
-    .toast-notification.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
-    .toast-success { background: rgba(34, 197, 94, 0.95); color: white; border: 1px solid rgba(34, 197, 94, 0.3); }
-    .toast-error { background: rgba(239, 68, 68, 0.95); color: white; border: 1px solid rgba(239, 68, 68, 0.3); }
-
-    .date-range-item{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      flex-wrap:nowrap;
-    }
-    .date-range-item input[type="date"]{
-      flex:1;
-    }
-    .date-range-item button{
-      flex-shrink:0;
-    }
-
-    .analysis-box {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      padding: 10px;
-      margin-top: 8px;
-    }
-
-    .analysis-box.closest {
-      border-right: 3px solid #10b981;
-    }
-
-    .analysis-box.farthest {
-      border-right: 3px solid #f97316;
+    @media only screen and (max-width: 768px) {
+      .small-btn { min-height: 44px; padding: 0.75rem 1rem; font-size: 0.95rem; border-width: 2px; }
+      input[type="text"], input[type="date"], input[type="number"], select, textarea { font-size: 16px; }
+      #categories_container .small-btn { padding: 0.15rem 0.3rem !important; font-size: 0.75rem !important; min-height: 28px !important; }
+      #categories_container li { padding: 0.3rem 0.4rem !important; gap: 0.2rem !important; flex-wrap: wrap; }
+      #categories_container .flex.gap-1 { gap: 0.15rem !important; order: 2; width: 100%; justify-content: flex-start; margin-top: 0.3rem; padding-top: 0.3rem; border-top: 1px solid rgba(255,255,255,0.1); }
+      #categories_container .flex-1 { order: 1; width: 100%; }
+      .stats-grid { grid-template-columns: 1fr; gap: 6px; }
     }
 </style>
 </head>
@@ -520,6 +148,7 @@
     <aside class="card">
       <div id="hdr_pairs" class="section-header">
         <div class="title-click">  <span class="hamburger-icon">⇅</span> <span class="section-title">مدیریت جفت‌ارز</span></div>
+        <span class="text-xs muted">▼</span>
       </div>
       <div id="box_pairs" class="mt-3">
         <div class="mb-4 p-3 rounded bg-[var(--input-bg)] border border-white/10">
@@ -553,8 +182,7 @@
             <label class="muted">فهرست جفت‌ارزها</label>
             <span class="text-xs muted">(قابل تغییر سایز)</span>
           </div>
-          <div id="categories_container" class="resizable-container mt-2 thin-scroll border border-white/10 rounded p-2 space-y-3">
-          </div>
+          <div id="categories_container" class="resizable-container mt-2 thin-scroll border border-white/10 rounded p-2 space-y-3"></div>
         </div>
 
         <div class="border-t border-white/10 pt-3 mt-3">
@@ -577,19 +205,11 @@
                 <input id="manual_prune_days" type="number" min="1" max="3650" value="365" class="flex-1 text-center"/>
                 <span class="muted text-xs flex items-center">روز</span>
               </div>
-              <button id="manual_prune_btn" class="small-btn bg-rose-700 hover:bg-rose-800 text-white w-full mt-2">
-                حذف رکوردهای قدیمی
-              </button>
+              <button id="manual_prune_btn" class="small-btn bg-rose-700 hover:bg-rose-800 text-white w-full mt-2">حذف رکوردهای قدیمی</button>
             </div>
 
-            <button id="show_stats_btn" class="small-btn bg-purple-600 hover:bg-purple-700 text-white w-full mb-2">
-              نمایش آمار و اطلاعات
-            </button>
-
-            <button id="manage_backups_btn" class="small-btn bg-indigo-600 hover:bg-indigo-700 text-white w-full">
-              مدیریت بک‌آپ‌ها
-            </button>
-            
+            <button id="show_stats_btn" class="small-btn bg-purple-600 hover:bg-purple-700 text-white w-full mb-2">نمایش آمار و اطلاعات</button>
+            <button id="manage_backups_btn" class="small-btn bg-indigo-600 hover:bg-indigo-700 text-white w-full">مدیریت بک‌آپ‌ها</button>
             <p class="muted text-xs mt-2 text-center">این عملیات غیرقابل بازگشت هستند</p>
           </div>
           
@@ -601,6 +221,7 @@
     <main class="card">
       <div id="hdr_calc" class="section-header">
         <div class="title-click">  <span class="hamburger-icon">⇅</span><span class="section-title">ماشین حساب فرمول‌ها</span></div>
+        <span class="text-xs muted">▼</span>
       </div>
 
       <div id="box_calc" class="mt-3">
@@ -626,9 +247,7 @@
           <label class="muted">تاریخ (میلادی)</label>
           <div class="flex items-center gap-2">
             <input id="date_picker" type="date" class="flex-1"/>
-            <button type="button" onclick="document.getElementById('date_picker').showPicker()" class="small-btn show-picker-btn" title="نمایش تقویم">
-              📅
-            </button>
+            <button type="button" onclick="document.getElementById('date_picker').showPicker()" class="small-btn show-picker-btn" title="نمایش تقویم">📅</button>
           </div>
           <p class="muted text-xs mt-1">تاریخ انتخاب‌شده برای ذخیره رکورد استفاده می‌شود.</p>
         </div>
@@ -665,6 +284,7 @@
     <section class="card">
       <div id="hdr_history" class="section-header">
         <div class="title-click">  <span class="hamburger-icon">⇅</span> <span class="section-title">تاریخچه</span></div>
+        <span class="text-xs muted">▼</span>
       </div>
 
       <div id="box_history" class="mt-3">
@@ -685,9 +305,7 @@
           <div class="multi-date-controls">
             <div class="flex items-center justify-between mb-3">
               <label class="muted font-semibold">📅 مشاهده چند تاریخ همزمان</label>
-              <button id="toggle_multi_date" class="small-btn bg-blue-600 hover:bg-blue-700 text-xs">
-                فعال کردن حالت چندتاریخی
-              </button>
+              <button id="toggle_multi_date" class="small-btn bg-blue-600 hover:bg-blue-700 text-xs">فعال کردن حالت چندتاریخی</button>
             </div>
             
             <div id="single_date_section">
@@ -706,17 +324,10 @@
                     <option value="">همه جفت‌ارزها</option>
                   </select>
                 </div>
-                
-                <div id="date_ranges_container" class="space-y-2">
-                </div>
-                
+                <div id="date_ranges_container" class="space-y-2"></div>
                 <div class="flex gap-2 mt-3">
-                  <button id="add_date_btn" class="small-btn bg-green-600 hover:bg-green-700 flex-1">
-                    ➕ افزودن تاریخ
-                  </button>
-                  <button id="apply_multi_date_btn" class="small-btn bg-blue-600 hover:bg-blue-700 flex-1">
-                    🔍 اعمال فیلتر
-                  </button>
+                  <button id="add_date_btn" class="small-btn bg-green-600 hover:bg-green-700 flex-1">➕ افزودن تاریخ</button>
+                  <button id="apply_multi_date_btn" class="small-btn bg-blue-600 hover:bg-blue-700 flex-1">🔍 اعمال فیلتر</button>
                 </div>
               </div>
             </div>
@@ -766,9 +377,17 @@
   <div id="toast_container"></div>
 
   <script>
-    /* ---------- helpers ---------- */
-    const uid = ()=> Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    'use strict';
     
+    /* ============================================================
+       ۱) توابع کمکی عمومی
+       ============================================================ */
+    const $ = id => document.getElementById(id);
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    
+    /* ============================================================
+       ۲) دیتابیس IndexedDB
+       ============================================================ */
     const DB_NAME = 'CalcProDB_v2';
     const DB_VERSION = 1;
     let db = null;
@@ -778,23 +397,12 @@
         const request = indexedDB.open(DB_NAME, DB_VERSION);
         request.onupgradeneeded = (e) => {
           const db = e.target.result;
-          if (!db.objectStoreNames.contains('pairs')) {
-            db.createObjectStore('pairs', { keyPath: 'id' });
-          }
-          if (!db.objectStoreNames.contains('entries')) {
-            db.createObjectStore('entries', { keyPath: 'id' });
-          }
-          if (!db.objectStoreNames.contains('categories')) {
-            db.createObjectStore('categories', { keyPath: 'id' });
-          }
+          if (!db.objectStoreNames.contains('pairs')) db.createObjectStore('pairs', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('entries')) db.createObjectStore('entries', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('categories')) db.createObjectStore('categories', { keyPath: 'id' });
         };
-        request.onsuccess = (e) => {
-          db = e.target.result;
-          resolve(db);
-        };
-        request.onerror = (e) => {
-          reject(e.target.error);
-        };
+        request.onsuccess = (e) => { db = e.target.result; resolve(db); };
+        request.onerror = (e) => reject(e.target.error);
       });
     }
 
@@ -802,8 +410,7 @@
       return new Promise((resolve, reject) => {
         if (!db) { reject(new Error('Database not open')); return; }
         const tx = db.transaction(storeName, 'readonly');
-        const store = tx.objectStore(storeName);
-        const request = store.getAll();
+        const request = tx.objectStore(storeName).getAll();
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
       });
@@ -813,8 +420,7 @@
       return new Promise((resolve, reject) => {
         if (!db) { reject(new Error('Database not open')); return; }
         const tx = db.transaction(storeName, 'readwrite');
-        const store = tx.objectStore(storeName);
-        const request = store.clear();
+        const request = tx.objectStore(storeName).clear();
         request.onsuccess = () => resolve();
         request.onerror = () => reject(request.error);
       });
@@ -824,32 +430,23 @@
       return new Promise((resolve, reject) => {
         if (!db) { reject(new Error('Database not open')); return; }
         const tx = db.transaction(storeName, 'readwrite');
-        const store = tx.objectStore(storeName);
-        const request = store.put(data);
+        const request = tx.objectStore(storeName).put(data);
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
       });
     }
 
-    let memoryCache = {
-      pairs: [],
-      entries: [],
-      categories: []
-    };
+    let memoryCache = { pairs: [], entries: [], categories: [] };
 
     async function loadAllData() {
       try {
         const [pairs, entries, categories] = await Promise.all([
-          dbGetAll('pairs'),
-          dbGetAll('entries'),
-          dbGetAll('categories')
+          dbGetAll('pairs'), dbGetAll('entries'), dbGetAll('categories')
         ]);
         memoryCache.pairs = pairs || [];
         memoryCache.entries = entries || [];
         memoryCache.categories = categories || [];
-      } catch (e) {
-        console.error('Error loading data from IndexedDB:', e);
-      }
+      } catch (e) { console.error('Error loading data:', e); }
     }
 
     function storageGet(k) {
@@ -860,32 +457,21 @@
     }
 
     async function storageSet(k, v) {
-      if (k === 'pairs') {
-        memoryCache.pairs = v;
-        await syncStoreToDB('pairs', v);
-      } else if (k === 'entries') {
-        memoryCache.entries = v;
-        await syncStoreToDB('entries', v);
-      } else if (k === 'categories') {
-        memoryCache.categories = v;
-        await syncStoreToDB('categories', v);
-      }
+      if (k === 'pairs') { memoryCache.pairs = v; await syncStoreToDB('pairs', v); }
+      else if (k === 'entries') { memoryCache.entries = v; await syncStoreToDB('entries', v); }
+      else if (k === 'categories') { memoryCache.categories = v; await syncStoreToDB('categories', v); }
     }
 
     async function syncStoreToDB(storeName, data) {
       try {
         await dbClear(storeName);
-        for (const item of data) {
-          await dbPut(storeName, item);
-        }
-      } catch (e) {
-        console.error('Error syncing store to IndexedDB:', e);
-      }
+        for (const item of data) await dbPut(storeName, item);
+      } catch (e) { console.error('Error syncing store:', e); }
     }
 
-    const AUTO_PRUNE_ENABLED = false;
-    const MAX_DAYS = 3650;
-    
+    /* ============================================================
+       ۳) توابع تاریخ و عدد
+       ============================================================ */
     function nowISO(){ return new Date().toISOString(); }
     function formatGregorian(dtISO){
       const d = new Date(dtISO);
@@ -893,35 +479,40 @@
       return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
     }
     
-    function ensureDefaults(){ 
-      if(!storageGet('pairs').length) storageSet('pairs',[]); 
-      if(!storageGet('entries').length) storageSet('entries',[]);
-      if(!storageGet('categories').length) storageSet('categories',[
-        {id: 'default', name: 'اصلی'},
-        {id: 'forex', name: 'فارکس'},
-        {id: 'crypto', name: 'ارز دیجیتال'}
-      ]);
-    }
-    ensureDefaults();
-
-    function isMobileOrTablet() {
-        return window.innerWidth <= 1024;
+    function extractDotStructure(inputStr) {
+      if (!inputStr || typeof inputStr !== 'string') return { hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0 };
+      const dotIndex = inputStr.indexOf('.');
+      const hasDot = dotIndex !== -1;
+      if (!hasDot) return { hasDot: false, leftDigits: inputStr.length, rightDigits: 0, totalLength: inputStr.length };
+      return { hasDot: true, leftDigits: dotIndex, rightDigits: inputStr.length - dotIndex - 1, totalLength: inputStr.length - 1 };
     }
 
-    function initializeBoxStates() {
-        if (isMobileOrTablet()) {
-            if(boxPairs) boxPairs.classList.add('hidden');
-            if(boxCalc) boxCalc.classList.add('hidden');
-            if(boxHistory) boxHistory.classList.add('hidden');
-        } else {
-            if(boxPairs) boxPairs.classList.remove('hidden');
-            if(boxCalc) boxCalc.classList.remove('hidden');
-            if(boxHistory) boxHistory.classList.remove('hidden');
-        }
+    function formatNumberWithDotStructure(number, dotStructure) {
+      if (!dotStructure || !dotStructure.hasDot) return number.toString();
+      const numStr = number.toString().padStart(dotStructure.totalLength, '0');
+      if (numStr.length < dotStructure.totalLength) {
+        const padded = numStr.padStart(dotStructure.totalLength, '0');
+        return `${padded.substring(0, dotStructure.leftDigits)}.${padded.substring(dotStructure.leftDigits)}`;
+      }
+      return `${numStr.substring(0, dotStructure.leftDigits)}.${numStr.substring(dotStructure.leftDigits, dotStructure.leftDigits + dotStructure.rightDigits)}`;
     }
 
-    const $ = id => document.getElementById(id);
-    const pairsListEl = $('pairs_list');
+    function parseNumberInput(str) { 
+      if(!str) return {value: NaN, original: str, dotStructure: {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0}}; 
+      const original = str.toString();
+      const dotStructure = extractDotStructure(original);
+      const cleaned = str.toString().replace(/[\s،]/g, '').replace(/,/g, '').replace(/\./g, '');
+      return { value: parseFloat(cleaned), original, dotStructure }; 
+    }
+
+    function formatNumberBasedOnInput(number, originalInput) {
+      if (!originalInput) return number.toString();
+      return formatNumberWithDotStructure(number, parseNumberInput(originalInput).dotStructure);
+    }
+
+    /* ============================================================
+       ۴) المان‌ها — همه ابتدا تعریف می‌شوند
+       ============================================================ */
     const pairSelect = $('pair_select');
     const historyPairFilter = $('history_pair_filter');
     const newPairName = $('new_pair_name');
@@ -952,7 +543,6 @@
     const historyDate = $('history_date');
     const historyList = $('history_list');
     const entriesCount = $('entries_count');
-
     const toggleHistoryBtn = $('toggle_history_btn');
     const historyPanel = $('history_panel');
     const quickPrune = $('quick_prune');
@@ -979,11 +569,62 @@
     const addDateBtn = $('add_date_btn');
     const applyMultiDateBtn = $('apply_multi_date_btn');
 
+    const showStatsBtn = $('show_stats_btn');
+    const manageBackupsBtn = $('manage_backups_btn');
+    const closeStatsBtn = $('close_stats');
+    const closeBackupsBtn = $('close_backups');
+    const manualPruneBtn = $('manual_prune_btn');
+    const statsModal = $('stats_modal');
+    const backupsModal = $('backups_modal');
+
+    /* ============================================================
+       ۵) توابع کمکی UI
+       ============================================================ */
+    function showToast(message, type = 'success') {
+      const container = $('toast_container');
+      if (!container) return;
+      const existingToast = container.querySelector('.toast-notification');
+      if (existingToast) existingToast.remove();
+      const toast = document.createElement('div');
+      toast.className = `toast-notification ${type === 'success' ? 'toast-success' : 'toast-error'}`;
+      toast.innerHTML = `<span>${type === 'success' ? '✅' : '❌'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.add('show'), 100);
+      setTimeout(() => {
+        if (toast.classList.contains('show')) {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 300);
+        }
+      }, 3000);
+    }
+
+    function copyToClipboard(text) {
+      const doSuccess = () => {
+        const message = document.createElement('div');
+        message.className = 'fixed top-4 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg z-50 animate-bounce';
+        message.innerHTML = `✅ عدد <strong>${text}</strong> کپی شد`;
+        document.body.appendChild(message);
+        setTimeout(() => { if (document.body.contains(message)) document.body.removeChild(message); }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(doSuccess).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta); doSuccess();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); doSuccess();
+      }
+    }
+    window.copyToClipboard = copyToClipboard;
+
     function updateToggleButton(isOpen) {
-      const toggleIcon = document.getElementById('toggle_icon');
-      const toggleText = document.getElementById('toggle_text');
-      const toggleBtn = document.getElementById('toggle_history_btn');
-      
+      const toggleIcon = $('toggle_icon');
+      const toggleText = $('toggle_text');
+      const toggleBtn = $('toggle_history_btn');
+      if (!toggleIcon || !toggleText || !toggleBtn) return;
       if (isOpen) {
         toggleIcon.textContent = '📂';
         toggleIcon.style.transform = 'rotate(0deg) scale(1.1)';
@@ -999,460 +640,168 @@
       }
     }
 
-    function safeForEach(arr, fn){ if(!Array.isArray(arr)) return; arr.forEach(fn); }
+    /* ============================================================
+       ۶) فرمول‌های محاسبه
+       ============================================================ */
+    function calculateForOneInput(yStr, outputContainer) {
+      if(!outputContainer) return [];
+      outputContainer.innerHTML = '';
+      if (!yStr) return [];
+      const parsed = parseNumberInput(yStr);
+      const y = parsed.value;
+      if (isNaN(y)) throw new Error(`ورودی "${yStr}" یک عدد معتبر نیست.`);
+      if (y < 0) throw new Error("لطفاً فقط اعداد مثبت وارد کنید.");
+      const results = [
+        Math.floor(Math.pow(Math.sqrt(y) - 0.13, 2)),
+        Math.floor(Math.pow(Math.sqrt(y) - 0.25, 2)),
+        Math.floor(Math.pow(Math.sqrt(y) + 0.13, 2)),
+        Math.floor(Math.pow(Math.sqrt(y) + 0.25, 2))
+      ];
+      const sortedResults = [...results].sort((a, b) => a - b);
+      sortedResults.forEach((res, index) => {
+        const displayValue = formatNumberBasedOnInput(res, parsed.original);
+        const span = document.createElement('span');
+        span.className = 'box-out box-gray cursor-pointer hover:opacity-80 transition-opacity';
+        span.title = `کلیک برای کپی: ${displayValue}`;
+        span.innerHTML = `<span class="num-label">${index + 1}.</span> ${displayValue}`;
+        span.addEventListener('click', () => copyToClipboard(displayValue));
+        const p = document.createElement('div'); p.appendChild(span); outputContainer.appendChild(p);
+      });
+      return sortedResults;
+    }
 
-    function showToast(message, type = 'success') {
-      const container = $('toast_container');
-      if (!container) return;
-
-      const existingToast = container.querySelector('.toast-notification');
-      if (existingToast) {
-        existingToast.remove();
-      }
-
-      const toast = document.createElement('div');
-      toast.className = `toast-notification ${type === 'success' ? 'toast-success' : 'toast-error'}`;
-      toast.innerHTML = `
-        <span>${type === 'success' ? '✅' : '❌'}</span>
-        <span>${message}</span>
-      `;
-      
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.classList.add('show');
-      }, 100);
-
-      setTimeout(() => {
-        if (toast.classList.contains('show')) {
-          toast.classList.remove('show');
-          setTimeout(() => toast.remove(), 300);
+    function findClosestPairAcrossSets(set1, set2) {
+      if (!set1 || !set2 || !Array.isArray(set1) || !Array.isArray(set2) || set1.length === 0 || set2.length === 0) return null;
+      let minDifference = Infinity, closestPair = null, closestIndexes = null;
+      for (let i = 0; i < set1.length; i++) {
+        for (let j = 0; j < set2.length; j++) {
+          if (typeof set1[i] !== 'number' || typeof set2[j] !== 'number') continue;
+          const diff = Math.abs(set1[i] - set2[j]);
+          if (diff < minDifference) { minDifference = diff; closestPair = [set1[i], set2[j]]; closestIndexes = [i + 1, j + 1]; }
         }
-      }, 3000);
+      }
+      return closestPair ? { pair: closestPair, difference: minDifference, indexes: closestIndexes } : null;
     }
 
-    function extractDotStructure(inputStr) {
-      if (!inputStr || typeof inputStr !== 'string') {
-        return { hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0 };
+    function findFarthestPairAcrossSets(set1, set2) {
+      if (!set1 || !set2 || !Array.isArray(set1) || !Array.isArray(set2) || set1.length === 0 || set2.length === 0) return null;
+      let maxDifference = -Infinity, farthestPair = null, farthestIndexes = null;
+      for (let i = 0; i < set1.length; i++) {
+        for (let j = 0; j < set2.length; j++) {
+          if (typeof set1[i] !== 'number' || typeof set2[j] !== 'number') continue;
+          const diff = Math.abs(set1[i] - set2[j]);
+          if (diff > maxDifference) { maxDifference = diff; farthestPair = [set1[i], set2[j]]; farthestIndexes = [i + 1, j + 1]; }
+        }
       }
-      
-      const dotIndex = inputStr.indexOf('.');
-      const hasDot = dotIndex !== -1;
-      
-      if (!hasDot) {
-        return { 
-          hasDot: false, 
-          leftDigits: inputStr.length, 
-          rightDigits: 0, 
-          totalLength: inputStr.length 
-        };
-      }
-      
-      const leftDigits = dotIndex;
-      const rightDigits = inputStr.length - dotIndex - 1;
-      
-      return {
-        hasDot: true,
-        leftDigits: leftDigits,
-        rightDigits: rightDigits,
-        totalLength: inputStr.length - 1
-      };
+      return farthestPair ? { pair: farthestPair, difference: maxDifference, indexes: farthestIndexes } : null;
     }
 
-    function formatNumberWithDotStructure(number, dotStructure) {
-      if (!dotStructure.hasDot) {
-        return number.toString();
-      }
+    function sortPairValues(pair) {
+      if (!pair || !Array.isArray(pair) || pair.length !== 2) return pair;
+      const a = typeof pair[0] === 'number' ? pair[0] : parseFloat(pair[0]);
+      const b = typeof pair[1] === 'number' ? pair[1] : parseFloat(pair[1]);
+      if (isNaN(a) || isNaN(b)) return pair;
+      return a >= b ? [a, b] : [b, a];
+    }
+
+    function buildSortedPairHtml(analysis, type, dotStructure1, dotStructure2) {
+      if (!analysis || !analysis.pair || !Array.isArray(analysis.pair) || analysis.pair.length !== 2) return '';
+      const sortedPair = sortPairValues(analysis.pair);
+      const isClosest = type === 'closest';
+      const originalPair = analysis.pair;
+      const indexes = analysis.indexes;
+      const originalVal1 = originalPair[0];
+      const originalVal2 = originalPair[1];
       
-      const numStr = number.toString().padStart(dotStructure.totalLength, '0');
-      
-      if (numStr.length < dotStructure.totalLength) {
-        const padded = numStr.padStart(dotStructure.totalLength, '0');
-        const leftPart = padded.substring(0, dotStructure.leftDigits);
-        const rightPart = padded.substring(dotStructure.leftDigits);
-        return `${leftPart}.${rightPart}`;
+      let val1, val2, idx1, idx2, section1, section2;
+      if (sortedPair[0] === originalVal1) {
+        val1 = sortedPair[0]; section1 = 'بخش ۱'; idx1 = indexes[0];
+        val2 = sortedPair[1]; section2 = 'بخش ۲'; idx2 = indexes[1];
       } else {
-        const leftPart = numStr.substring(0, dotStructure.leftDigits);
-        const rightPart = numStr.substring(dotStructure.leftDigits, dotStructure.leftDigits + dotStructure.rightDigits);
-        return `${leftPart}.${rightPart}`;
-      }
-    }
-
-    function parseNumberInput(str) { 
-      if(!str) return {value: NaN, original: str, dotStructure: {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0}}; 
-      
-      const original = str.toString();
-      const dotStructure = extractDotStructure(original);
-      
-      const cleaned = str.toString()
-        .replace(/[\s،]/g, '')
-        .replace(/,/g, '')
-        .replace(/\./g, '');
-      
-      return {
-        value: parseFloat(cleaned),
-        original: original,
-        dotStructure: dotStructure
-      }; 
-    }
-
-    function formatNumberBasedOnInput(number, originalInput) {
-      if (!originalInput) return number.toString();
-      
-      const parsed = parseNumberInput(originalInput);
-      return formatNumberWithDotStructure(number, parsed.dotStructure);
-    }
-
-    function formatWithDots(number){ 
-      return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); 
-    }
-
-    function manualPruneOldEntries(days = 365) {
-      const entries = storageGet('entries') || [];
-      const cutoff = Date.now() - (days * 24 * 60 * 60 * 1000);
-      const kept = entries.filter(e => new Date(e.dateISO).getTime() >= cutoff);
-      const deletedCount = entries.length - kept.length;
-      
-      if (deletedCount > 0) {
-        storageSet('entries', kept);
-        renderHistory();
-        return deletedCount;
-      }
-      return 0;
-    }
-
-    function showSystemStats() {
-      const entries = storageGet('entries') || [];
-      const pairs = storageGet('pairs') || [];
-      const categories = storageGet('categories') || [];
-      
-      const now = new Date();
-      const thirtyDaysAgo = new Date(now.getTime() - (30 * 24 * 60 * 60 * 1000));
-      
-      const recentEntries = entries.filter(e => new Date(e.dateISO) >= thirtyDaysAgo);
-      const oldestEntry = entries.length > 0 ? 
-        new Date(Math.min(...entries.map(e => new Date(e.dateISO).getTime()))) : null;
-      
-      const dataSize = JSON.stringify({
-        pairs: pairs,
-        entries: entries,
-        categories: categories
-      }).length;
-      
-      let statsHTML = `
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="text-xs muted">کل رکوردها</div>
-            <div class="font-bold text-lg text-green-400">${entries.length}</div>
-          </div>
-          <div class="stat-item">
-            <div class="text-xs muted">رکوردهای ۳۰ روزه</div>
-            <div class="font-bold text-lg text-blue-400">${recentEntries.length}</div>
-          </div>
-          <div class="stat-item">
-            <div class="text-xs muted">جفت‌ارزها</div>
-            <div class="font-bold text-lg text-yellow-400">${pairs.length}</div>
-          </div>
-          <div class="stat-item">
-            <div class="text-xs muted">دسته‌بندی‌ها</div>
-            <div class="font-bold text-lg text-purple-400">${categories.length}</div>
-          </div>
-        </div>
-        
-        <div class="bg-white/5 p-3 rounded mt-4">
-          <div class="text-xs muted mb-2">📅 اطلاعات زمانی:</div>
-          <div class="text-sm space-y-1">
-            <div>قدیمی‌ترین رکورد: <span class="font-mono">${oldestEntry ? formatGregorian(oldestEntry.toISOString()) : '---'}</span></div>
-            <div>جدیدترین رکورد: <span class="font-mono">${entries.length > 0 ? formatGregorian(entries[entries.length-1].dateISO) : '---'}</span></div>
-          </div>
-        </div>
-        
-        <div class="bg-white/5 p-3 rounded mt-4">
-          <div class="text-xs muted mb-2">💾 فضای ذخیره‌سازی:</div>
-          <div class="text-sm space-y-1">
-            <div>حجم داده‌ها: <span class="font-bold text-cyan-400">${(dataSize / 1024).toFixed(2)} KB</span></div>
-          </div>
-        </div>
-        
-        <div class="bg-white/5 p-3 rounded mt-4">
-          <div class="text-xs muted mb-2">🔧 عملکرد سیستم:</div>
-          <div class="text-sm space-y-1">
-            <div>حذف خودکار: <span class="text-red-400 font-bold">❌ غیرفعال</span></div>
-            <div>ذخیره تاریخچه: <span class="text-green-400 font-bold">✅ کامل</span></div>
-            <div>آخرین بروزرسانی: <span class="font-mono">${new Date().toLocaleString('fa-IR')}</span></div>
-          </div>
-        </div>
-      `;
-      
-      if ($('stats_content')) {
-        $('stats_content').innerHTML = statsHTML;
+        val1 = sortedPair[0]; section1 = 'بخش ۲'; idx1 = indexes[1];
+        val2 = sortedPair[1]; section2 = 'بخش ۱'; idx2 = indexes[0];
       }
       
-      if ($('stats_modal')) {
-        $('stats_modal').classList.remove('hidden');
-        $('stats_modal').classList.add('center-modal');
-      }
-    }
-
-    function manageBackups() {
-      const entries = storageGet('entries') || [];
-      const pairs = storageGet('pairs') || [];
-      const categories = storageGet('categories') || [];
-      
-      let backupsHTML = `
-        <div class="mb-4">
-          <h5 class="font-semibold mb-2 flex items-center gap-2">
-            <span>💾</span> بک‌آپ فعلی:
-          </h5>
-          <div class="backup-item">
-            <div class="flex justify-between items-center mb-3">
-              <div>
-                <div class="font-semibold">بک‌آپ لحظه‌ای سیستم</div>
-                <div class="text-xs muted">تاریخ ایجاد: ${new Date().toLocaleString('fa-IR')}</div>
-              </div>
-              <button onclick="createBackup()" class="small-btn bg-green-600 hover:bg-green-700">
-                📥 ایجاد بک‌آپ جدید
-              </button>
-            </div>
-            <div class="stats-grid">
-              <div class="stat-item">
-                <div class="text-xs muted">رکوردها</div>
-                <div class="font-bold text-green-400">${entries.length}</div>
-              </div>
-              <div class="stat-item">
-                <div class="text-xs muted">جفت‌ارزها</div>
-                <div class="font-bold text-yellow-400">${pairs.length}</div>
-              </div>
-              <div class="stat-item">
-                <div class="text-xs muted">دسته‌بندی‌ها</div>
-                <div class="font-bold text-purple-400">${categories.length}</div>
-              </div>
-              <div class="stat-item">
-                <div class="text-xs muted">حجم داده</div>
-                <div class="font-bold text-cyan-400">${(JSON.stringify({pairs, entries, categories}).length / 1024).toFixed(1)} KB</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="border-t border-white/10 pt-4">
-          <h5 class="font-semibold mb-2 flex items-center gap-2">
-            <span>📋</span> راهنمای بازیابی:
-          </h5>
-          <div class="bg-white/5 p-3 rounded text-xs space-y-2">
-            <div class="flex items-start gap-2">
-              <span class="text-green-400">✅</span>
-              <div><strong>بارگذاری بک‌آپ:</strong> از دکمه "بارگذاری بک‌آپ" در بخش مدیریت جفت‌ارز استفاده کنید</div>
-            </div>
-            <div class="flex items-start gap-2">
-              <span class="text-blue-400">💾</span>
-              <div><strong>دانلود بک‌آپ:</strong> همیشه یک کپی از فایل JSON در مکان امن نگه دارید</div>
-            </div>
-            <div class="flex items-start gap-2">
-              <span class="text-yellow-400">⚠️</span>
-              <div><strong>هشدار:</strong> بازیابی بک‌آپ، داده‌های فعلی را با داده‌های بک‌آپ جایگزین می‌کند</div>
-            </div>
-            <div class="flex items-start gap-2">
-              <span class="text-red-400">🔒</span>
-              <div><strong>امنیت:</strong> فایل‌های بک‌آپ حاوی تمام اطلاعات شما هستند، آنها را در مکان امن نگه دارید</div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="border-t border-white/10 pt-4 mt-4">
-          <h5 class="font-semibold mb-2 flex items-center gap-2">
-            <span>🛠️</span> ابزارهای پیشرفته:
-          </h5>
-          <div class="grid grid-cols-1 gap-2">
-            <button onclick="exportFullBackup()" class="small-btn bg-blue-600 hover:bg-blue-700 w-full">
-              📊 دانلود بک‌آپ کامل با آمار
-            </button>
-            <button onclick="validateData()" class="small-btn bg-purple-600 hover:bg-purple-700 w-full">
-              🔍 بررسی یکپارچگی داده‌ها
-            </button>
-          </div>
-        </div>
-      `;
-      
-      if ($('backups_content')) {
-        $('backups_content').innerHTML = backupsHTML;
-      }
-      
-      if ($('backups_modal')) {
-        $('backups_modal').classList.remove('hidden');
-        $('backups_modal').classList.add('center-modal');
-      }
-    }
-
-    function createBackup() {
-      const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-      const entries = storageGet('entries') || [];
-      const pairs = storageGet('pairs') || [];
-      const categories = storageGet('categories') || [];
-      
-      const payload = { 
-        pairs: pairs, 
-        entries: entries, 
-        categories: categories,
-        meta: {
-          created: new Date().toISOString(),
-          version: '2.0',
-          entryCount: entries.length,
-          pairCount: pairs.length,
-          categoryCount: categories.length,
-          dataSize: JSON.stringify({pairs, entries, categories}).length,
-          backupId: uid(),
-          pairInfo: pairs.map(p => ({
-            id: p.id,
-            name: p.name,
-            categoryId: p.categoryId
-          }))
-        }
-      };
-      
-      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json;charset=utf-8'});
-      const url = URL.createObjectURL(blob); 
-      const a = document.createElement('a'); 
-      a.href = url; 
-      a.download = `calculator_pro_center_w_d-backup-${timestamp}.json`; 
-      document.body.appendChild(a); 
-      a.click(); 
-      a.remove(); 
-      URL.revokeObjectURL(url);
-      
-      showToast(`بک‌آپ با موفقیت ایجاد و دانلود شد!\n📁 حجم: ${(blob.size / 1024).toFixed(2)} KB`, 'success');
-    }
-
-    function exportFullBackup() {
-      const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-      const entries = storageGet('entries') || [];
-      const pairs = storageGet('pairs') || [];
-      const categories = storageGet('categories') || [];
-      
-      const stats = {
-        totalEntries: entries.length,
-        totalPairs: pairs.length,
-        totalCategories: categories.length,
-        dateRange: {
-          oldest: entries.length > 0 ? Math.min(...entries.map(e => new Date(e.dateISO).getTime())) : null,
-          newest: entries.length > 0 ? Math.max(...entries.map(e => new Date(e.dateISO).getTime())) : null
-        },
-        pairUsage: {},
-        categoryDistribution: {}
-      };
-      
-      entries.forEach(entry => {
-        const pairName = pairs.find(p => p.id === entry.pairId)?.name || 'نامشخص';
-        stats.pairUsage[pairName] = (stats.pairUsage[pairName] || 0) + 1;
-      });
-      
-      pairs.forEach(pair => {
-        const categoryName = categories.find(c => c.id === pair.categoryId)?.name || 'بدون دسته‌بندی';
-        stats.categoryDistribution[categoryName] = (stats.categoryDistribution[categoryName] || 0) + 1;
-      });
-      
-      const payload = { 
-        data: {
-          pairs: pairs, 
-          entries: entries, 
-          categories: categories
-        },
-        statistics: stats,
-        meta: {
-          exportType: 'full_backup_with_stats',
-          created: new Date().toISOString(),
-          version: '2.0',
-          generator: 'ماشین حساب تحلیلی '
-        }
-      };
-      
-      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json;charset=utf-8'});
-      const url = URL.createObjectURL(blob); 
-      const a = document.createElement('a'); 
-      a.href = url; 
-      a.download = `calculator_pro_center_w_d-full-backup-${timestamp}.json`; 
-      document.body.appendChild(a); 
-      a.click(); 
-      a.remove(); 
-      URL.revokeObjectURL(url);
-      
-      showToast(`بک‌آپ کامل با آمار ایجاد شد!\n📁 حجم: ${(blob.size / 1024).toFixed(2)} KB`, 'success');
-    }
-
-    function validateData() {
-      const entries = storageGet('entries') || [];
-      const pairs = storageGet('pairs') || [];
-      const categories = storageGet('categories') || [];
-      
-      let issues = [];
-      let warnings = [];
-      
-      entries.forEach((entry, index) => {
-        if (!entry.id) issues.push(`رکورد ${index + 1}: فاقد شناسه منحصر به فرد`);
-        if (!entry.dateISO) issues.push(`رکورد ${index + 1}: فاقد تاریخ`);
-        if (entry.pairId && !pairs.find(p => p.id === entry.pairId)) {
-          warnings.push(`رکورد ${index + 1}: جفت‌ارز مرجع حذف شده`);
-        }
-      });
-      
-      pairs.forEach((pair, index) => {
-        if (!pair.id) issues.push(`جفت‌ارز ${index + 1}: فاقد شناسه`);
-        if (!pair.name) issues.push(`جفت‌ارز ${index + 1}: فاقد نام`);
-        if (pair.categoryId && !categories.find(c => c.id === pair.categoryId)) {
-          warnings.push(`جفت‌ارز ${pair.name}: دسته‌بندی مرجع حذف شده`);
-        }
-      });
-      
-      categories.forEach((category, index) => {
-        if (!category.id) issues.push(`دسته‌بندی ${index + 1}: فاقد شناسه`);
-        if (!category.name) issues.push(`دسته‌بندی ${index + 1}: فاقد نام`);
-      });
-      
-      let resultMessage = '🔍 نتیجه بررسی یکپارچگی داده‌ها:\n\n';
-      
-      if (issues.length === 0 && warnings.length === 0) {
-        resultMessage += '✅ تمام داده‌ها سالم و یکپارچه هستند!\n';
-        resultMessage += `📊 آمار کلی:\n`;
-        resultMessage += `• ${entries.length} رکورد سالم\n`;
-        resultMessage += `• ${pairs.length} جفت‌ارز سالم\n`;
-        resultMessage += `• ${categories.length} دسته‌بندی سالم`;
+      let display1, display2;
+      if (section1 === 'بخش ۱') {
+        display1 = formatNumberWithDotStructure(val1, dotStructure1);
+        display2 = formatNumberWithDotStructure(val2, dotStructure2);
       } else {
-        if (issues.length > 0) {
-          resultMessage += `❌ مشکلات جدی (${issues.length}):\n`;
-          issues.slice(0, 5).forEach(issue => resultMessage += `• ${issue}\n`);
-          if (issues.length > 5) resultMessage += `• ... و ${issues.length - 5} مشکل دیگر\n`;
-          resultMessage += '\n';
-        }
-        
-        if (warnings.length > 0) {
-          resultMessage += `⚠️ هشدارها (${warnings.length}):\n`;
-          warnings.slice(0, 5).forEach(warning => resultMessage += `• ${warning}\n`);
-          if (warnings.length > 5) resultMessage += `• ... و ${warnings.length - 5} هشدار دیگر\n`;
-        }
+        display1 = formatNumberWithDotStructure(val1, dotStructure2);
+        display2 = formatNumberWithDotStructure(val2, dotStructure1);
       }
       
-      alert(resultMessage);
+      const boxClass = isClosest ? 'closest-value' : 'farthest-value';
+      const icon = isClosest ? '🟢' : '🟠';
+      const label = isClosest ? 'نزدیک‌ترین زوج' : 'دورترین زوج';
+      
+      return `
+        <div class="analysis-box ${isClosest ? 'closest' : 'farthest'}">
+          <div class="text-xs muted mb-1">${icon} ${label}</div>
+          <div class="pair-values-row">
+            <div class="pair-value-box ${boxClass}" onclick="copyToClipboard('${display1}')" title="کلیک برای کپی: ${display1}">
+              <span>${display1}</span>
+              <span class="copy-hint">${section1} • #${idx1}</span>
+            </div>
+            <span class="text-muted">↔</span>
+            <div class="pair-value-box ${boxClass}" onclick="copyToClipboard('${display2}')" title="کلیک برای کپی: ${display2}">
+              <span>${display2}</span>
+              <span class="copy-hint">${section2} • #${idx2}</span>
+            </div>
+          </div>
+          <div class="text-xs muted mt-2 text-center">
+            اختلاف: <span class="font-bold ${isClosest ? 'text-green-400' : 'text-orange-400'}">${analysis.difference}</span>
+            &nbsp;|&nbsp;
+            شماره نتایج: <span class="text-yellow-400 font-bold">${indexes[0]}/${indexes[1]}</span>
+          </div>
+        </div>
+      `;
     }
 
+    function renderResultsDisplay(results1, results2, closest, farthest) {
+      if (!analysisResult) return;
+      let html = '';
+      if (closest && closest.pair) html += buildSortedPairHtml(closest, 'closest', {hasDot:false}, {hasDot:false});
+      if (farthest && farthest.pair) html += buildSortedPairHtml(farthest, 'farthest', {hasDot:false}, {hasDot:false});
+      if (!html) {
+        if (inputY1 && inputY2 && inputY1.value && inputY2.value) analysisResult.textContent = 'تحلیل انجام شد ولی زوجی یافت نشد.';
+        else analysisResult.textContent = 'لطفاً اعداد را وارد کنید.';
+        return;
+      }
+      analysisResult.innerHTML = html;
+    }
+
+    function getFarthestForEntry(e) {
+      if (e.farthest && e.farthest.pair && Array.isArray(e.farthest.pair) && e.farthest.pair.length === 2) return e.farthest;
+      if (e.results1 && e.results2 && Array.isArray(e.results1) && Array.isArray(e.results2) && e.results1.length > 0 && e.results2.length > 0)
+        return findFarthestPairAcrossSets(e.results1, e.results2);
+      return null;
+    }
+
+    function buildAnalysisHtmlForEntry(e) {
+      let html = '';
+      const ds1 = (e.dotStructures && e.dotStructures.y1) || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0};
+      const ds2 = (e.dotStructures && e.dotStructures.y2) || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0};
+      if (e.closest && e.closest.pair) html += buildSortedPairHtml(e.closest, 'closest', ds1, ds2);
+      const farthest = getFarthestForEntry(e);
+      if (farthest && farthest.pair) html += buildSortedPairHtml(farthest, 'farthest', ds1, ds2);
+      return html;
+    }
+
+    /* ============================================================
+       ۷) مدیریت جفت‌ارزها و دسته‌بندی‌ها
+       ============================================================ */
     function upgradePairsWithSortOrder() {
       const pairs = storageGet('pairs') || [];
       let changed = false;
-      pairs.forEach((p, index) => {
-        if (p.sortOrder === undefined) {
-          p.sortOrder = index;
-          changed = true;
-        }
-      });
-      if (changed) {
-        storageSet('pairs', pairs);
-      }
+      pairs.forEach((p, index) => { if (p.sortOrder === undefined) { p.sortOrder = index; changed = true; } });
+      if (changed) storageSet('pairs', pairs);
     }
 
     function getNextSortOrder() {
       const pairs = storageGet('pairs') || [];
       if (pairs.length === 0) return 0;
-      const maxOrder = Math.max(...pairs.map(p => p.sortOrder !== undefined ? p.sortOrder : 0));
-      return maxOrder + 1;
+      return Math.max(...pairs.map(p => p.sortOrder !== undefined ? p.sortOrder : 0)) + 1;
     }
 
     function sortPairsByOrder(pairs) {
@@ -1467,15 +816,7 @@
       if(!name || !name.trim()) return;
       const pairs = storageGet('pairs')||[];
       const selectedCategory = categorySelect ? categorySelect.value : null;
-      const newOrder = getNextSortOrder();
-      
-      pairs.push({
-        id: uid(), 
-        name: name.trim(),
-        categoryId: selectedCategory || null,
-        sortOrder: newOrder
-      });
-      
+      pairs.push({ id: uid(), name: name.trim(), categoryId: selectedCategory || null, sortOrder: getNextSortOrder() });
       storageSet('pairs', pairs);
       renderPairs();
     }
@@ -1483,45 +824,17 @@
     function renderPairs(){
       const pairs = storageGet('pairs') || [];
       const sortedPairs = sortPairsByOrder(pairs);
-      
       if(pairSelect) pairSelect.innerHTML = '';
-      if(historyPairFilter) {
-        historyPairFilter.innerHTML = '<option value="">همه جفت‌ارزها</option>';
-      }
-      if(multiDatePairFilter) {
-        multiDatePairFilter.innerHTML = '<option value="">همه جفت‌ارزها</option>';
-      }
-      
+      if(historyPairFilter) historyPairFilter.innerHTML = '<option value="">همه جفت‌ارزها</option>';
+      if(multiDatePairFilter) multiDatePairFilter.innerHTML = '<option value="">همه جفت‌ارزها</option>';
       sortedPairs.forEach(p => {
-        if(pairSelect){
-          const opt = document.createElement('option');
-          opt.value = p.id;
-          opt.textContent = p.name;
-          pairSelect.appendChild(opt);
-        }
-        if(historyPairFilter){
-          const opt2 = document.createElement('option');
-          opt2.value = p.id;
-          opt2.textContent = p.name;
-          historyPairFilter.appendChild(opt2);
-        }
-        if(multiDatePairFilter){
-          const opt3 = document.createElement('option');
-          opt3.value = p.id;
-          opt3.textContent = p.name;
-          multiDatePairFilter.appendChild(opt3);
-        }
+        if(pairSelect){ const opt = document.createElement('option'); opt.value = p.id; opt.textContent = p.name; pairSelect.appendChild(opt); }
+        if(historyPairFilter){ const opt = document.createElement('option'); opt.value = p.id; opt.textContent = p.name; historyPairFilter.appendChild(opt); }
+        if(multiDatePairFilter){ const opt = document.createElement('option'); opt.value = p.id; opt.textContent = p.name; multiDatePairFilter.appendChild(opt); }
       });
-      
-      if(sortedPairs.length === 0){
-        if(pairSelect){
-          const opt = document.createElement('option');
-          opt.value = '';
-          opt.textContent = 'ابتدا یک جفت‌ارز اضافه کنید';
-          pairSelect.appendChild(opt);
-        }
+      if(sortedPairs.length === 0 && pairSelect){
+        const opt = document.createElement('option'); opt.value = ''; opt.textContent = 'ابتدا یک جفت‌ارز اضافه کنید'; pairSelect.appendChild(opt);
       }
-      
       renderCategories();
     }
 
@@ -1533,9 +846,7 @@
       if(categorySelect){
         categorySelect.innerHTML = '<option value="">بدون دسته‌بندی</option>';
         categories.forEach(cat => {
-          const opt = document.createElement('option');
-          opt.value = cat.id;
-          opt.textContent = cat.name;
+          const opt = document.createElement('option'); opt.value = cat.id; opt.textContent = cat.name;
           categorySelect.appendChild(opt);
         });
       }
@@ -1548,10 +859,7 @@
           categories.forEach(cat => {
             const div = document.createElement('div');
             div.className = 'flex justify-between items-center p-1 px-2 rounded category-item';
-            div.innerHTML = `
-              <span class="text-xs">${cat.name}</span>
-              <span class="text-xs muted">${sortedPairs.filter(p => p.categoryId === cat.id).length} جفت‌ارز</span>
-            `;
+            div.innerHTML = `<span class="text-xs">${cat.name}</span><span class="text-xs muted">${sortedPairs.filter(p => p.categoryId === cat.id).length} جفت‌ارز</span>`;
             categoriesList.appendChild(div);
           });
         }
@@ -1559,17 +867,11 @@
       
       if(categoriesContainer){
         categoriesContainer.innerHTML = '';
-        
         const uncategorizedPairs = sortedPairs.filter(p => !p.categoryId);
-        if(uncategorizedPairs.length > 0){
-          renderCategorySection(null, 'بدون دسته‌بندی', uncategorizedPairs);
-        }
-        
+        if(uncategorizedPairs.length > 0) renderCategorySection(null, 'بدون دسته‌بندی', uncategorizedPairs);
         categories.forEach(category => {
           const categoryPairs = sortedPairs.filter(p => p.categoryId === category.id);
-          if(categoryPairs.length > 0){
-            renderCategorySection(category.id, category.name, categoryPairs);
-          }
+          if(categoryPairs.length > 0) renderCategorySection(category.id, category.name, categoryPairs);
         });
       }
     }
@@ -1578,34 +880,30 @@
       const section = document.createElement('div');
       section.className = 'category-section';
       section.innerHTML = `
-        <div class="category-header flex justify-between items-center" data-category="${categoryId || ''}">
+        <div class="category-header flex justify-between items-center">
           <div class="font-semibold text-sm">${categoryName} (${pairs.length})</div>
           <div class="muted text-xs">▼</div>
         </div>
         <div class="category-content">
-          <ul class="space-y-2 pairs-list-${categoryId || 'uncategorized'}"></ul>
+          <ul class="space-y-2"></ul>
         </div>
       `;
-      
       categoriesContainer.appendChild(section);
       
-      const pairsList = section.querySelector(`.pairs-list-${categoryId || 'uncategorized'}`);
+      const pairsList = section.querySelector('.category-content ul');
       pairs.forEach(p => {
         const li = document.createElement('li');
         li.className = 'flex items-center justify-between gap-2 p-2 rounded bg-white/5';
-        
         const categories = storageGet('categories') || [];
         const categoryOptions = categories.map(cat => 
           `<option value="${cat.id}" ${p.categoryId === cat.id ? 'selected' : ''}>${cat.name}</option>`
         ).join('');
-        
         li.innerHTML = `
           <div class="flex-1 text-sm">${p.name}</div>
           <div class="flex gap-1">
             <select class="small-btn bg-slate-600 text-xs move-category" data-id="${p.id}">
               <option value="">انتقال به...</option>
               ${categoryOptions}
-              <option value="" ${!p.categoryId ? 'selected' : ''}>بدون دسته‌بندی</option>
             </select>
             <button data-action="up" data-id="${p.id}" class="small-btn bg-slate-600">▲</button>
             <button data-action="down" data-id="${p.id}" class="small-btn bg-slate-600">▼</button>
@@ -1626,10 +924,7 @@
     function addCategory(name){
       if(!name || !name.trim()) return;
       const categories = storageGet('categories') || [];
-      if(categories.some(cat => cat.name === name.trim())){
-        alert('این نام دسته‌بندی قبلاً وجود دارد!');
-        return;
-      }
+      if(categories.some(cat => cat.name === name.trim())){ alert('این نام دسته‌بندی قبلاً وجود دارد!'); return; }
       categories.push({id: uid(), name: name.trim()});
       storageSet('categories', categories);
       renderCategories();
@@ -1637,34 +932,20 @@
 
     function deleteCategory(){
       const selectedCategoryId = categorySelect ? categorySelect.value : null;
-      if(!selectedCategoryId){
-        alert('لطفاً یک دسته‌بندی را انتخاب کنید!');
-        return;
-      }
-      
+      if(!selectedCategoryId){ alert('لطفاً یک دسته‌بندی را انتخاب کنید!'); return; }
       const categories = storageGet('categories') || [];
       const category = categories.find(cat => cat.id === selectedCategoryId);
       if(!category) return;
-      
       const pairs = storageGet('pairs') || [];
       const pairsInCategory = pairs.filter(p => p.categoryId === selectedCategoryId);
-      
       if(pairsInCategory.length > 0){
-        if(!confirm(`دسته‌بندی "${category.name}" دارای ${pairsInCategory.length} جفت‌ارز است. آیا می‌خواهید این دسته‌بندی حذف شود و جفت‌ارزهای آن به "بدون دسته‌بندی" منتقل شوند؟`)){
-          return;
-        }
-        pairsInCategory.forEach(p => {
-          p.categoryId = null;
-        });
+        if(!confirm(`دسته‌بندی "${category.name}" دارای ${pairsInCategory.length} جفت‌ارز است. آیا حذف شود و جفت‌ارزها به "بدون دسته‌بندی" منتقل شوند؟`)) return;
+        pairsInCategory.forEach(p => { p.categoryId = null; });
         storageSet('pairs', pairs);
       } else {
-        if(!confirm(`آیا از حذف دسته‌بندی "${category.name}" مطمئن هستید؟`)){
-          return;
-        }
+        if(!confirm(`آیا از حذف دسته‌بندی "${category.name}" مطمئن هستید؟`)) return;
       }
-      
-      const updatedCategories = categories.filter(cat => cat.id !== selectedCategoryId);
-      storageSet('categories', updatedCategories);
+      storageSet('categories', categories.filter(cat => cat.id !== selectedCategoryId));
       renderCategories();
       renderPairs();
     }
@@ -1672,533 +953,101 @@
     function movePairToCategory(pairId, newCategoryId){
       const pairs = storageGet('pairs')||[];
       const pair = pairs.find(p => p.id === pairId);
-      if(pair){
-        pair.categoryId = newCategoryId || null;
-        storageSet('pairs', pairs);
-        renderPairs();
-      }
-    }
-
-    if(addPairBtn) addPairBtn.addEventListener('click', ()=>{ addPair(newPairName ? newPairName.value : ''); if(newPairName) newPairName.value=''; });
-    if(clearPairsBtn) clearPairsBtn.addEventListener('click', ()=>{ if(confirm('آیا همه جفت‌ارزها حذف شوند؟')){ storageSet('pairs', []); renderPairs(); } });
-    if(addCategoryBtn) addCategoryBtn.addEventListener('click', () => { addCategory(newCategoryName ? newCategoryName.value : ''); if(newCategoryName) newCategoryName.value = ''; });
-    if(deleteCategoryBtn) deleteCategoryBtn.addEventListener('click', deleteCategory);
-
-    if(categoriesContainer){
-      categoriesContainer.addEventListener('click', (e)=>{
-        const btn = e.target.closest('button'); if(!btn) return;
-        const action = btn.dataset.action; const id = btn.dataset.id;
-        const pairs = storageGet('pairs')||[];
-        
-        if(action === 'delete'){ 
-          if(!confirm('آیا حذف شود؟')) return; 
-          const idx = pairs.findIndex(p => p.id === id);
-          if(idx !== -1) {
-            pairs.splice(idx,1); 
-            storageSet('pairs', pairs); 
-            renderPairs(); 
-          }
-        }
-        
-        if(action === 'edit'){ 
-          const idx = pairs.findIndex(p => p.id === id);
-          if(idx !== -1) {
-            const newName = prompt('نام جدید:', pairs[idx].name); 
-            if(newName && newName.trim()){ 
-              pairs[idx].name = newName.trim(); 
-              storageSet('pairs', pairs); 
-              renderPairs(); 
-            }
-          }
-        }
-
-        if(action === 'up' || action === 'down') {
-          const clickedPair = pairs.find(p => p.id === id);
-          if(!clickedPair) return;
-
-          const categoryPairs = sortPairsByOrder(pairs.filter(p => p.categoryId === clickedPair.categoryId));
-          const catIdx = categoryPairs.findIndex(p => p.id === id);
-          
-          if(catIdx === -1) return;
-
-          if(action === 'up' && catIdx > 0) {
-            const targetPair = categoryPairs[catIdx - 1];
-            const tempOrder = clickedPair.sortOrder;
-            clickedPair.sortOrder = targetPair.sortOrder;
-            targetPair.sortOrder = tempOrder;
-            storageSet('pairs', pairs);
-            renderPairs();
-          }
-
-          if(action === 'down' && catIdx < categoryPairs.length - 1) {
-            const targetPair = categoryPairs[catIdx + 1];
-            const tempOrder = clickedPair.sortOrder;
-            clickedPair.sortOrder = targetPair.sortOrder;
-            targetPair.sortOrder = tempOrder;
-            storageSet('pairs', pairs);
-            renderPairs();
-          }
-        }
-      });
-      
-      categoriesContainer.addEventListener('change', (e) => {
-        if(e.target.classList.contains('move-category')){
-          const pairId = e.target.dataset.id;
-          const newCategoryId = e.target.value || null;
-          movePairToCategory(pairId, newCategoryId);
-        }
-      });
+      if(pair){ pair.categoryId = newCategoryId || null; storageSet('pairs', pairs); renderPairs(); }
     }
 
     /* ============================================================
-       ---------- فرمول‌های اصلی ----------
+       ۸) رندر تاریخچه
        ============================================================ */
-
-    function calculateForOneInput(yStr, outputContainer) {
-      if(!outputContainer) return [];
-      
-      outputContainer.innerHTML = '';
-      if (!yStr) return [];
-
-      const parsed = parseNumberInput(yStr);
-      const y = parsed.value;
-
-      if (isNaN(y)) throw new Error(`ورودی "${yStr}" یک عدد معتبر نیست.`);
-      if (y < 0) throw new Error("لطفاً فقط اعداد مثبت وارد کنید.");
-
-      const results = [
-        Math.floor(Math.pow(Math.sqrt(y) - 0.13, 2)),
-        Math.floor(Math.pow(Math.sqrt(y) - 0.25, 2)),
-        Math.floor(Math.pow(Math.sqrt(y) + 0.13, 2)),
-        Math.floor(Math.pow(Math.sqrt(y) + 0.25, 2))
-      ];
-
-      const sortedResults = [...results].sort((a, b) => a - b);
-
-      sortedResults.forEach((res, index) => {
-        const displayValue = formatNumberBasedOnInput(res, parsed.original);
-        const span = document.createElement('span');
-        span.className = `box-out box-gray cursor-pointer hover:opacity-80 transition-opacity`;
-        span.title = `کلیک برای کپی: ${displayValue}`;
-        span.innerHTML = `<span class="num-label">${index + 1}.</span> ${displayValue}`;
-        span.addEventListener('click', () => copyToClipboard(displayValue));
-        const p = document.createElement('div'); 
-        p.appendChild(span); 
-        outputContainer.appendChild(p);
-      });
-
-      return sortedResults;
-    }
-
-    /* ===== تابع نزدیک‌ترین ===== */
-    function findClosestPairAcrossSets(set1, set2) {
-      if (!set1 || !set2 || !Array.isArray(set1) || !Array.isArray(set2) || set1.length === 0 || set2.length === 0) {
-        return null;
-      }
-
-      let minDifference = Infinity;
-      let closestPair = null;
-      let closestIndexes = null;
-
-      for (let i = 0; i < set1.length; i++) {
-        for (let j = 0; j < set2.length; j++) {
-          if (typeof set1[i] !== 'number' || typeof set2[j] !== 'number') continue;
-          
-          const diff = Math.abs(set1[i] - set2[j]);
-          if (diff < minDifference) {
-            minDifference = diff;
-            closestPair = [set1[i], set2[j]];
-            closestIndexes = [i + 1, j + 1];
-          }
-        }
+    function renderHistory(){
+      if (multiDateSection && !multiDateSection.classList.contains('hidden')) {
+        const selectedPair = multiDatePairFilter ? multiDatePairFilter.value : null;
+        const selectedDates = dateRanges.filter(r => r.date).map(r => r.date);
+        if (selectedDates.length > 0) { renderMultiDateHistory(selectedPair, selectedDates); return; }
       }
       
-      if (closestPair && Array.isArray(closestPair) && closestPair.length === 2 && 
-          closestIndexes && Array.isArray(closestIndexes) && closestIndexes.length === 2) {
-        return { 
-          pair: closestPair, 
-          difference: minDifference,
-          indexes: closestIndexes
-        };
-      }
-      
-      return null;
-    }
+      const entries = (storageGet('entries')||[]).slice();
+      entries.sort((a,b)=> new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime());
+      if(entriesCount) entriesCount.textContent = entries.length;
+      const filterDate = historyDate && historyDate.value ? new Date(historyDate.value).toDateString() : null;
+      const filterPair = historyPairFilter && historyPairFilter.value ? historyPairFilter.value : null;
+      if(historyList) historyList.innerHTML = '';
 
-    /* ===== تابع دورترین ===== */
-    function findFarthestPairAcrossSets(set1, set2) {
-      if (!set1 || !set2 || !Array.isArray(set1) || !Array.isArray(set2) || set1.length === 0 || set2.length === 0) {
-        return null;
-      }
-
-      let maxDifference = -Infinity;
-      let farthestPair = null;
-      let farthestIndexes = null;
-
-      for (let i = 0; i < set1.length; i++) {
-        for (let j = 0; j < set2.length; j++) {
-          if (typeof set1[i] !== 'number' || typeof set2[j] !== 'number') continue;
-          
-          const diff = Math.abs(set1[i] - set2[j]);
-          if (diff > maxDifference) {
-            maxDifference = diff;
-            farthestPair = [set1[i], set2[j]];
-            farthestIndexes = [i + 1, j + 1];
-          }
-        }
-      }
-      
-      if (farthestPair && Array.isArray(farthestPair) && farthestPair.length === 2 && 
-          farthestIndexes && Array.isArray(farthestIndexes) && farthestIndexes.length === 2) {
-        return { 
-          pair: farthestPair, 
-          difference: maxDifference,
-          indexes: farthestIndexes
-        };
-      }
-      
-      return null;
-    }
-
-    /* ===== رندر نتایج تحلیل (نزدیک‌ترین + دورترین) ===== */
-    function renderResultsDisplay(results1, results2, closest, farthest) {
-      if (!analysisResult) return;
-      
-      let html = '';
-      
-      // نزدیک‌ترین
-      if (closest && closest.pair && Array.isArray(closest.pair) && closest.pair.length === 2 && 
-          closest.indexes && Array.isArray(closest.indexes) && closest.indexes.length === 2) {
-        
-        const formattedPair = `${closest.pair[0]} (بخش ۱) و ${closest.pair[1]} (بخش ۲)`;
-        const formattedDiff = closest.difference;
-        const indexesText = `${closest.indexes[0]}/${closest.indexes[1]}`;
-        
-        html += `
-          <div class="analysis-box closest">
-            <div class="text-xs muted mb-1">🟢 نزدیک‌ترین زوج</div>
-            <div>نزدیک‌ترین زوج: <b class="text-green-400">${formattedPair}</b></div>
-            <div>اختلاف: <b class="text-green-400">${formattedDiff}</b></div>
-            <div>شماره نتایج نزدیک: <b class="text-yellow-400">${indexesText}</b></div>
-            <div class="text-xs muted mt-1">(عدد ${closest.indexes[0]} بخش ۱ با عدد ${closest.indexes[1]} بخش ۲)</div>
-          </div>
-        `;
-      }
-      
-      // دورترین
-      if (farthest && farthest.pair && Array.isArray(farthest.pair) && farthest.pair.length === 2 && 
-          farthest.indexes && Array.isArray(farthest.indexes) && farthest.indexes.length === 2) {
-        
-        const formattedPair = `${farthest.pair[0]} (بخش ۱) و ${farthest.pair[1]} (بخش ۲)`;
-        const formattedDiff = farthest.difference;
-        const indexesText = `${farthest.indexes[0]}/${farthest.indexes[1]}`;
-        
-        html += `
-          <div class="analysis-box farthest">
-            <div class="text-xs muted mb-1">🟠 دورترین زوج</div>
-            <div>دورترین زوج: <b class="text-orange-400">${formattedPair}</b></div>
-            <div>اختلاف: <b class="text-orange-400">${formattedDiff}</b></div>
-            <div>شماره نتایج دور: <b class="text-yellow-400">${indexesText}</b></div>
-            <div class="text-xs muted mt-1">(عدد ${farthest.indexes[0]} بخش ۱ با عدد ${farthest.indexes[1]} بخش ۲)</div>
-          </div>
-        `;
-      }
-      
-      if (!html) {
-        if (inputY1 && inputY2 && inputY1.value && inputY2.value) {
-          analysisResult.textContent = 'تحلیل انجام شد ولی زوجی یافت نشد.';
-        } else {
-          analysisResult.textContent = 'لطفاً اعداد را وارد کنید.';
-        }
-        return;
-      }
-      
-      analysisResult.innerHTML = html;
-    }
-
-    /* ---------- entries save/prune ---------- */
-    function saveEntry(pairId, inputs, results1, results2, closest, farthest, note='', dateISO=null){
-      const entries = storageGet('entries')||[];
-      const si = dateISO || nowISO();
-      
-      const safeClosest = (closest && closest.pair && Array.isArray(closest.pair) && closest.pair.length === 2 && 
-                          closest.indexes && Array.isArray(closest.indexes) && closest.indexes.length === 2) ? closest : null;
-      
-      const safeFarthest = (farthest && farthest.pair && Array.isArray(farthest.pair) && farthest.pair.length === 2 && 
-                           farthest.indexes && Array.isArray(farthest.indexes) && farthest.indexes.length === 2) ? farthest : null;
-      
-      const entry = { 
-        id: uid(), 
-        pairId, 
-        dateISO: si, 
-        dateDisplay: formatGregorian(si), 
-        inputs, 
-        results1: Array.isArray(results1) ? results1 : [], 
-        results2: Array.isArray(results2) ? results2 : [], 
-        closest: safeClosest,
-        farthest: safeFarthest,
-        note,
-        inputFormats: {
-          y1: inputs.originalY1 || '',
-          y2: inputs.originalY2 || ''
-        },
-        dotStructures: {
-          y1: inputs.dotStructureY1 || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0},
-          y2: inputs.dotStructureY2 || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0}
-        }
-      };
-      entries.push(entry); 
-      storageSet('entries', entries);
-      
-      if (AUTO_PRUNE_ENABLED) {
-        pruneOldEntries();
-      }
-      
-      renderHistory();
-    }
-
-    function pruneOldEntries(){
-      if (!AUTO_PRUNE_ENABLED) return;
-      
-      const entries = storageGet('entries')||[];
-      const cutoff = Date.now() - (MAX_DAYS * 24 * 60 * 60 * 1000);
-      const kept = entries.filter(e => new Date(e.dateISO).getTime() >= cutoff);
-      if(kept.length !== entries.length) storageSet('entries', kept);
-    }
-
-    /* ---------- calculate logic ---------- */
-    if(calculateButton) calculateButton.addEventListener('click', ()=>{
-      if(!inputY1 || !inputY2){ if(errorMessage) errorMessage.textContent = 'خطا: برخی فیلدها موجود نیستند.'; return; }
-      if(errorMessage) errorMessage.textContent = '';
-      try{
-        const parsedY1 = parseNumberInput(inputY1.value);
-        const parsedY2 = parseNumberInput(inputY2.value);
-        const y1 = parsedY1.value;
-        const y2 = parsedY2.value;
-        
-        if(isNaN(y1) || isNaN(y2)) throw new Error('لطفاً تمام فیلدها را با اعداد معتبر پر کنید.');
-        if(y1 < 0 || y2 < 0) throw new Error('لطفاً فقط اعداد مثبت وارد کنید.');
-
-        const results1 = calculateForOneInput(inputY1.value, resultsList1);
-        const results2 = calculateForOneInput(inputY2.value, resultsList2);
-
-        const closest = findClosestPairAcrossSets(results1, results2);
-        const farthest = findFarthestPairAcrossSets(results1, results2);
-        renderResultsDisplay(results1, results2, closest, farthest);
-
-        let chosenISO = null;
-        if(datePicker && datePicker.value){
-          const dp = datePicker.value;
-          const now = new Date();
-          const timePart = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}`;
-          const iso = new Date(dp + 'T' + timePart);
-          if(!isNaN(iso)) chosenISO = iso.toISOString();
-        }
-        if(!chosenISO) chosenISO = nowISO();
-
-        const pairId = pairSelect ? pairSelect.value || null : null;
-        const note = noteInput ? noteInput.value || '' : '';
-        
-        saveEntry(pairId, {
-          y1, 
-          y2,
-          originalY1: parsedY1.original,
-          originalY2: parsedY2.original,
-          dotStructureY1: parsedY1.dotStructure,
-          dotStructureY2: parsedY2.dotStructure
-        }, results1, results2, closest, farthest, note, chosenISO);
-
-      }catch(err){ if(errorMessage) errorMessage.textContent = 'خطا: '+err.message; }
-    });
-
-    if(resetButton) resetButton.addEventListener('click', ()=>{
-      if(inputY1) inputY1.value=''; 
-      if(inputY2) inputY2.value=''; 
-      if(resultsList1) resultsList1.innerHTML=''; 
-      if(resultsList2) resultsList2.innerHTML=''; 
-      if(analysisResult) analysisResult.innerHTML=''; 
-      if(errorMessage) errorMessage.textContent=''; 
-    });
-
-    /* ---------- copy to clipboard ---------- */
-    function copyToClipboard(text) {
-      navigator.clipboard.writeText(text).then(() => {
-        showCopySuccess(text);
-      }).catch(err => {
-        console.error('خطا در کپی کردن: ', err);
-        const textArea = document.createElement('textarea');
-        textArea.value = text;
-        document.body.appendChild(textArea);
-        textArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textArea);
-        showCopySuccess(text);
-      });
-    }
-
-    function showCopySuccess(text) {
-      const message = document.createElement('div');
-      message.className = 'fixed top-4 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg z-50 animate-bounce';
-      message.innerHTML = `✅ عدد <strong>${text}</strong> کپی شد`;
-      
-      document.body.appendChild(message);
-      
-      setTimeout(() => {
-        if (document.body.contains(message)) {
-          document.body.removeChild(message);
-        }
-      }, 2000);
-    }
-
-    /* ---------- multi date management ---------- */
-    let dateRanges = [];
-
-    function toggleMultiDateMode() {
-      const isMultiDateActive = multiDateSection.classList.contains('hidden');
-      
-      if (isMultiDateActive) {
-        singleDateSection.classList.add('hidden');
-        multiDateSection.classList.remove('hidden');
-        toggleMultiDateBtn.textContent = 'بازگشت به حالت عادی';
-        toggleMultiDateBtn.classList.remove('bg-blue-600');
-        toggleMultiDateBtn.classList.add('bg-gray-600');
-        
-        if (dateRanges.length === 0) {
-          addDateRange();
-        }
+      let filtered = entries;
+      if(!filterDate){
+        const today = new Date().toDateString();
+        filtered = entries.filter(e => new Date(e.dateISO).toDateString() === today);
       } else {
-        singleDateSection.classList.remove('hidden');
-        multiDateSection.classList.add('hidden');
-        toggleMultiDateBtn.textContent = 'فعال کردن حالت چندتاریخی';
-        toggleMultiDateBtn.classList.remove('bg-gray-600');
-        toggleMultiDateBtn.classList.add('bg-blue-600');
+        filtered = entries.filter(e => new Date(e.dateISO).toDateString() === filterDate);
+      }
+      if(filterPair) filtered = filtered.filter(e => e.pairId === filterPair);
+
+      if(filtered.length === 0){ 
+        if(historyList) historyList.innerHTML = '<div class="muted text-sm text-center py-4">رکوردی جهت نمایش وجود ندارد.</div>'; 
+        return; 
+      }
+
+      filtered.forEach(e => {
+        const pair = (storageGet('pairs')||[]).find(p=>p.id===e.pairId);
+        const pairName = pair?.name || '—';
+        const category = pair ? (storageGet('categories')||[]).find(c=>c.id===pair.categoryId) : null;
         
-        renderHistory();
-      }
-    }
-
-    function addDateRange() {
-      const dateId = uid();
-      dateRanges.push({
-        id: dateId,
-        date: ''
-      });
-      
-      renderDateRanges();
-    }
-
-    function renderDateRanges() {
-      if (!dateRangesContainer) return;
-      
-      dateRangesContainer.innerHTML = '';
-      
-      dateRanges.forEach((range, index) => {
-        const dateItem = document.createElement('div');
-        dateItem.className = 'date-range-item';
-        dateItem.innerHTML = `
-          <div class="flex items-center gap-2">
-            <label class="text-xs muted flex-1">تاریخ ${index + 1}:</label>
-            <button onclick="removeDateRange('${range.id}')" class="small-btn bg-rose-600 hover:bg-rose-700 text-xs" title="حذف این تاریخ">
-              🗑
-            </button>
+        const wrapper = document.createElement('div'); 
+        wrapper.className = 'history-entry-compact flex flex-col gap-3';
+        
+        const ds1 = (e.dotStructures && e.dotStructures.y1) || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0};
+        const ds2 = (e.dotStructures && e.dotStructures.y2) || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0};
+        
+        const results1Html = e.results1 && Array.isArray(e.results1) && e.results1.length ? e.results1.map((val, idx) => {
+          const displayValue = formatNumberWithDotStructure(val, ds1);
+          return `<span class="box-out box-gray cursor-pointer" title="کلیک برای کپی: ${displayValue}" onclick="copyToClipboard('${displayValue}')"><span class="num-label">${idx + 1}.</span> ${displayValue}</span>`;
+        }).join('') : '<span class="text-xs muted">بدون داده</span>';
+        
+        const results2Html = e.results2 && Array.isArray(e.results2) && e.results2.length ? e.results2.map((val, idx) => {
+          const displayValue = formatNumberWithDotStructure(val, ds2);
+          return `<span class="box-out box-gray cursor-pointer" title="کلیک برای کپی: ${displayValue}" onclick="copyToClipboard('${displayValue}')"><span class="num-label">${idx + 1}.</span> ${displayValue}</span>`;
+        }).join('') : '<span class="text-xs muted">بدون داده</span>';
+        
+        const analysisHtml = buildAnalysisHtmlForEntry(e);
+        
+        wrapper.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="text-sm font-semibold">${pairName}</div>
+              ${category ? `<span class="text-xs bg-blue-600 px-2 py-1 rounded">${category.name}</span>` : ''}
+              ${!pair ? `<span class="deleted-pair">حذف شده</span>` : ''}
+            </div>
+            <div class="text-xs muted">${e.dateDisplay}</div>
           </div>
-          <input type="date" 
-                 class="w-full mt-1" 
-                 value="${range.date}"
-                 onchange="updateDateRange('${range.id}', this.value)">
+          <div class="grid grid-cols-2 gap-4">
+            <div><div class="text-xs muted mb-1">بخش ۱</div><div class="flex flex-col gap-1">${results1Html}</div></div>
+            <div><div class="text-xs muted mb-1">بخش ۲</div><div class="flex flex-col gap-1">${results2Html}</div></div>
+          </div>
+          ${analysisHtml}
         `;
-        dateRangesContainer.appendChild(dateItem);
+        
+        const bottom = document.createElement('div'); 
+        bottom.className = 'flex gap-2 justify-end';
+        const viewBtn = document.createElement('button'); 
+        viewBtn.className = 'small-btn bg-indigo-600 hover:bg-indigo-700'; 
+        viewBtn.textContent = 'نمایش جزئیات'; 
+        viewBtn.addEventListener('click', ()=> showDetail(e.id));
+        bottom.appendChild(viewBtn);
+        wrapper.appendChild(bottom);
+        historyList.appendChild(wrapper);
       });
     }
 
-    function updateDateRange(dateId, newDate) {
-      const range = dateRanges.find(r => r.id === dateId);
-      if (range) {
-        range.date = newDate;
-      }
-    }
-
-    function removeDateRange(dateId) {
-      dateRanges = dateRanges.filter(r => r.id !== dateId);
-      renderDateRanges();
-    }
-
-    function applyMultiDateFilter() {
-      const selectedPair = multiDatePairFilter ? multiDatePairFilter.value : null;
-      const selectedDates = dateRanges.filter(r => r.date).map(r => r.date);
-      
-      if (selectedDates.length === 0) {
-        alert('لطفاً حداقل یک تاریخ انتخاب کنید.');
-        return;
-      }
-      
-      renderMultiDateHistory(selectedPair, selectedDates);
-    }
-
-    /* ===== محاسبه پویای دورترین برای رکوردهای قدیمی ===== */
-    function getFarthestForEntry(e) {
-      // اگر رکورد جدید است و farthest دارد
-      if (e.farthest && e.farthest.pair && Array.isArray(e.farthest.pair) && e.farthest.pair.length === 2 &&
-          e.farthest.indexes && Array.isArray(e.farthest.indexes) && e.farthest.indexes.length === 2) {
-        return e.farthest;
-      }
-      // برای رکوردهای قدیمی، از روی results1 و results2 محاسبه کن
-      if (e.results1 && e.results2 && Array.isArray(e.results1) && Array.isArray(e.results2) &&
-          e.results1.length > 0 && e.results2.length > 0) {
-        return findFarthestPairAcrossSets(e.results1, e.results2);
-      }
-      return null;
-    }
-
-    /* ===== ساخت HTML تحلیل برای هر رکورد (نزدیک + دور) ===== */
-    function buildAnalysisHtmlForEntry(e) {
-      let html = '';
-      
-      // نزدیک‌ترین
-      if (e.closest && e.closest.pair && Array.isArray(e.closest.pair) && e.closest.pair.length === 2 &&
-          e.closest.indexes && Array.isArray(e.closest.indexes) && e.closest.indexes.length === 2) {
-        html += `
-        <div class="analysis-box closest">
-          <div class="text-xs muted mb-1">🟢 نزدیک‌ترین زوج</div>
-          <div class="text-sm font-semibold">${e.closest.pair[0]} و ${e.closest.pair[1]}</div>
-          <div class="text-xs muted">اختلاف: ${e.closest.difference}</div>
-          <div class="text-xs font-semibold text-yellow-400 mt-1">شماره نتایج: ${e.closest.indexes[0]}/${e.closest.indexes[1]}</div>
-        </div>
-        `;
-      }
-      
-      // دورترین (پویا برای رکوردهای قدیمی)
-      const farthest = getFarthestForEntry(e);
-      if (farthest && farthest.pair && Array.isArray(farthest.pair) && farthest.pair.length === 2 &&
-          farthest.indexes && Array.isArray(farthest.indexes) && farthest.indexes.length === 2) {
-        html += `
-        <div class="analysis-box farthest">
-          <div class="text-xs muted mb-1">🟠 دورترین زوج</div>
-          <div class="text-sm font-semibold">${farthest.pair[0]} و ${farthest.pair[1]}</div>
-          <div class="text-xs muted">اختلاف: ${farthest.difference}</div>
-          <div class="text-xs font-semibold text-yellow-400 mt-1">شماره نتایج: ${farthest.indexes[0]}/${farthest.indexes[1]}</div>
-        </div>
-        `;
-      }
-      
-      return html;
-    }
+    let dateRanges = [];
 
     function renderMultiDateHistory(pairFilter = null, dates = []) {
       const entries = (storageGet('entries')||[]).slice();
       entries.sort((a,b)=> new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime());
-      
       if(historyList) historyList.innerHTML = '';
       
       let filtered = entries;
-      if(pairFilter){
-        filtered = filtered.filter(e => e.pairId === pairFilter);
-      }
-      
-      const dateFiltered = filtered.filter(e => {
-        const entryDate = e.dateISO.split('T')[0];
-        return dates.includes(entryDate);
-      });
+      if(pairFilter) filtered = filtered.filter(e => e.pairId === pairFilter);
+      const dateFiltered = filtered.filter(e => dates.includes(e.dateISO.split('T')[0]));
       
       if(dateFiltered.length === 0){ 
         if(historyList) historyList.innerHTML = '<div class="muted text-sm text-center py-4">رکوردی جهت نمایش وجود ندارد.</div>'; 
@@ -2208,9 +1057,7 @@
       const groupedByPair = {};
       dateFiltered.forEach(e => {
         const pairId = e.pairId || 'unknown';
-        if (!groupedByPair[pairId]) {
-          groupedByPair[pairId] = [];
-        }
+        if (!groupedByPair[pairId]) groupedByPair[pairId] = [];
         groupedByPair[pairId].push(e);
       });
       
@@ -2234,24 +1081,18 @@
         
         pairEntries.forEach(e => {
           const wrapper = document.createElement('div'); 
-          wrapper.className = 'history-entry-compact flex flex-col gap-3 hover:border-white/20 transition-colors mt-2';
+          wrapper.className = 'history-entry-compact flex flex-col gap-3 mt-2';
+          const ds1 = (e.dotStructures && e.dotStructures.y1) || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0};
+          const ds2 = (e.dotStructures && e.dotStructures.y2) || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0};
           
-          const results1Html = e.results1 && Array.isArray(e.results1) && e.results1.length ? e.results1.map((val, idx) => {
-            const displayValue = formatNumberWithDotStructure(val, e.dotStructures?.y1 || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0});
-            return `<span class="box-out box-gray cursor-pointer hover:opacity-80 transition-opacity" 
-                   title="کلیک برای کپی: ${displayValue}"
-                   onclick="copyToClipboard('${displayValue}')">
-              <span class="num-label">${idx + 1}.</span> ${displayValue}
-            </span>`;
+          const results1Html = e.results1 && Array.isArray(e.results1) ? e.results1.map((val, idx) => {
+            const dv = formatNumberWithDotStructure(val, ds1);
+            return `<span class="box-out box-gray cursor-pointer" onclick="copyToClipboard('${dv}')"><span class="num-label">${idx + 1}.</span> ${dv}</span>`;
           }).join('') : '<span class="text-xs muted">بدون داده</span>';
           
-          const results2Html = e.results2 && Array.isArray(e.results2) && e.results2.length ? e.results2.map((val, idx) => {
-            const displayValue = formatNumberWithDotStructure(val, e.dotStructures?.y2 || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0});
-            return `<span class="box-out box-gray cursor-pointer hover:opacity-80 transition-opacity" 
-                   title="کلیک برای کپی: ${displayValue}"
-                   onclick="copyToClipboard('${displayValue}')">
-              <span class="num-label">${idx + 1}.</span> ${displayValue}
-            </span>`;
+          const results2Html = e.results2 && Array.isArray(e.results2) ? e.results2.map((val, idx) => {
+            const dv = formatNumberWithDotStructure(val, ds2);
+            return `<span class="box-out box-gray cursor-pointer" onclick="copyToClipboard('${dv}')"><span class="num-label">${idx + 1}.</span> ${dv}</span>`;
           }).join('') : '<span class="text-xs muted">بدون داده</span>';
           
           const analysisHtml = buildAnalysisHtmlForEntry(e);
@@ -2261,14 +1102,8 @@
               <div class="text-xs muted">${e.dateDisplay}</div>
             </div>
             <div class="grid grid-cols-2 gap-4">
-              <div>
-                <div class="text-xs muted mb-1">بخش ۱</div>
-                <div class="flex flex-col gap-1">${results1Html}</div>
-              </div>
-              <div>
-                <div class="text-xs muted mb-1">بخش ۲</div>
-                <div class="flex flex-col gap-1">${results2Html}</div>
-              </div>
+              <div><div class="text-xs muted mb-1">بخش ۱</div><div class="flex flex-col gap-1">${results1Html}</div></div>
+              <div><div class="text-xs muted mb-1">بخش ۲</div><div class="flex flex-col gap-1">${results2Html}</div></div>
             </div>
             ${analysisHtml}
           `;
@@ -2276,12 +1111,11 @@
           const bottom = document.createElement('div'); 
           bottom.className = 'flex gap-2 justify-end';
           const viewBtn = document.createElement('button'); 
-          viewBtn.className = 'small-btn bg-indigo-600 hover:bg-indigo-700 rounded transition-colors text-xs'; 
+          viewBtn.className = 'small-btn bg-indigo-600 hover:bg-indigo-700 text-xs'; 
           viewBtn.textContent = 'جزئیات'; 
           viewBtn.addEventListener('click', ()=> showDetail(e.id));
           bottom.appendChild(viewBtn);
           wrapper.appendChild(bottom);
-          
           groupWrapper.appendChild(wrapper);
         });
         
@@ -2289,104 +1123,29 @@
       });
     }
 
-    /* ---------- history rendering & actions ---------- */
-    function renderHistory(){
-      if (multiDateSection && !multiDateSection.classList.contains('hidden')) {
-        const selectedPair = multiDatePairFilter ? multiDatePairFilter.value : null;
-        const selectedDates = dateRanges.filter(r => r.date).map(r => r.date);
-        
-        if (selectedDates.length > 0) {
-          renderMultiDateHistory(selectedPair, selectedDates);
-          return;
+    /* ============================================================
+       ۹) ذخیره و نمایش جزئیات رکورد
+       ============================================================ */
+    function saveEntry(pairId, inputs, results1, results2, closest, farthest, note='', dateISO=null){
+      const entries = storageGet('entries')||[];
+      const si = dateISO || nowISO();
+      const entry = { 
+        id: uid(), pairId, dateISO: si, dateDisplay: formatGregorian(si),
+        inputs,
+        results1: Array.isArray(results1) ? results1 : [],
+        results2: Array.isArray(results2) ? results2 : [],
+        closest: closest || null,
+        farthest: farthest || null,
+        note,
+        inputFormats: { y1: inputs.originalY1 || '', y2: inputs.originalY2 || '' },
+        dotStructures: {
+          y1: inputs.dotStructureY1 || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0},
+          y2: inputs.dotStructureY2 || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0}
         }
-      }
-      
-      const entries = (storageGet('entries')||[]).slice();
-      entries.sort((a,b)=> new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime());
-      if(entriesCount) entriesCount.textContent = entries.length;
-      const filterDate = historyDate && historyDate.value ? new Date(historyDate.value).toDateString() : null;
-      const filterPair = historyPairFilter && historyPairFilter.value ? historyPairFilter.value : null;
-      if(historyList) historyList.innerHTML = '';
-
-      let filtered = entries;
-      if(!filterDate){
-        const today = new Date().toDateString();
-        filtered = entries.filter(e => new Date(e.dateISO).toDateString() === today);
-      } else {
-        filtered = entries.filter(e => new Date(e.dateISO).toDateString() === filterDate);
-      }
-
-      if(filterPair){
-        filtered = filtered.filter(e => e.pairId === filterPair);
-      }
-
-      if(filtered.length === 0){ 
-        if(historyList) historyList.innerHTML = '<div class="muted text-sm text-center py-4">رکوردی جهت نمایش وجود ندارد.</div>'; 
-        return; 
-      }
-
-      safeForEach(filtered, e=>{
-        const pair = (storageGet('pairs')||[]).find(p=>p.id===e.pairId);
-        const pairName = pair?.name || '—';
-        const category = pair ? (storageGet('categories')||[]).find(c=>c.id===pair.categoryId) : null;
-        
-        const wrapper = document.createElement('div'); 
-        wrapper.className = 'history-entry-compact flex flex-col gap-3 hover:border-white/20 transition-colors';
-        
-        const results1Html = e.results1 && Array.isArray(e.results1) && e.results1.length ? e.results1.map((val, idx) => {
-          const displayValue = formatNumberWithDotStructure(val, e.dotStructures?.y1 || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0});
-          return `<span class="box-out box-gray cursor-pointer hover:opacity-80 transition-opacity" 
-                 title="کلیک برای کپی: ${displayValue}"
-                 onclick="copyToClipboard('${displayValue}')">
-            <span class="num-label">${idx + 1}.</span> ${displayValue}
-          </span>`;
-        }).join('') : '<span class="text-xs muted">بدون داده</span>';
-        
-        const results2Html = e.results2 && Array.isArray(e.results2) && e.results2.length ? e.results2.map((val, idx) => {
-          const displayValue = formatNumberWithDotStructure(val, e.dotStructures?.y2 || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0});
-          return `<span class="box-out box-gray cursor-pointer hover:opacity-80 transition-opacity" 
-                 title="کلیک برای کپی: ${displayValue}"
-                 onclick="copyToClipboard('${displayValue}')">
-            <span class="num-label">${idx + 1}.</span> ${displayValue}
-          </span>`;
-        }).join('') : '<span class="text-xs muted">بدون داده</span>';
-        
-        const analysisHtml = buildAnalysisHtmlForEntry(e);
-        
-        wrapper.innerHTML = `
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <div class="text-sm font-semibold">${pairName}</div>
-              ${category ? `<span class="text-xs bg-blue-600 px-2 py-1 rounded">${category.name}</span>` : ''}
-              ${!pair ? `<span class="deleted-pair">حذف شده</span>` : ''}
-            </div>
-            <div class="text-xs muted">${e.dateDisplay}</div>
-          </div>
-          
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <div class="text-xs muted mb-1">بخش ۱</div>
-              <div class="flex flex-col gap-1">${results1Html}</div>
-            </div>
-            <div>
-              <div class="text-xs muted mb-1">بخش ۲</div>
-              <div class="flex flex-col gap-1">${results2Html}</div>
-            </div>
-          </div>
-          
-          ${analysisHtml}
-        `;
-        
-        const bottom = document.createElement('div'); 
-        bottom.className = 'flex gap-2 justify-end';
-        const viewBtn = document.createElement('button'); 
-        viewBtn.className = 'small-btn bg-indigo-600 hover:bg-indigo-700 rounded transition-colors'; 
-        viewBtn.textContent = 'نمایش جزئیات'; 
-        viewBtn.addEventListener('click', ()=> showDetail(e.id));
-        bottom.appendChild(viewBtn);
-        wrapper.appendChild(bottom);
-        historyList.appendChild(wrapper);
-      });
+      };
+      entries.push(entry); 
+      storageSet('entries', entries);
+      renderHistory();
     }
 
     function showDetail(entryId){
@@ -2400,38 +1159,13 @@
       
       if(detailContent) detailContent.innerHTML = '';
       
-      let closestHtml = '';
-      if (e.closest && e.closest.pair && Array.isArray(e.closest.pair) && e.closest.pair.length === 2 &&
-          e.closest.indexes && Array.isArray(e.closest.indexes) && e.closest.indexes.length === 2) {
-        closestHtml = `
-        <div class="analysis-box closest">
-          <div class="text-xs muted mb-2">🟢 نزدیک‌ترین زوج</div>
-          <div class="text-center space-y-1">
-            <div class="text-sm font-semibold">نزدیک‌ترین زوج: ${e.closest.pair[0]} و ${e.closest.pair[1]}</div>
-            <div class="text-xs muted">اختلاف: ${e.closest.difference}</div>
-            <div class="text-sm font-semibold text-yellow-400">شماره نتایج نزدیک: ${e.closest.indexes[0]}/${e.closest.indexes[1]}</div>
-            <div class="text-xs muted">(عدد ${e.closest.indexes[0]} بخش ۱ با عدد ${e.closest.indexes[1]} بخش ۲)</div>
-          </div>
-        </div>
-        `;
-      }
+      const ds1 = (e.dotStructures && e.dotStructures.y1) || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0};
+      const ds2 = (e.dotStructures && e.dotStructures.y2) || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0};
       
+      let analysisHtml = '';
+      if (e.closest && e.closest.pair) analysisHtml += buildSortedPairHtml(e.closest, 'closest', ds1, ds2);
       const farthest = getFarthestForEntry(e);
-      let farthestHtml = '';
-      if (farthest && farthest.pair && Array.isArray(farthest.pair) && farthest.pair.length === 2 &&
-          farthest.indexes && Array.isArray(farthest.indexes) && farthest.indexes.length === 2) {
-        farthestHtml = `
-        <div class="analysis-box farthest">
-          <div class="text-xs muted mb-2">🟠 دورترین زوج</div>
-          <div class="text-center space-y-1">
-            <div class="text-sm font-semibold">دورترین زوج: ${farthest.pair[0]} و ${farthest.pair[1]}</div>
-            <div class="text-xs muted">اختلاف: ${farthest.difference}</div>
-            <div class="text-sm font-semibold text-yellow-400">شماره نتایج دور: ${farthest.indexes[0]}/${farthest.indexes[1]}</div>
-            <div class="text-xs muted">(عدد ${farthest.indexes[0]} بخش ۱ با عدد ${farthest.indexes[1]} بخش ۲)</div>
-          </div>
-        </div>
-        `;
-      }
+      if (farthest && farthest.pair) analysisHtml += buildSortedPairHtml(farthest, 'farthest', ds1, ds2);
       
       detailContent.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2449,7 +1183,6 @@
               <div class="font-semibold">${e.dateDisplay}</div>
             </div>
           </div>
-          
           <div class="space-y-3">
             <div class="bg-white/5 p-3 rounded">
               <div class="text-xs muted mb-1">یادداشت</div>
@@ -2457,7 +1190,6 @@
             </div>
           </div>
         </div>
-        
         <div class="bg-white/5 p-4 rounded">
           <div class="text-xs muted mb-3">ورودی‌ها</div>
           <div class="grid grid-cols-2 gap-3 text-sm">
@@ -2465,51 +1197,32 @@
             <div>عدد بخش ۲: <span class="font-mono">${e.inputFormats?.y2 || e.inputs?.y2 || 'نامشخص'}</span></div>
           </div>
         </div>
-        
         <div class="bg-white/5 p-4 rounded">
           <div class="text-xs muted mb-3">نتایج بخش ۱</div>
           <div class="flex flex-wrap gap-2 justify-center">
-            ${e.results1 && Array.isArray(e.results1) && e.results1.length ? e.results1.map((val, idx) => {
-              const displayValue = formatNumberWithDotStructure(val, e.dotStructures?.y1 || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0});
-              return `<span class="box-out box-gray cursor-default text-sm">
-                <span class="num-label">${idx + 1}.</span> ${displayValue}
-              </span>`;
+            ${e.results1 && Array.isArray(e.results1) ? e.results1.map((val, idx) => {
+              const dv = formatNumberWithDotStructure(val, ds1);
+              return `<span class="box-out box-gray text-sm"><span class="num-label">${idx + 1}.</span> ${dv}</span>`;
             }).join('') : '<span class="text-xs muted">بدون داده</span>'}
           </div>
         </div>
-        
         <div class="bg-white/5 p-4 rounded">
           <div class="text-xs muted mb-3">نتایج بخش ۲</div>
           <div class="flex flex-wrap gap-2 justify-center">
-            ${e.results2 && Array.isArray(e.results2) && e.results2.length ? e.results2.map((val, idx) => {
-              const displayValue = formatNumberWithDotStructure(val, e.dotStructures?.y2 || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0});
-              return `<span class="box-out box-gray cursor-default text-sm">
-                <span class="num-label">${idx + 1}.</span> ${displayValue}
-              </span>`;
+            ${e.results2 && Array.isArray(e.results2) ? e.results2.map((val, idx) => {
+              const dv = formatNumberWithDotStructure(val, ds2);
+              return `<span class="box-out box-gray text-sm"><span class="num-label">${idx + 1}.</span> ${dv}</span>`;
             }).join('') : '<span class="text-xs muted">بدون داده</span>'}
           </div>
         </div>
-        
-        ${closestHtml}
-        ${farthestHtml}
+        ${analysisHtml}
       `;
 
-      if(detailModal) {
-        detailModal.classList.remove('hidden');
-        detailModal.classList.add('center-modal');
-      }
-
+      if(detailModal) { detailModal.classList.remove('hidden'); detailModal.classList.add('center-modal'); }
       if(editRecordBtn) editRecordBtn.onclick = ()=> editRecord(e.id);
       if(deleteRecordBtn) deleteRecordBtn.onclick = ()=> deleteRecord(e.id);
       if(moveRecordBtn) moveRecordBtn.onclick = ()=> moveRecord(e.id);
     }
-
-    if(closeDetail) closeDetail.addEventListener('click', ()=> { 
-      if(detailModal) {
-        detailModal.classList.add('hidden');
-        detailModal.classList.remove('center-modal');
-      }
-    });
 
     function deleteRecord(id){ 
       if(!confirm('آیا از حذف این رکورد مطمئن هستید؟')) return; 
@@ -2519,41 +1232,32 @@
       entries.splice(idx,1); 
       storageSet('entries',entries); 
       renderHistory(); 
-      if(detailModal) {
-        detailModal.classList.add('hidden');
-        detailModal.classList.remove('center-modal');
-      }
+      if(detailModal) { detailModal.classList.add('hidden'); detailModal.classList.remove('center-modal'); }
     }
 
     function editRecord(id){
       const entries = storageGet('entries')||[]; const e = entries.find(x=>x.id===id); if(!e) return;
-      if(!confirm('مقادیر رکورد در فرم بارگذاری خواهد شد. پس از ویرایش دکمهٔ محاسبه را بزنید تا رکورد جدید ذخیره شود. رکورد قدیمی حذف می‌شود. ادامه می‌دهید؟')) return;
+      if(!confirm('مقادیر رکورد در فرم بارگذاری خواهد شد. رکورد قدیمی حذف می‌شود. ادامه می‌دهید؟')) return;
       if(pairSelect) pairSelect.value = e.pairId || '';
-      if(inputY1 && e.inputFormats) inputY1.value = e.inputFormats.y1 || e.inputs.y1; 
-      if(inputY2 && e.inputFormats) inputY2.value = e.inputFormats.y2 || e.inputs.y2; 
-      if(noteInput) noteInput.value = e.note||''; 
-      if(datePicker) datePicker.value = e.dateDisplay.split(' ')[0] || '';
+      if(inputY1) inputY1.value = e.inputFormats?.y1 || e.inputs?.y1 || '';
+      if(inputY2) inputY2.value = e.inputFormats?.y2 || e.inputs?.y2 || '';
+      if(noteInput) noteInput.value = e.note || '';
+      if(datePicker) datePicker.value = (e.dateDisplay || '').split(' ')[0] || '';
       
       if(e.inputs){
-        calculateForOneInput(e.inputFormats?.y1 || e.inputs.y1.toString(), resultsList1);
-        calculateForOneInput(e.inputFormats?.y2 || e.inputs.y2.toString(), resultsList2);
-        
-        const closest = findClosestPairAcrossSets(e.results1, e.results2);
-        const farthest = findFarthestPairAcrossSets(e.results1, e.results2);
-        renderResultsDisplay(e.results1, e.results2, closest, farthest);
+        try {
+          calculateForOneInput(inputY1.value, resultsList1);
+          calculateForOneInput(inputY2.value, resultsList2);
+          const closest = findClosestPairAcrossSets(e.results1, e.results2);
+          const farthest = findFarthestPairAcrossSets(e.results1, e.results2);
+          renderResultsDisplay(e.results1, e.results2, closest, farthest);
+        } catch(err) { console.warn(err); }
       }
       
       const idx = entries.findIndex(x=>x.id===id); 
-      if(idx!==-1){ 
-        entries.splice(idx,1); 
-        storageSet('entries',entries); 
-      }
-      
+      if(idx!==-1){ entries.splice(idx,1); storageSet('entries',entries); }
       renderHistory(); 
-      if(detailModal) {
-        detailModal.classList.add('hidden');
-        detailModal.classList.remove('center-modal');
-      }
+      if(detailModal) { detailModal.classList.add('hidden'); detailModal.classList.remove('center-modal'); }
       window.scrollTo({top:0, behavior:'smooth'});
     }
 
@@ -2562,308 +1266,461 @@
       const d = new Date(newDate + 'T00:00:00'); if(isNaN(d)){ alert('تاریخ نامعتبر.'); return; }
       const entries = storageGet('entries')||[]; const e = entries.find(x=>x.id===id); if(!e) return;
       e.dateISO = d.toISOString(); e.dateDisplay = formatGregorian(e.dateISO); storageSet('entries',entries); renderHistory(); 
-      if(detailModal) {
-        detailModal.classList.add('hidden');
-        detailModal.classList.remove('center-modal');
-      }
+      if(detailModal) { detailModal.classList.add('hidden'); detailModal.classList.remove('center-modal'); }
     }
 
-    /* ---------- backup/import/prune ---------- */
-    
-    function showNotification(message, type = 'success') {
-      const toast = document.createElement('div');
-      toast.className = `fixed top-4 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-lg shadow-lg z-50 animate-bounce ${type === 'success' ? 'bg-green-600 text-white' : 'bg-red-600 text-white'}`;
-      toast.innerHTML = message;
-      document.body.appendChild(toast);
-      setTimeout(() => {
-        if (document.body.contains(toast)) {
-          document.body.removeChild(toast);
-        }
-      }, 3000);
-    }
-    
-    if(exportBtn) exportBtn.addEventListener('click', ()=>{
-      try {
-        const payload = { 
-          pairs: storageGet('pairs')||[], 
-          entries: storageGet('entries')||[], 
-          categories: storageGet('categories')||[],
-          meta: {
-            created: new Date().toISOString(),
-            version: '3.0',
-            entryCount: (storageGet('entries')||[]).length,
-            pairCount: (storageGet('pairs')||[]).length,
-            categoryCount: (storageGet('categories')||[]).length,
-            backupId: uid()
-          }
-        };
-        const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json;charset=utf-8'});
-        const url = URL.createObjectURL(blob); 
-        const a = document.createElement('a'); 
-        a.href = url; 
-        a.download = 'calculator_pro_center_w_d-'+new Date().toISOString().slice(0,10)+'.json'; 
-        document.body.appendChild(a); 
-        a.click(); 
-        a.remove(); 
-        URL.revokeObjectURL(url);
-        showNotification('✅ فایل پشتیبان با موفقیت دانلود شد');
-      } catch (err) {
-        console.error('خطا در دانلود بک‌آپ:', err);
-        showNotification('❌ خطا در دانلود فایل پشتیبان: ' + err.message, 'error');
-      }
-    });
-
-    if(importBtn) importBtn.addEventListener('click', ()=> {
-      if(importFile) importFile.click();
-    });
-
-    if(importFile) importFile.addEventListener('change', (e)=>{ 
-      const f = e.target.files[0]; 
-      if(!f) return; 
-      const reader = new FileReader(); 
-      reader.onload = ()=>{ 
-        try{ 
-          const obj = JSON.parse(reader.result); 
-          if(!obj) throw new Error('فایل نامعتبر');
-          
-          const currentData = {
-            pairs: storageGet('pairs') || [],
-            entries: storageGet('entries') || [],
-            categories: storageGet('categories') || []
-          };
-          
-          try {
-            let pairs = [], entries = [], categories = [];
-            
-            if(obj.data) {
-              pairs = obj.data.pairs || [];
-              entries = obj.data.entries || [];
-              categories = obj.data.categories || [];
-            } else {
-              pairs = obj.pairs || [];
-              entries = obj.entries || [];
-              categories = obj.categories || [];
-            }
-            
-            storageSet('pairs', pairs);
-            storageSet('entries', entries);
-            storageSet('categories', categories);
-            
-            renderPairs(); 
-            renderHistory(); 
-            
-            let message = '✅ بک‌آپ با موفقیت بارگذاری شد!\n\n';
-            message += `📊 اطلاعات بک‌آپ:\n`;
-            message += `• ${entries.length} رکورد تاریخی\n`;
-            message += `• ${pairs.length} جفت‌ارز\n`;
-            message += `• ${categories.length} دسته‌بندی\n\n`;
-            
-            if(pairs.length > 0) {
-              message += `📋 جفت‌ارزهای بازیابی شده:\n`;
-              pairs.forEach((pair, index) => {
-                const category = categories.find(c => c.id === pair.categoryId);
-                message += `${index + 1}. ${pair.name}${category ? ` (${category.name})` : ''}\n`;
-              });
-            }
-            
-            showNotification('بک‌آپ با موفقیت بارگذاری شد','success');
-            
-          } catch (error) {
-            storageSet('pairs', currentData.pairs);
-            storageSet('entries', currentData.entries);
-            storageSet('categories', currentData.categories);
-            throw error;
-          }
-          
-        } catch(err) { 
-          alert('❌ خطا در بارگذاری فایل: ' + err.message); 
-        } 
-      }; 
-      reader.readAsText(f); 
-      importFile.value=''; 
-    });
-
-    if(quickPrune) {
-      quickPrune.style.display = 'none';
+    /* ============================================================
+       ۱۰) آمار، بک‌آپ و prune
+       ============================================================ */
+    function manualPruneOldEntries(days = 365) {
+      const entries = storageGet('entries') || [];
+      const cutoff = Date.now() - (days * 24 * 60 * 60 * 1000);
+      const kept = entries.filter(e => new Date(e.dateISO).getTime() >= cutoff);
+      const deletedCount = entries.length - kept.length;
+      if (deletedCount > 0) { storageSet('entries', kept); renderHistory(); }
+      return deletedCount;
     }
 
-    /* ---------- history panel toggle & section toggles ---------- */
-    if(toggleHistoryBtn) toggleHistoryBtn.addEventListener('click', ()=>{
-      const isCurrentlyHidden = historyPanel.classList.contains('hidden');
+    function showSystemStats() {
+      const entries = storageGet('entries') || [];
+      const pairs = storageGet('pairs') || [];
+      const categories = storageGet('categories') || [];
+      const now = new Date();
+      const thirtyDaysAgo = new Date(now.getTime() - (30 * 24 * 60 * 60 * 1000));
+      const recentEntries = entries.filter(e => new Date(e.dateISO) >= thirtyDaysAgo);
+      const oldestEntry = entries.length > 0 ? new Date(Math.min(...entries.map(e => new Date(e.dateISO).getTime()))) : null;
+      const dataSize = JSON.stringify({ pairs, entries, categories }).length;
       
-      if(isCurrentlyHidden){
-        historyPanel.classList.remove('hidden'); 
-        updateToggleButton(true);
-        const today = new Date().toISOString().split('T')[0];
-        if(historyDate) historyDate.value = today;
-        renderHistory();
-      } else { 
-        historyPanel.classList.add('hidden'); 
-        updateToggleButton(false);
+      const statsHTML = `
+        <div class="stats-grid">
+          <div class="stat-item"><div class="text-xs muted">کل رکوردها</div><div class="font-bold text-lg text-green-400">${entries.length}</div></div>
+          <div class="stat-item"><div class="text-xs muted">رکوردهای ۳۰ روزه</div><div class="font-bold text-lg text-blue-400">${recentEntries.length}</div></div>
+          <div class="stat-item"><div class="text-xs muted">جفت‌ارزها</div><div class="font-bold text-lg text-yellow-400">${pairs.length}</div></div>
+          <div class="stat-item"><div class="text-xs muted">دسته‌بندی‌ها</div><div class="font-bold text-lg text-purple-400">${categories.length}</div></div>
+        </div>
+        <div class="bg-white/5 p-3 rounded mt-4">
+          <div class="text-xs muted mb-2">📅 اطلاعات زمانی:</div>
+          <div class="text-sm space-y-1">
+            <div>قدیمی‌ترین رکورد: <span class="font-mono">${oldestEntry ? formatGregorian(oldestEntry.toISOString()) : '---'}</span></div>
+            <div>جدیدترین رکورد: <span class="font-mono">${entries.length > 0 ? formatGregorian(entries[entries.length-1].dateISO) : '---'}</span></div>
+          </div>
+        </div>
+        <div class="bg-white/5 p-3 rounded mt-4">
+          <div class="text-xs muted mb-2">💾 فضای ذخیره‌سازی:</div>
+          <div class="text-sm">حجم داده‌ها: <span class="font-bold text-cyan-400">${(dataSize / 1024).toFixed(2)} KB</span></div>
+        </div>
+      `;
+      
+      if ($('stats_content')) $('stats_content').innerHTML = statsHTML;
+      if (statsModal) { statsModal.classList.remove('hidden'); statsModal.classList.add('center-modal'); }
+    }
+
+    function manageBackups() {
+      const entries = storageGet('entries') || [];
+      const pairs = storageGet('pairs') || [];
+      const categories = storageGet('categories') || [];
+      
+      const backupsHTML = `
+        <div class="mb-4">
+          <h5 class="font-semibold mb-2">💾 بک‌آپ فعلی:</h5>
+          <div class="backup-item">
+            <div class="flex justify-between items-center mb-3">
+              <div>
+                <div class="font-semibold">بک‌آپ لحظه‌ای سیستم</div>
+                <div class="text-xs muted">تاریخ ایجاد: ${new Date().toLocaleString('fa-IR')}</div>
+              </div>
+              <button id="create_backup_btn" class="small-btn bg-green-600 hover:bg-green-700">📥 ایجاد بک‌آپ جدید</button>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item"><div class="text-xs muted">رکوردها</div><div class="font-bold text-green-400">${entries.length}</div></div>
+              <div class="stat-item"><div class="text-xs muted">جفت‌ارزها</div><div class="font-bold text-yellow-400">${pairs.length}</div></div>
+              <div class="stat-item"><div class="text-xs muted">دسته‌بندی‌ها</div><div class="font-bold text-purple-400">${categories.length}</div></div>
+              <div class="stat-item"><div class="text-xs muted">حجم داده</div><div class="font-bold text-cyan-400">${(JSON.stringify({pairs, entries, categories}).length / 1024).toFixed(1)} KB</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-4">
+          <h5 class="font-semibold mb-2">🛠️ ابزارهای پیشرفته:</h5>
+          <div class="grid grid-cols-1 gap-2">
+            <button id="export_full_backup_btn" class="small-btn bg-blue-600 hover:bg-blue-700 w-full">📊 دانلود بک‌آپ کامل با آمار</button>
+            <button id="validate_data_btn" class="small-btn bg-purple-600 hover:bg-purple-700 w-full">🔍 بررسی یکپارچگی داده‌ها</button>
+          </div>
+        </div>
+      `;
+      
+      if ($('backups_content')) $('backups_content').innerHTML = backupsHTML;
+      if (backupsModal) { backupsModal.classList.remove('hidden'); backupsModal.classList.add('center-modal'); }
+      
+      // اتصال رویدادها بعد از رندر
+      const createBackupBtn = $('create_backup_btn');
+      const exportFullBackupBtn = $('export_full_backup_btn');
+      const validateDataBtn = $('validate_data_btn');
+      
+      if (createBackupBtn) createBackupBtn.onclick = createBackup;
+      if (exportFullBackupBtn) exportFullBackupBtn.onclick = exportFullBackup;
+      if (validateDataBtn) validateDataBtn.onclick = validateData;
+    }
+
+    function createBackup() {
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      const entries = storageGet('entries') || [];
+      const pairs = storageGet('pairs') || [];
+      const categories = storageGet('categories') || [];
+      const payload = { 
+        pairs, entries, categories,
+        meta: { created: new Date().toISOString(), version: '2.0', entryCount: entries.length, pairCount: pairs.length, categoryCount: categories.length, backupId: uid() }
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json;charset=utf-8'});
+      const url = URL.createObjectURL(blob); 
+      const a = document.createElement('a'); a.href = url; a.download = `calculator_pro_center_w_d-backup-${timestamp}.json`; 
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast(`بک‌آپ ایجاد شد! حجم: ${(blob.size / 1024).toFixed(2)} KB`, 'success');
+    }
+
+    function exportFullBackup() {
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      const entries = storageGet('entries') || [];
+      const pairs = storageGet('pairs') || [];
+      const categories = storageGet('categories') || [];
+      const payload = { 
+        data: { pairs, entries, categories },
+        meta: { exportType: 'full_backup_with_stats', created: new Date().toISOString(), version: '2.0' }
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json;charset=utf-8'});
+      const url = URL.createObjectURL(blob); 
+      const a = document.createElement('a'); a.href = url; a.download = `calculator_pro_center_w_d-full-backup-${timestamp}.json`; 
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast(`بک‌آپ کامل ایجاد شد! حجم: ${(blob.size / 1024).toFixed(2)} KB`, 'success');
+    }
+
+    function validateData() {
+      const entries = storageGet('entries') || [];
+      const pairs = storageGet('pairs') || [];
+      const categories = storageGet('categories') || [];
+      let issues = [], warnings = [];
+      entries.forEach((entry, index) => {
+        if (!entry.id) issues.push(`رکورد ${index + 1}: فاقد شناسه`);
+        if (!entry.dateISO) issues.push(`رکورد ${index + 1}: فاقد تاریخ`);
+        if (entry.pairId && !pairs.find(p => p.id === entry.pairId)) warnings.push(`رکورد ${index + 1}: جفت‌ارز مرجع حذف شده`);
+      });
+      pairs.forEach((pair, index) => {
+        if (!pair.id) issues.push(`جفت‌ارز ${index + 1}: فاقد شناسه`);
+        if (!pair.name) issues.push(`جفت‌ارز ${index + 1}: فاقد نام`);
+      });
+      let resultMessage = '🔍 نتیجه بررسی:\n\n';
+      if (issues.length === 0 && warnings.length === 0) {
+        resultMessage += `✅ تمام داده‌ها سالم هستند!\n• ${entries.length} رکورد\n• ${pairs.length} جفت‌ارز\n• ${categories.length} دسته‌بندی`;
+      } else {
+        if (issues.length > 0) resultMessage += `❌ مشکلات (${issues.length}):\n` + issues.slice(0, 5).join('\n') + '\n';
+        if (warnings.length > 0) resultMessage += `⚠️ هشدارها (${warnings.length}):\n` + warnings.slice(0, 5).join('\n') + '\n';
       }
+      alert(resultMessage);
+    }
+
+    /* ============================================================
+       ۱۱) رویدادهای محاسبه
+       ============================================================ */
+    if(calculateButton) calculateButton.addEventListener('click', ()=>{
+      if(errorMessage) errorMessage.textContent = '';
+      try{
+        const parsedY1 = parseNumberInput(inputY1.value);
+        const parsedY2 = parseNumberInput(inputY2.value);
+        const y1 = parsedY1.value, y2 = parsedY2.value;
+        if(isNaN(y1) || isNaN(y2)) throw new Error('لطفاً تمام فیلدها را با اعداد معتبر پر کنید.');
+        if(y1 < 0 || y2 < 0) throw new Error('لطفاً فقط اعداد مثبت وارد کنید.');
+
+        const results1 = calculateForOneInput(inputY1.value, resultsList1);
+        const results2 = calculateForOneInput(inputY2.value, resultsList2);
+        const closest = findClosestPairAcrossSets(results1, results2);
+        const farthest = findFarthestPairAcrossSets(results1, results2);
+        renderResultsDisplay(results1, results2, closest, farthest);
+
+        let chosenISO = null;
+        if(datePicker && datePicker.value){
+          const dp = datePicker.value;
+          const now = new Date();
+          const timePart = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}`;
+          const iso = new Date(dp + 'T' + timePart);
+          if(!isNaN(iso)) chosenISO = iso.toISOString();
+        }
+        if(!chosenISO) chosenISO = nowISO();
+
+        const pairId = pairSelect ? pairSelect.value || null : null;
+        const note = noteInput ? noteInput.value || '' : '';
+        
+        saveEntry(pairId, {
+          y1, y2,
+          originalY1: parsedY1.original, originalY2: parsedY2.original,
+          dotStructureY1: parsedY1.dotStructure, dotStructureY2: parsedY2.dotStructure
+        }, results1, results2, closest, farthest, note, chosenISO);
+      }catch(err){ if(errorMessage) errorMessage.textContent = 'خطا: '+err.message; }
     });
 
+    if(resetButton) resetButton.addEventListener('click', ()=>{
+      if(inputY1) inputY1.value=''; 
+      if(inputY2) inputY2.value=''; 
+      if(resultsList1) resultsList1.innerHTML=''; 
+      if(resultsList2) resultsList2.innerHTML=''; 
+      if(analysisResult) analysisResult.innerHTML=''; 
+      if(errorMessage) errorMessage.textContent=''; 
+    });
+
+    /* ============================================================
+       ۱۲) تاریخ چندگانه
+       ============================================================ */
+    function toggleMultiDateMode() {
+      const isMultiDateActive = multiDateSection.classList.contains('hidden');
+      if (isMultiDateActive) {
+        singleDateSection.classList.add('hidden');
+        multiDateSection.classList.remove('hidden');
+        toggleMultiDateBtn.textContent = 'بازگشت به حالت عادی';
+        toggleMultiDateBtn.classList.remove('bg-blue-600');
+        toggleMultiDateBtn.classList.add('bg-slate-600');
+        if (dateRanges.length === 0) addDateRange();
+      } else {
+        singleDateSection.classList.remove('hidden');
+        multiDateSection.classList.add('hidden');
+        toggleMultiDateBtn.textContent = 'فعال کردن حالت چندتاریخی';
+        toggleMultiDateBtn.classList.remove('bg-slate-600');
+        toggleMultiDateBtn.classList.add('bg-blue-600');
+        renderHistory();
+      }
+    }
+
+    function addDateRange() {
+      dateRanges.push({ id: uid(), date: '' });
+      renderDateRanges();
+    }
+
+    function renderDateRanges() {
+      if (!dateRangesContainer) return;
+      dateRangesContainer.innerHTML = '';
+      dateRanges.forEach((range, index) => {
+        const dateItem = document.createElement('div');
+        dateItem.className = 'date-range-item';
+        dateItem.innerHTML = `
+          <div class="flex items-center gap-2 w-full">
+            <label class="text-xs muted flex-1">تاریخ ${index + 1}:</label>
+            <button data-remove-id="${range.id}" class="small-btn bg-rose-600 hover:bg-rose-700 text-xs" title="حذف این تاریخ">🗑</button>
+          </div>
+          <input type="date" class="w-full mt-1" value="${range.date}" data-update-id="${range.id}">
+        `;
+        dateRangesContainer.appendChild(dateItem);
+      });
+      
+      dateRangesContainer.querySelectorAll('[data-remove-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          dateRanges = dateRanges.filter(r => r.id !== btn.dataset.removeId);
+          renderDateRanges();
+        });
+      });
+      
+      dateRangesContainer.querySelectorAll('[data-update-id]').forEach(input => {
+        input.addEventListener('change', () => {
+          const range = dateRanges.find(r => r.id === input.dataset.updateId);
+          if (range) range.date = input.value;
+        });
+      });
+    }
+
+    function applyMultiDateFilter() {
+      const selectedPair = multiDatePairFilter ? multiDatePairFilter.value : null;
+      const selectedDates = dateRanges.filter(r => r.date).map(r => r.date);
+      if (selectedDates.length === 0) { alert('لطفاً حداقل یک تاریخ انتخاب کنید.'); return; }
+      renderMultiDateHistory(selectedPair, selectedDates);
+    }
+
+    /* ============================================================
+       ۱۳) ورودی‌ها و بک‌آپ
+       ============================================================ */
+    if(exportBtn) exportBtn.addEventListener('click', ()=>{
+      const payload = { 
+        pairs: storageGet('pairs')||[], entries: storageGet('entries')||[], categories: storageGet('categories')||[],
+        meta: { created: new Date().toISOString(), version: '3.0' }
+      };
+      const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json;charset=utf-8'});
+      const url = URL.createObjectURL(blob); 
+      const a = document.createElement('a'); a.href = url; 
+      a.download = 'calculator_pro_center_w_d-'+new Date().toISOString().slice(0,10)+'.json'; 
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast('فایل پشتیبان دانلود شد', 'success');
+    });
+
+    if(importBtn) importBtn.addEventListener('click', ()=> { if(importFile) importFile.click(); });
+
+    if(importFile) importFile.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (event) => {
+        try {
+          const data = JSON.parse(event.target.result);
+          if (!data.pairs && !data.entries && !data.categories) { showToast('فایل نامعتبر است', 'error'); return; }
+          if (!confirm('آیا از بازیابی مطمئن هستید؟ داده‌های فعلی جایگزین می‌شوند.')) return;
+          if (data.pairs) await storageSet('pairs', data.pairs);
+          if (data.entries) await storageSet('entries', data.entries);
+          if (data.categories) await storageSet('categories', data.categories);
+          renderPairs();
+          renderHistory();
+          showToast('بک‌آپ بازیابی شد', 'success');
+          if(importFile) importFile.value = '';
+        } catch (err) { showToast('خطا: ' + err.message, 'error'); }
+      };
+      reader.readAsText(file);
+    });
+
+    /* ============================================================
+       ۱۴) اتصال Event Listeners — همه در یکجا
+       ============================================================ */
+    
+    // Toggle هدرها (باز/بسته شدن باکس‌ها)
+    if(togglePairsHdr) togglePairsHdr.addEventListener('click', () => {
+      if(boxPairs) boxPairs.classList.toggle('hidden');
+    });
+    if(toggleCalcHdr) toggleCalcHdr.addEventListener('click', () => {
+      if(boxCalc) boxCalc.classList.toggle('hidden');
+    });
+    if(toggleHistoryHdr) toggleHistoryHdr.addEventListener('click', () => {
+      if(boxHistory) boxHistory.classList.toggle('hidden');
+    });
+
+    // Toggle تاریخچه
+    if(toggleHistoryBtn) toggleHistoryBtn.addEventListener('click', () => {
+      const isHidden = historyPanel.classList.contains('hidden');
+      if (isHidden) { historyPanel.classList.remove('hidden'); updateToggleButton(true); renderHistory(); }
+      else { historyPanel.classList.add('hidden'); updateToggleButton(false); }
+    });
+
+    // دکمه‌های جفت‌ارز
+    if(addPairBtn) addPairBtn.addEventListener('click', ()=>{ addPair(newPairName ? newPairName.value : ''); if(newPairName) newPairName.value=''; });
+    if(clearPairsBtn) clearPairsBtn.addEventListener('click', ()=>{ if(confirm('آیا همه جفت‌ارزها حذف شوند؟')){ storageSet('pairs', []); renderPairs(); } });
+    if(addCategoryBtn) addCategoryBtn.addEventListener('click', () => { addCategory(newCategoryName ? newCategoryName.value : ''); if(newCategoryName) newCategoryName.value = ''; });
+    if(deleteCategoryBtn) deleteCategoryBtn.addEventListener('click', deleteCategory);
+
+    // رویدادهای داخل categoriesContainer
+    if(categoriesContainer){
+      categoriesContainer.addEventListener('click', (e)=>{
+        const btn = e.target.closest('button'); if(!btn) return;
+        const action = btn.dataset.action; const id = btn.dataset.id;
+        const pairs = storageGet('pairs')||[];
+        
+        if(action === 'delete'){ 
+          if(!confirm('آیا حذف شود؟')) return; 
+          const idx = pairs.findIndex(p => p.id === id);
+          if(idx !== -1) { pairs.splice(idx,1); storageSet('pairs', pairs); renderPairs(); }
+        }
+        if(action === 'edit'){ 
+          const idx = pairs.findIndex(p => p.id === id);
+          if(idx !== -1) {
+            const newName = prompt('نام جدید:', pairs[idx].name); 
+            if(newName && newName.trim()){ pairs[idx].name = newName.trim(); storageSet('pairs', pairs); renderPairs(); }
+          }
+        }
+        if(action === 'up' || action === 'down') {
+          const clickedPair = pairs.find(p => p.id === id);
+          if(!clickedPair) return;
+          const categoryPairs = sortPairsByOrder(pairs.filter(p => p.categoryId === clickedPair.categoryId));
+          const catIdx = categoryPairs.findIndex(p => p.id === id);
+          if(catIdx === -1) return;
+          if(action === 'up' && catIdx > 0) {
+            const targetPair = categoryPairs[catIdx - 1];
+            const tempOrder = clickedPair.sortOrder;
+            clickedPair.sortOrder = targetPair.sortOrder; targetPair.sortOrder = tempOrder;
+            storageSet('pairs', pairs); renderPairs();
+          }
+          if(action === 'down' && catIdx < categoryPairs.length - 1) {
+            const targetPair = categoryPairs[catIdx + 1];
+            const tempOrder = clickedPair.sortOrder;
+            clickedPair.sortOrder = targetPair.sortOrder; targetPair.sortOrder = tempOrder;
+            storageSet('pairs', pairs); renderPairs();
+          }
+        }
+      });
+      
+      categoriesContainer.addEventListener('change', (e) => {
+        if(e.target.classList.contains('move-category')){
+          movePairToCategory(e.target.dataset.id, e.target.value || null);
+        }
+      });
+    }
+
+    // دکمه‌های تاریخچه چندگانه
+    if(toggleMultiDateBtn) toggleMultiDateBtn.addEventListener('click', toggleMultiDateMode);
+    if(addDateBtn) addDateBtn.addEventListener('click', addDateRange);
+    if(applyMultiDateBtn) applyMultiDateBtn.addEventListener('click', applyMultiDateFilter);
+
+    // دکمه‌های آمار، بک‌آپ، prune
+    if(showStatsBtn) showStatsBtn.addEventListener('click', showSystemStats);
+    if(manageBackupsBtn) manageBackupsBtn.addEventListener('click', manageBackups);
+    if(closeStatsBtn) closeStatsBtn.addEventListener('click', () => {
+      if(statsModal) { statsModal.classList.add('hidden'); statsModal.classList.remove('center-modal'); }
+    });
+    if(closeBackupsBtn) closeBackupsBtn.addEventListener('click', () => {
+      if(backupsModal) { backupsModal.classList.add('hidden'); backupsModal.classList.remove('center-modal'); }
+    });
+    if(manualPruneBtn) manualPruneBtn.addEventListener('click', () => {
+      const days = parseInt($('manual_prune_days').value) || 365;
+      if (!confirm(`آیا از حذف رکوردهای قدیمی‌تر از ${days} روز مطمئن هستید؟`)) return;
+      const deleted = manualPruneOldEntries(days);
+      showToast(`${deleted} رکورد حذف شد`, 'success');
+    });
+    if(quickPrune) quickPrune.addEventListener('click', () => {
+      if (!confirm('آیا از حذف رکوردهای قدیمی‌تر از ۳۰ روز مطمئن هستید؟')) return;
+      const deleted = manualPruneOldEntries(30);
+      showToast(`${deleted} رکورد حذف شد`, 'success');
+    });
+
+    // بستن مودال جزئیات
+    if(closeDetail) closeDetail.addEventListener('click', ()=> { 
+      if(detailModal) { detailModal.classList.add('hidden'); detailModal.classList.remove('center-modal'); }
+    });
+
+    // فیلترهای تاریخچه
     if(historyDate) historyDate.addEventListener('change', renderHistory);
     if(historyPairFilter) historyPairFilter.addEventListener('change', renderHistory);
 
-    if(togglePairsHdr) togglePairsHdr.addEventListener('click', ()=> { boxPairs.classList.toggle('hidden'); });
-    if(toggleCalcHdr) toggleCalcHdr.addEventListener('click', ()=> { boxCalc.classList.toggle('hidden'); });
-    if(toggleHistoryHdr) toggleHistoryHdr.addEventListener('click', ()=> { boxHistory.classList.toggle('hidden'); });
-
-    /* ---------- multi date management ---------- */
-    if(toggleMultiDateBtn) {
-      toggleMultiDateBtn.addEventListener('click', toggleMultiDateMode);
-    }
-
-    if(addDateBtn) {
-      addDateBtn.addEventListener('click', addDateRange);
-    }
-
-    if(applyMultiDateBtn) {
-      applyMultiDateBtn.addEventListener('click', applyMultiDateFilter);
-    }
-
-    if(multiDatePairFilter) {
-      multiDatePairFilter.addEventListener('change', function() {
-        if (!multiDateSection.classList.contains('hidden')) {
-          const selectedDates = dateRanges.filter(r => r.date).map(r => r.date);
-          if (selectedDates.length > 0) {
-            applyMultiDateFilter();
-          }
-        }
-      });
-    }
-
-    initializeBoxStates();
-
-    /* ---------- new event listeners ---------- */
-    if ($('manual_prune_btn')) {
-      $('manual_prune_btn').addEventListener('click', function() {
-        const days = parseInt($('manual_prune_days').value) || 365;
-        if (days < 1) {
-          alert('تعداد روز باید بیشتر از ۰ باشد');
-          return;
-        }
-        
-        if (confirm(`آیا از حذف رکوردهای قدیمی‌تر از ${days} روز مطمئن هستید؟\nاین عمل غیرقابل بازگشت است.`)) {
-          const deletedCount = manualPruneOldEntries(days);
-          if (deletedCount > 0) {
-            alert(`✅ ${deletedCount} رکورد قدیمی حذف شد.`);
-          } else {
-            alert('ℹ️ هیچ رکورد قدیمی‌ای برای حذف یافت نشد.');
-          }
-        }
-      });
-    }
-
-    if ($('show_stats_btn')) {
-      $('show_stats_btn').addEventListener('click', showSystemStats);
-    }
-
-    if ($('manage_backups_btn')) {
-      $('manage_backups_btn').addEventListener('click', manageBackups);
-    }
-
-    if ($('close_stats')) {
-      $('close_stats').addEventListener('click', function() {
-        $('stats_modal').classList.add('hidden');
-        $('stats_modal').classList.remove('center-modal');
-      });
-    }
-
-    if ($('close_backups')) {
-      $('close_backups').addEventListener('click', function() {
-        $('backups_modal').classList.add('hidden');
-        $('backups_modal').classList.remove('center-modal');
-      });
-    }
-
-    window.addEventListener('click', function(event) {
-      if (event.target === $('stats_modal')) {
-        $('stats_modal').classList.add('hidden');
-        $('stats_modal').classList.remove('center-modal');
+    /* ============================================================
+       ۱۵) مقدار اولیه
+       ============================================================ */
+    function initializeBoxStates() {
+      const isMobile = window.innerWidth <= 1024;
+      if (isMobile) {
+        if(boxPairs) boxPairs.classList.add('hidden');
+        if(boxCalc) boxCalc.classList.add('hidden');
+        if(boxHistory) boxHistory.classList.add('hidden');
+      } else {
+        if(boxPairs) boxPairs.classList.remove('hidden');
+        if(boxCalc) boxCalc.classList.remove('hidden');
+        if(boxHistory) boxHistory.classList.remove('hidden');
       }
-      if (event.target === $('backups_modal')) {
-        $('backups_modal').classList.add('hidden');
-        $('backups_modal').classList.remove('center-modal');
-      }
-      if (event.target === $('detail_modal')) {
-        $('detail_modal').classList.add('hidden');
-        $('detail_modal').classList.remove('center-modal');
-      }
-    });
-
-    window.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape') {
-        if ($('stats_modal') && !$('stats_modal').classList.contains('hidden')) {
-          $('stats_modal').classList.add('hidden');
-          $('stats_modal').classList.remove('center-modal');
-        }
-        if ($('backups_modal') && !$('backups_modal').classList.contains('hidden')) {
-          $('backups_modal').classList.add('hidden');
-          $('backups_modal').classList.remove('center-modal');
-        }
-        if ($('detail_modal') && !$('detail_modal').classList.contains('hidden')) {
-          $('detail_modal').classList.add('hidden');
-          $('detail_modal').classList.remove('center-modal');
-        }
-      }
-    });
-
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        if(inputY1){
-          inputY1.focus();
-        }
-      }, 1000);
-    });
-
-    /* ---------- initial data ---------- */
-    if((storageGet('pairs')||[]).length === 0){ 
-      storageSet('pairs', [
-        {id:uid(), name:'EURUSD', categoryId: 'forex', sortOrder: 0},
-        {id:uid(), name:'GBPUSD', categoryId: 'forex', sortOrder: 1},
-        {id:uid(), name:'BTCUSD', categoryId: 'crypto', sortOrder: 2},
-        {id:uid(), name:'ETHUSD', categoryId: 'crypto', sortOrder: 3}
-      ]); 
     }
 
-    window.addEventListener('load', () => {
-      const today = new Date().toISOString().split('T')[0];
-      if(historyDate) historyDate.value = today;
-    });
+    function ensureDefaults(){ 
+      if(!storageGet('pairs').length) storageSet('pairs',[]); 
+      if(!storageGet('entries').length) storageSet('entries',[]);
+      if(!storageGet('categories').length) storageSet('categories',[
+        {id: 'default', name: 'اصلی'},
+        {id: 'forex', name: 'فارکس'},
+        {id: 'crypto', name: 'ارز دیجیتال'}
+      ]);
+    }
 
-    /* ---- Initialize app with IndexedDB ---- */
-    async function initApp() {
+    (async function init() {
       try {
         await openDB();
         await loadAllData();
         ensureDefaults();
         upgradePairsWithSortOrder();
-        if((storageGet('pairs')||[]).length === 0){ 
-          storageSet('pairs', [
-            {id:uid(), name:'EURUSD', categoryId: 'forex', sortOrder: 0},
-            {id:uid(), name:'GBPUSD', categoryId: 'forex', sortOrder: 1},
-            {id:uid(), name:'BTCUSD', categoryId: 'crypto', sortOrder: 2},
-            {id:uid(), name:'ETHUSD', categoryId: 'crypto', sortOrder: 3}
-          ]); 
-        }
-        renderPairs(); 
-        renderHistory();
-        console.log('✅ سیستم Calculator PRO - با IndexedDB و sortOrder و دورترین/نزدیک‌ترین آماده است!');
-      } catch (e) {
-        console.error('Error initializing app:', e);
-        alert('خطا در راه‌اندازی برنامه. لطفاً صفحه را مجدداً بارگذاری کنید.');
-      }
-    }
-    initApp();
+        initializeBoxStates();
+        renderPairs();
+        
+        const today = new Date().toISOString().slice(0, 10);
+        if(datePicker) datePicker.value = today;
+        if(historyDate) historyDate.value = today;
+        
+        updateToggleButton(false);
+      } catch(e) { console.error('Init error:', e); }
+    })();
   </script>
-  
-  <div class="signature">
-      طراحی و ساخت توسط ❤️ سعید شیخ احمد صفاری
-  </div>
-  
-  <BR>
-  <BR>
 </body>
 </html>
