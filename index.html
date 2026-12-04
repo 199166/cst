@@ -68,7 +68,7 @@
             display: flex;
             flex-direction: column;
             padding: 0;
-            overflow: hidden; /* Main overflow handled by containers */
+            overflow: hidden;
             min-height: 100vh;
             position: relative;
             transition: background 0.3s ease;
@@ -113,7 +113,6 @@
                 height: 100%;
                 max-height: 800px;
             }
-            /* In RTL, right is start, left is end. We want login on right (start) and profile on left (end) */
             .login-section { order: 1; }
             .profile-section { order: 2; }
         }
@@ -172,7 +171,7 @@
         .settings-icon {
             position: absolute;
             top: 20px;
-            left: 20px; /* Moved to left for RTL */
+            left: 20px;
             color: var(--profile-muted);
             font-size: 1.2rem;
             cursor: pointer;
@@ -489,6 +488,7 @@
         body[data-menu-pos="left"] .main-content { flex-direction: row; }
         body[data-menu-pos="right"] .main-content { flex-direction: row-reverse; }
 
+        /* Removed border-radius for tabs-container */
         .tabs-container {
             background: rgba(15, 12, 41, 0.95);
             backdrop-filter: blur(10px);
@@ -502,10 +502,10 @@
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
         }
 
-        body[data-menu-pos="top"] .tabs-container { border-radius: 0 0 20px 20px; }
-        body[data-menu-pos="bottom"] .tabs-container { border-radius: 20px 20px 0 0; }
-        body[data-menu-pos="left"] .tabs-container { border-radius: 0 20px 20px 0; width: auto; max-width: 250px; }
-        body[data-menu-pos="right"] .tabs-container { border-radius: 20px 0 0 20px; width: auto; max-width: 250px; }
+        body[data-menu-pos="top"] .tabs-container { border-radius: 0; border-top: none; }
+        body[data-menu-pos="bottom"] .tabs-container { border-radius: 0; border-bottom: none; }
+        body[data-menu-pos="left"] .tabs-container { border-radius: 0; border-left: none; width: auto; max-width: 250px; }
+        body[data-menu-pos="right"] .tabs-container { border-radius: 0; border-right: none; width: auto; max-width: 250px; }
         
         .tabs-scroll-container {
             overflow-x: auto;
@@ -538,6 +538,7 @@
             min-width: unset;
         }
         
+        /* Removed border-radius for tab */
         .tab {
             flex: 0 0 auto;
             display: flex;
@@ -545,7 +546,7 @@
             gap: 8px;
             padding: 10px 18px;
             background: rgba(255, 255, 255, 0.03);
-            border-radius: 12px;
+            border-radius: 0;
             color: var(--profile-muted);
             cursor: pointer;
             transition: all 0.3s ease;
@@ -667,12 +668,12 @@
             margin: 4px 0;
         }
 
-        /* Iframe Container */
+        /* Removed border-radius for iframe-container */
         .iframe-container {
             flex: 1;
             position: relative;
             background: #0f0c29;
-            border-radius: 12px;
+            border-radius: 0;
             overflow: hidden;
             margin: 5px;
             min-height: 0;
@@ -686,6 +687,7 @@
             border: none;
             display: none;
             background: #fff;
+            border-radius: 0;
         }
         
         iframe.active {
@@ -933,7 +935,7 @@
                 <div class="profile-tabs-nav">
                     <button type="button" class="profile-tab-btn active" data-profile-tab="about">درباره من</button>
                     <button type="button" class="profile-tab-btn" data-profile-tab="mind">معماری ذهن</button>
-                    <button type="button" class="profile-tab-btn" data-profile-tab="stack">جعبه‌ابزار</button>
+                    <button type="button" class="profile-tab-btn" data-profile-tab="stack">حرفه ها</button>
                     <button type="button" class="profile-tab-btn" data-profile-tab="projects">پروژه‌ها</button>
                     <button type="button" class="profile-tab-btn" data-profile-tab="roadmap">نقشه راه</button>
                     <button type="button" class="profile-tab-btn" data-profile-tab="mission">ماموریت</button>
@@ -967,7 +969,7 @@
                     </div>
 
                     <div class="profile-tab-panel" data-profile-panel="stack">
-                        <h4>جعبه‌ابزار فنی | Technical Stack</h4>
+                        <h4>حرفه ها | Technical Stack</h4>
                         <div class="profile-tags">
                             <span class="profile-tag">Trading Systems</span>
                             <span class="profile-tag">Market Analysis</span>
