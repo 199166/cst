@@ -18,9 +18,9 @@
     <link rel="apple-touch-icon" sizes="192x192" href="/cst/icons/android-chrome-192x192.png">
     <link rel="apple-touch-icon" sizes="512x512" href="/cst/icons/android-chrome-512x512.png">
     
-    <meta name="theme-color" content="#735af2">
-    <meta name="msapplication-TileColor" content="#735af2">
-    <meta name="msapplication-navbutton-color" content="#735af2">
+    <meta name="theme-color" content="#0f0c29">
+    <meta name="msapplication-TileColor" content="#0f0c29">
+    <meta name="msapplication-navbutton-color" content="#0f0c29">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ربات CST">
@@ -36,12 +36,19 @@
 
     <style>
         :root {
-            --bg-gradient: linear-gradient(135deg, #735af2 0%, #5a3fd0 100%);
+            --bg-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
             --primary-color: #735af2;
-            --glass-bg: rgba(255, 255, 255, 0.05);
-            --glass-blur: blur(5px) saturate(200%);
-            --glass-border: rgba(255, 255, 255, 0.2);
-            --glass-enabled: true;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-blur: blur(16px) saturate(200%);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            
+            --profile-panel-bg: rgba(20, 25, 40, 0.6);
+            --profile-panel-border: rgba(255, 255, 255, 0.08);
+            --profile-text: #e2e8f0;
+            --profile-muted: #94a3b8;
+            --profile-tab-bg: rgba(30, 41, 59, 0.6);
+            --profile-tab-active: rgba(115, 90, 242, 0.25);
+            --profile-tab-active-border: rgba(115, 90, 242, 0.8);
         }
 
         * {
@@ -57,292 +64,458 @@
 
         body {
             background: var(--bg-gradient);
+            background-attachment: fixed;
             display: flex;
             flex-direction: column;
             padding: 0;
-            overflow: hidden;
+            overflow: hidden; /* Main overflow handled by containers */
             min-height: 100vh;
             position: relative;
             transition: background 0.3s ease;
+            color: white;
         }
         
-        @media (max-width: 480px) {
-            body {
-                background: var(--primary-color) !important;
+        /* ========== LOGIN PAGE (SPLIT LAYOUT) ========== */
+        .login-layout {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100vh;
+            padding: 20px;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 992px) {
+            .login-layout {
+                flex-direction: row;
+                padding: 40px;
+                gap: 40px;
+                align-items: center;
+                justify-content: center;
             }
         }
-        
-        body.standalone {
-            padding-top: env(safe-area-inset-top);
-            padding-bottom: env(safe-area-inset-bottom);
-            padding-left: env(safe-area-inset-left);
-            padding-right: env(safe-area-inset-right);
+
+        /* Sections */
+        .login-section, .profile-section {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
         }
-        
-        /* ========== LOGIN STYLES ========== */
-        .login-container {
-            background-color: var(--glass-bg);
+
+        @media (min-width: 992px) {
+            .login-section, .profile-section {
+                width: 50%;
+                max-width: 600px;
+                margin: 0;
+                height: 100%;
+                max-height: 800px;
+            }
+            /* In RTL, right is start, left is end. We want login on right (start) and profile on left (end) */
+            .login-section { order: 1; }
+            .profile-section { order: 2; }
+        }
+
+        /* Glass Box Base */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.02);
             backdrop-filter: var(--glass-blur);
             -webkit-backdrop-filter: var(--glass-blur);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
             border: 1px solid var(--glass-border);
-            max-width: 450px;
-            width: 90%;
-            text-align: center;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             position: relative;
-            margin: auto;
-            overflow: hidden;
-            isolation: isolate;
             transition: all 0.3s ease;
         }
-        
-        :root:not([data-glass="true"]) .login-container,
-        :root:not([data-glass="true"]) .tabs-container,
-        :root:not([data-glass="true"]) .setup-guide,
-        :root:not([data-glass="true"]) .signature,
-        :root:not([data-glass="true"]) .login-signature,
-        :root:not([data-glass="true"]) .tab {
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-            background: rgba(0, 0, 0, 0.1) !important;
-            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+
+        .glass-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
         }
-        
-        @media (max-width: 480px) {
-            .login-container {
-                background-color: var(--glass-bg);
-                margin: 20px auto;
-                padding: 30px 20px;
-                width: 95%;
-                backdrop-filter: blur(8px) saturate(200%);
-                -webkit-backdrop-filter: blur(8px) saturate(200%);
-            }
+
+        /* Login Form Container */
+        .login-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
-        
+
         .header-group {
             position: relative;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-group h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #a78bfa, #818cf8, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .header-group p {
+            color: var(--profile-muted);
+            font-size: 0.9rem;
         }
         
-        h1 {
+        .settings-icon {
+            position: absolute;
+            top: 20px;
+            left: 20px; /* Moved to left for RTL */
+            color: var(--profile-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .settings-icon:hover {
+            transform: rotate(90deg);
+            background: rgba(255, 255, 255, 0.1);
             color: white;
-            text-align: center;
-            font-size: 2.2rem;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .setup-guide {
+            background: rgba(115, 90, 242, 0.05);
+            border: 1px solid rgba(115, 90, 242, 0.15);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: right;
+        }
+        
+        .setup-guide h3 {
+            color: #a78bfa;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .setup-guide p {
+            color: var(--profile-muted);
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .setup-guide p::before {
+            content: '•';
+            color: #818cf8;
+            font-weight: bold;
         }
         
         .login-form {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 15px;
             position: relative;
-        }
-        
-        .settings-icon {
-            position: absolute;
-            top: -25px;
-            right: -16px;
-            color: white;
-            font-size: 1.75rem;
-            cursor: pointer;
-            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-            z-index: 99999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 56px;
-            height: 56px;
-            transform-origin: center center !important;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 50%;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            padding: 10px;
-            transform: translateZ(0);
-            -webkit-transform: translateZ(0);
-        }
-
-        .settings-icon:hover,
-        .settings-icon:active {
-            transform: rotate(0deg) translateZ(0) !important;
-            background: rgba(255, 255, 255, 0.28);
-        }
-
-        .header-group,
-        .login-container {
-            overflow: visible !important;
-            position: relative !important;
-        }
-
-        @media (max-width: 380px) {
-            .settings-icon {
-                top: -18px;
-                right: -10px;
-                width: 40px;
-                height: 40px;
-                font-size: 1.5rem;
-                padding: 8px;
-            }
         }
         
         .input-group {
             display: flex;
             flex-direction: column;
             gap: 8px;
+            width: 100%;
         }
         
-        label {
-            color: white;
-            font-size: 1.1rem;
+        .input-group label {
+            color: var(--profile-muted);
+            font-size: 0.9rem;
             text-align: right;
+            font-weight: 500;
         }
         
         input[type="text"], 
         input[type="tel"] {
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            background: rgba(255, 255, 255, 0.08);
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
             color: white;
             font-size: 1.1rem;
             transition: all 0.3s ease;
             text-align: center;
             width: 100%;
             direction: ltr;
+            outline: none;
+            font-family: inherit;
+            font-weight: 500;
         }
         
         input[type="text"]:focus,
         input[type="tel"]:focus {
-            outline: none;
-            border-color: rgba(255, 255, 255, 0.6);
-            background: rgba(255, 255, 255, 0.25);
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+            border-color: #818cf8;
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 0 0 4px rgba(115, 90, 242, 0.15);
         }
         
-        input[type="text"]::placeholder,
-        input[type="tel"]::placeholder {
-            color: rgba(255, 255, 255, 0.6);
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.95rem;
         }
         
         .login-btn {
-            padding: 15px;
-            border-radius: 10px;
+            padding: 16px;
+            border-radius: 14px;
             border: none;
-            background: rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, #735af2 0%, #5a3fd0 100%);
             color: white;
-            font-size: 1.2rem;
-            font-weight: 600;
+            font-size: 1.1rem;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
-            margin-top: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-top: 5px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(115, 90, 242, 0.3);
         }
         
         .login-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(115, 90, 242, 0.4);
         }
         
         .error-message {
-            color: #ff6b6b;
-            background: rgba(255, 107, 107, 0.1);
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 107, 107, 0.3);
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.1);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(248, 113, 113, 0.2);
             display: none;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Profile Section Container */
+        .profile-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .profile-tabs-nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 15px;
+            flex-shrink: 0;
+        }
+
+        .profile-tab-btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--profile-tab-bg);
+            color: var(--profile-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .profile-tab-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--profile-text);
+        }
+
+        .profile-tab-btn.active {
+            background: var(--profile-tab-active);
+            color: #ffffff;
+            border-color: var(--profile-tab-active-border);
+            box-shadow: 0 0 15px rgba(115, 90, 242, 0.2);
+        }
+
+        .profile-tabs-content {
+            flex: 1;
+            position: relative;
+            overflow-y: auto;
+            border-radius: 16px;
+            background: var(--profile-panel-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--profile-panel-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+        }
+
+        .profile-tabs-content::-webkit-scrollbar { width: 6px; }
+        .profile-tabs-content::-webkit-scrollbar-track { background: transparent; }
+        .profile-tabs-content::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+
+        .profile-tab-panel {
+            display: none;
+            text-align: right;
+            color: var(--profile-text);
+            font-size: 0.9rem;
+            line-height: 1.9;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .profile-tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-tab-panel h4 {
+            color: #a78bfa;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .profile-tab-panel p {
+            margin-bottom: 8px;
+            color: var(--profile-text);
+        }
+
+        .profile-tab-panel .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .profile-tab-panel .profile-tag {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            color: var(--profile-muted);
+            transition: all 0.2s ease;
+        }
+        
+        .profile-tab-panel .profile-tag:hover {
+            background: rgba(115, 90, 242, 0.15);
+            color: #a78bfa;
+            border-color: rgba(115, 90, 242, 0.3);
+        }
+
+        .profile-tab-panel .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
             margin-top: 10px;
         }
-        
-        .setup-guide {
-            background: var(--glass-bg);
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            text-align: right;
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border: 1px solid var(--glass-border);
-            transition: all 0.3s ease;
+
+        .profile-tab-panel .profile-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 0.82rem;
+            transition: all 0.2s ease;
         }
         
-        .setup-guide h3 {
-            color: white;
-            margin-bottom: 10px;
-            font-size: 1.1rem;
+        .profile-tab-panel .profile-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.1);
         }
-        
-        .setup-guide p {
-            color: white;
+
+        .profile-tab-panel .profile-item strong {
+            display: block;
+            color: #e2e8f0;
+            margin-bottom: 4px;
+            font-size: 0.88rem;
+        }
+
+        .profile-tab-panel .profile-item span {
+            color: var(--profile-muted);
             line-height: 1.6;
-            margin-bottom: 8px;
         }
-        
+
+        .profile-tab-panel blockquote {
+            margin: 15px 0 0;
+            padding: 15px 20px;
+            border-right: 3px solid #a78bfa;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            background: linear-gradient(to left, rgba(167, 139, 250, 0.05), transparent);
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+        }
+
+        .login-signature {
+            color: var(--profile-muted);
+            text-align: center;
+            font-size: 0.8rem;
+            margin-top: 15px;
+            flex-shrink: 0;
+        }
+
+        /* ========== MAIN CONTENT (AFTER LOGIN) ========== */
         .main-content {
             display: none;
             flex-direction: column;
             flex: 1;
             min-height: 0;
             width: 100%;
-            height: 100%;
+            height: 100vh;
         }
 
-        /* Dynamic Layout based on Menu Position */
         body[data-menu-pos="top"] .main-content { flex-direction: column; }
         body[data-menu-pos="bottom"] .main-content { flex-direction: column-reverse; }
         body[data-menu-pos="left"] .main-content { flex-direction: row; }
         body[data-menu-pos="right"] .main-content { flex-direction: row-reverse; }
-        
-        .signature, .login-signature {
-            color: white;
-            text-align: center;
-            padding: 16px;
-            font-family: Vazirmatn, system-ui;
-            background: var(--glass-bg);
-            border-radius: 10px;
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border: 1px solid var(--glass-border);
-            font-size: 14px;
-            font-weight: 500;
-            display: block;
-            margin: 30px auto;
-            width: fit-content;
-            max-width: 90%;
-            box-sizing: border-box;
-            transition: all 0.3s ease;
-        }
 
-        /* ========== TAB STYLES ========== */
         .tabs-container {
-            background: var(--glass-bg);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            padding: 15px 10px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--glass-border);
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
             margin: 5px;
             position: relative;
             z-index: 1000;
             flex-shrink: 0;
-            overflow: hidden;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
         }
 
-        body[data-menu-pos="top"] .tabs-container { border-radius: 0 0 20px 20px; border-top: none; }
-        body[data-menu-pos="bottom"] .tabs-container { border-radius: 20px 20px 0 0; border-bottom: none; }
-        body[data-menu-pos="left"] .tabs-container { border-radius: 0 20px 20px 0; border-left: none; width: auto; max-width: 250px; }
-        body[data-menu-pos="right"] .tabs-container { border-radius: 20px 0 0 20px; border-right: none; width: auto; max-width: 250px; }
+        body[data-menu-pos="top"] .tabs-container { border-radius: 0 0 20px 20px; }
+        body[data-menu-pos="bottom"] .tabs-container { border-radius: 20px 20px 0 0; }
+        body[data-menu-pos="left"] .tabs-container { border-radius: 0 20px 20px 0; width: auto; max-width: 250px; }
+        body[data-menu-pos="right"] .tabs-container { border-radius: 20px 0 0 20px; width: auto; max-width: 250px; }
         
         .tabs-scroll-container {
             overflow-x: auto;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.1);
-            padding-bottom: 5px;
+            scrollbar-width: none;
+            padding-bottom: 2px;
             cursor: grab;
+        }
+        
+        .tabs-scroll-container::-webkit-scrollbar {
+            display: none;
         }
 
         body[data-menu-pos="left"] .tabs-scroll-container,
@@ -352,32 +525,9 @@
             max-height: calc(100vh - 40px);
         }
         
-        .tabs-scroll-container::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        
-        .tabs-scroll-container::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 4px;
-        }
-        
-        .tabs-scroll-container::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 4px;
-        }
-        
-        .tabs-scroll-container::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.5);
-        }
-        
-        .tabs-scroll-container:active {
-            cursor: grabbing;
-        }
-        
         .tabs {
             display: flex;
-            gap: 8px;
+            gap: 10px;
             min-width: min-content;
             user-select: none;
         }
@@ -393,49 +543,40 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 16px;
-            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.03);
             border-radius: 12px;
-            color: white;
+            color: var(--profile-muted);
             cursor: pointer;
             transition: all 0.3s ease;
             border: 1px solid rgba(255, 255, 255, 0.05);
             font-size: 0.85rem;
-            font-weight: 500;
+            font-weight: 600;
             white-space: nowrap;
             min-width: fit-content;
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
             position: relative;
             z-index: 1;
         }
         
         .tab:hover {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
         }
         
         .tab.active {
-            background: rgba(255, 255, 255, 0.25);
-            border: 2px solid #ff4444;
-            box-shadow: 0 0 0 1px rgba(255, 68, 68, 0.3);
-            z-index: 2;
-        }
-        
-        :root:not([data-glass="true"]) .tab.active {
-            border: 2px solid #ff4444 !important;
-            box-shadow: 0 0 0 1px rgba(255, 68, 68, 0.3) !important;
-            background: rgba(255, 68, 68, 0.1) !important;
-            z-index: 2 !important;
+            background: rgba(115, 90, 242, 0.15);
+            color: #a78bfa;
+            border-color: rgba(115, 90, 242, 0.4);
+            box-shadow: inset 0 0 10px rgba(115, 90, 242, 0.1);
         }
         
         .tab i {
-            font-size: 1.2rem;
-            opacity: 0.9;
+            font-size: 1.1rem;
         }
         
         .tabs-container.icons-only .tab {
-            padding: 12px 14px;
-            min-width: 55px;
+            padding: 12px;
+            min-width: 48px;
             justify-content: center;
         }
         
@@ -444,47 +585,42 @@
         }
         
         .tabs-container.icons-only .tab i {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             margin: 0;
         }
 
-        /* ========== DRAG MODE STYLES ========== */
+        /* Drag Mode */
         .tabs-container.drag-mode-active {
-            outline: 2px dashed #ff4444;
+            outline: 2px dashed #a78bfa;
             outline-offset: 3px;
-            border-radius: 20px;
         }
 
         .tabs-container.drag-mode-active .tab {
             cursor: grab;
-            border: 1px dashed rgba(255, 68, 68, 0.5);
-        }
-
-        .tabs-container.drag-mode-active .tab:active {
-            cursor: grabbing;
+            border: 1px dashed rgba(167, 139, 250, 0.5);
         }
 
         .tab.dragging-tab {
             opacity: 0.4;
-            background: rgba(255, 68, 68, 0.2) !important;
+            background: rgba(115, 90, 242, 0.3) !important;
+            color: white !important;
         }
 
         .tab.drag-over-tab {
-            border-color: #ff4444 !important;
-            box-shadow: 0 0 10px rgba(255, 68, 68, 0.6);
+            border-color: #a78bfa !important;
+            box-shadow: 0 0 12px rgba(167, 139, 250, 0.4);
         }
 
-        /* ========== CONTEXT MENU ========== */
+        /* Context Menu */
         #contextMenu {
             position: fixed;
-            background: rgba(30, 30, 40, 0.95);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(20, 25, 40, 0.98);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
-            padding: 8px;
+            padding: 6px;
             min-width: 180px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             z-index: 100000;
             display: none;
             flex-direction: column;
@@ -492,17 +628,15 @@
             direction: rtl;
         }
 
-        #contextMenu.show {
-            display: flex;
-        }
+        #contextMenu.show { display: flex; }
 
         .context-menu-item {
             display: flex;
             align-items: center;
             gap: 10px;
             padding: 10px 14px;
-            color: white;
-            font-size: 0.9rem;
+            color: var(--profile-text);
+            font-size: 0.85rem;
             font-weight: 500;
             border-radius: 8px;
             cursor: pointer;
@@ -512,48 +646,38 @@
         }
 
         .context-menu-item:hover {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
         }
 
         .context-menu-item.active {
-            background: rgba(255, 68, 68, 0.25);
-            color: #ff9b9b;
+            background: rgba(115, 90, 242, 0.2);
+            color: #a78bfa;
         }
 
         .context-menu-item i {
-            font-size: 1rem;
-            opacity: 0.9;
-            width: 18px;
+            font-size: 0.95rem;
+            width: 16px;
             text-align: center;
-        }
-
-        .context-menu-item.danger:hover {
-            background: rgba(255, 68, 68, 0.3);
         }
 
         .context-menu-separator {
             height: 1px;
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.1);
             margin: 4px 0;
         }
 
-        /* ========== IFRAME CONTAINER ========== */
+        /* Iframe Container */
         .iframe-container {
             flex: 1;
             position: relative;
-            background: var(--glass-bg);
-            border-radius: 1px;
+            background: #0f0c29;
+            border-radius: 12px;
             overflow: hidden;
             margin: 5px;
             min-height: 0;
             height: 100%;
-            transition: all 0.3s ease;
-        }
-        
-        @media (max-width: 480px) {
-            .iframe-container {
-                height: 85vh;
-            }
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
         }
         
         iframe {
@@ -561,211 +685,20 @@
             height: 100%;
             border: none;
             display: none;
-            background: white;
-            border-radius: 1px;
+            background: #fff;
         }
         
         iframe.active {
             display: block;
         }
 
-        /* ========== PWA INSTALL BUTTON ========== */
-        .pwa-install-btn {
-            position: fixed;
-            bottom: 25px;
-            left: 25px;
-            padding: 16px 28px;
-            background: var(--bg-gradient);
-            color: white;
-            border: none;
-            border-radius: 30px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-            z-index: 1000;
-            transition: all 0.3s ease;
-            font-family: 'Vazirmatn', 'Segoe UI', sans-serif;
-            min-width: 180px;
-            min-height: 55px;
-            display: none;
-        }
-
-        .pwa-install-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-            background: var(--bg-gradient);
-        }
-        
-		/* ========== RESPONSIVE DESIGN ========== */
-        @media (max-width: 1024px) {
-            .tab {
-                padding: 8px 14px;
-                font-size: 0.8rem;
-                gap: 6px;
-            }
-            
-            .tab i {
-                font-size: 1.1rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .tabs-container {
-                padding: 12px 15px;
-                margin-bottom: 12px;
-            }
-            
-            .tab {
-                padding: 8px 12px;
-                font-size: 0.75rem;
-                gap: 5px;
-            }
-            
-            .tab i {
-                font-size: 1rem;
-            }
-            
-            .login-container {
-                padding: 30px 20px;
-                margin: 20px auto;
-                width: 95%;
-            }
-            
-            h1 {
-                font-size: 2rem;
-            }
-            
-            .pwa-install-btn {
-                padding: 14px 22px;
-                font-size: 15px;
-                min-width: 160px;
-                min-height: 50px;
-                bottom: 20px;
-                left: 20px;
-            }
-            
-            .signature, .login-signature {
-                font-size: 14px;
-                padding: 15px;
-            }
-            
-            .iframe-container {
-                margin: 0 4px 8px 4px;
-                border-radius: 1px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .tabs-container {
-                padding: 10px 12px;
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-            }
-            
-            .tab {
-                padding: 6px 10px;
-                font-size: 0.7rem;
-                gap: 4px;
-                border-radius: 10px;
-                backdrop-filter: blur(8px);
-                -webkit-backdrop-filter: blur(8px);
-            }
-            
-            h1 {
-                font-size: 1.7rem;
-            }
-            
-            .login-container {
-                padding: 25px 15px;
-                margin: 15px auto;
-            }
-            
-            .setup-guide {
-                padding: 12px;
-            }
-            
-            .setup-guide h3 {
-                font-size: 1rem;
-            }
-            
-            .setup-guide p {
-                font-size: 0.9rem;
-            }
-            
-            .signature, .login-signature {
-                font-size: 11px;
-                padding: 12px;
-            }
-            
-            .iframe-container {
-                margin: 0 5px 5px 5px;
-                border-radius: 3px;
-            }
-        }
-
-        @media all and (display-mode: standalone) {
-            .tabs-container {
-                padding-top: calc(15px + env(safe-area-inset-top));
-            }
-        }
-
-        @media (max-width: 360px) {
-            .tab {
-                padding: 5px 8px;
-                font-size: 0.65rem;
-            }
-            
-            .tab i {
-                font-size: 0.8rem;
-            }
-            
-            .login-container {
-                padding: 20px 12px;
-                margin: 10px auto;
-            }
-            
-            h1 {
-                font-size: 1.5rem;
-            }
-        }
-        
-        .login-container::before,
-        .tabs-container::before,
-        .setup-guide::before,
-        .signature::before,
-        .login-signature::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: inherit;
-            border-radius: inherit;
-            z-index: -1;
-        }
-        
-        @supports not (backdrop-filter: blur(10px)) {
-            .login-container,
-            .tabs-container,
-            .setup-guide,
-            .signature,
-            .login-signature,
-            .tab {
-                background: rgba(255, 255, 255, 0.2) !important;
-            }
-        }
-
-        /* ========== SETTINGS MODAL ========== */
+        /* Settings Modal */
         #settingsModal {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
             z-index: 10000;
             justify-content: center;
             align-items: center;
@@ -774,34 +707,30 @@
         }
 
         .settings-content {
-            background: var(--glass-bg);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border-radius: 20px;
+            background: rgba(20, 25, 40, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
             padding: 30px;
             max-width: 90%;
-            max-height: 90%;
+            width: 400px;
+            max-height: 90vh;
             overflow-y: auto;
-            border: 1px solid var(--glass-border);
             color: white;
             position: relative;
-            transition: all 0.3s ease;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         }
 
         .close-settings {
             position: absolute;
-            top: 15px;
-            right: 15px;
-            color: white;
+            top: 20px;
+            right: 20px;
+            color: var(--profile-muted);
             font-size: 1.5rem;
             cursor: pointer;
             transition: all 0.3s ease;
         }
 
-        .close-settings:hover,
-        .close-settings:active {
-            transform: rotate(90deg);
-        }
+        .close-settings:hover { color: white; transform: rotate(90deg); }
 
         .settings-section {
             margin-bottom: 20px;
@@ -809,43 +738,26 @@
 
         .settings-section h3 {
             margin-bottom: 10px;
-            color: white;
+            color: var(--profile-muted);
+            font-size: 0.9rem;
         }
 
-        .preset-select {
+        .preset-select, .color-input {
             width: 100%;
-            padding: 10px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            background: rgba(0, 0, 0, 0.4);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
             color: white;
             margin-bottom: 10px;
-        }
-
-        .preset-select option {
-            background: rgba(0, 0, 0, 0.6);
-            color: white;
-        }
-
-        .color-input {
-            width: 100%;
-            padding: 10px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            text-align: center;
-            margin-bottom: 10px;
+            outline: none;
+            font-family: inherit;
         }
 
         .color-type {
             display: flex;
-            gap: 10px;
+            gap: 15px;
             margin-bottom: 10px;
-        }
-
-        .color-type input[type="radio"] {
-            margin-left: 5px;
         }
 
         .glass-switch {
@@ -853,183 +765,264 @@
             align-items: center;
             gap: 10px;
             margin-bottom: 10px;
-        }
-
-        .glass-switch input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
+            color: var(--profile-text);
         }
 
         .save-btn {
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            background: var(--primary-color);
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #735af2 0%, #5a3fd0 100%);
             color: white;
-            font-size: 1.1rem;
-            font-weight: 600;
+            font-size: 1rem;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
             width: 100%;
             margin-top: 10px;
-            filter: brightness(1);
         }
 
         .save-btn:hover:not(:disabled) {
-            filter: brightness(0.9);
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 15px rgba(115, 90, 242, 0.4);
         }
 
         .save-btn:disabled {
-            background: #6c757d;
+            background: #334155;
             cursor: not-allowed;
             opacity: 0.6;
         }
+
+        .contrast-warning {
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.1);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(248, 113, 113, 0.2);
+            margin-top: 10px;
+            display: none;
+            text-align: right;
+            font-size: 0.85rem;
+        }
+
+        .settings-content::-webkit-scrollbar { width: 6px; }
+        .settings-content::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 4px; }
+        .settings-content::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
 
         .mobile-only { display: none; }
         body.mobile .mobile-only { display: block; }
         body.desktop .desktop-only { display: block; }
         body.mobile .desktop-only { display: none; }
 
-        .contrast-warning {
-            color: #ff6b6b;
-            background: rgba(255, 107, 107, 0.1);
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 107, 107, 0.3);
-            margin-top: 10px;
-            display: none;
-            text-align: right;
-        }
-        
-        .settings-content::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .settings-content::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 4px;
-        }
-
-        .settings-content::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.3); 
-            border-radius: 4px;
-        }
-
-        .settings-content::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.5);
-        }
-
-        .settings-content {
-            scrollbar-width: thin;
-            scrollbar-color: rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.1);
-            border-radius: 5px;
-        }
-
         #popupOverlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(3px);
-            -webkit-backdrop-filter: blur(3px);
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
             z-index: 999998;
             display: none;
         }
-        .simple-mobile-popup {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            max-width: 340px;
-            width: 90%;
-            background: #ffffff;
-            color: #333;
-            padding: 20px;
-            border-radius: 16px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-            font-size: 0.95rem;
-            line-height: 1.7;
-            z-index: 999999;
-            display: none;
-            text-align: center;
-        }
-        .simple-mobile-popup .ds-icon i {
-            font-size: 1.8rem;
-            color: #735af2;
-            margin-bottom: 12px;
-        }
-        .simple-mobile-popup button {
-            margin-top: 16px;
-            background: #735af2;
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 10px;
-            cursor: pointer;
-            width: 100%;
-            font-size: 1rem;
-            font-weight: 600;
-        }
 
-        .tab-tooltip {
-            position: fixed;
-            background: rgba(0, 0, 0, 0.9);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            white-space: nowrap;
-            z-index: 100000;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.1s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
+        .simple-mobile-popup {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            max-width: 340px; width: 90%;
+            background: #1e293b; color: white;
+            padding: 25px; border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            font-size: 0.95rem; line-height: 1.8;
+            z-index: 999999; display: none; text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
+
+        .simple-mobile-popup .ds-icon i { font-size: 2rem; color: #a78bfa; margin-bottom: 15px; }
         
-        .tab-tooltip.show {
-            opacity: 1;
+        .simple-mobile-popup button {
+            margin-top: 20px; background: #735af2; color: white;
+            border: none; padding: 12px; border-radius: 12px;
+            cursor: pointer; width: 100%; font-size: 1rem; font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .simple-mobile-popup button:hover { background: #5a3fd0; }
+
+        .tab-tooltip {
+            position: fixed; background: rgba(0, 0, 0, 0.9); color: white;
+            padding: 6px 12px; border-radius: 8px; font-size: 0.75rem;
+            font-weight: 500; white-space: nowrap; z-index: 100000;
+            pointer-events: none; opacity: 0; transition: opacity 0.1s ease;
+        }
+        .tab-tooltip.show { opacity: 1; }
+
+        .pwa-install-btn {
+            position: fixed; bottom: 25px; left: 25px;
+            padding: 14px 24px; background: linear-gradient(135deg, #735af2 0%, #5a3fd0 100%);
+            color: white; border: none; border-radius: 30px;
+            font-size: 15px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(115, 90, 242, 0.4);
+            z-index: 1000; transition: all 0.3s ease;
+            display: none;
+        }
+
+        .pwa-install-btn:hover { transform: translateY(-3px); }
+
+        /* Responsive Adjustments */
+        @media (max-width: 991px) {
+            .login-layout {
+                justify-content: flex-start;
+                padding-top: 40px;
+            }
+            .login-section, .profile-section {
+                flex: none;
+                height: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .glass-box { padding: 20px; border-radius: 20px; }
+            .header-group h1 { font-size: 1.5rem; }
+            .profile-tab-panel .profile-grid { grid-template-columns: 1fr; }
+            .profile-tab-btn { padding: 6px 10px; font-size: 0.75rem; }
+            .tab { padding: 8px 12px; font-size: 0.75rem; }
+            .tab i { font-size: 1rem; }
+            .login-layout { padding: 15px; gap: 15px; }
         }
     </style>
 </head>
 
 <body data-menu-pos="top">
-    <div class="login-container" id="loginPage">
-        <div class="header-group">
-            <h1>ورود به ربات CST</h1>
-            <div class="settings-icon" onclick="toggleSettings()">
-                <i class="fas fa-cog"></i>
+    
+    <!-- ==================== LOGIN PAGE (SPLIT VIEW) ==================== -->
+    <div class="login-layout" id="loginPage">
+        
+        <!-- Login Section (Right in Desktop) -->
+        <div class="login-section">
+            <div class="glass-box login-container">
+                <div class="settings-icon" onclick="toggleSettings()">
+                    <i class="fas fa-cog"></i>
+                </div>
+                
+                <div class="header-group">
+                    <h1>ورود به ربات CST</h1>
+                    <p>سیستم تحلیل و مدیریت هوشمند</p>
+                </div>
+                
+                <div class="setup-guide">
+                    <h3><i class="fas fa-shield-alt"></i> راهنمای ورود امن</h3>
+                    <p>اپلیکیشن Google Authenticator را باز کنید</p>
+                    <p>کد ۶ رقمی مربوط به "CST-Robot" را پیدا کنید</p>
+                    <p>کد را وارد کنید یا از رمز عبور اختصاصی استفاده کنید</p>
+                </div>
+                
+                <div class="login-form" id="verifyForm">
+                    <div class="input-group">
+                        <label for="otp">کد ۶ رقمی یا رمز عبور:</label>
+                        <input type="text" id="otp" placeholder="• • • • • •" required autocomplete="off">
+                    </div>
+                    <button type="button" class="login-btn" id="verifyOtpBtn">ورود به سیستم</button>
+                    <div class="error-message" id="verifyError">کد یا رمز عبور نامعتبر است</div>
+                </div>
+                
+                <div class="login-signature" style="margin-top: 25px;">
+                    طراحی و ساخت توسط ❤️ سعید شیخ احمد صفاری
+                </div>
             </div>
         </div>
-        
-        <div class="setup-guide">
-            <h3>📱 راهنمای ورود</h3>
-            <p>• اپلیکیشن Google Authenticator را باز کنید</p>
-            <p>• کد ۶ رقمی مربوط به "CST-Robot" را پیدا کنید</p>
-            <p>• کد را وارد کنید یا از رمز عبور استفاده کنید</p>
-        </div>
-        
-        <div class="login-form" id="verifyForm">
-            <div class="input-group">
-                <label for="otp">کد ۶ رقمی Google Authenticator یا رمز عبور:</label>
-                <input type="text" id="otp" placeholder="کد یا رمز عبور" required autocomplete="off">
+
+        <!-- Profile Section (Left in Desktop) -->
+        <div class="profile-section">
+            <div class="glass-box profile-container" style="padding: 20px;">
+                <div class="profile-tabs-nav">
+                    <button type="button" class="profile-tab-btn active" data-profile-tab="about">درباره من</button>
+                    <button type="button" class="profile-tab-btn" data-profile-tab="mind">معماری ذهن</button>
+                    <button type="button" class="profile-tab-btn" data-profile-tab="stack">جعبه‌ابزار</button>
+                    <button type="button" class="profile-tab-btn" data-profile-tab="projects">پروژه‌ها</button>
+                    <button type="button" class="profile-tab-btn" data-profile-tab="roadmap">نقشه راه</button>
+                    <button type="button" class="profile-tab-btn" data-profile-tab="mission">ماموریت</button>
+                    <button type="button" class="profile-tab-btn" data-profile-tab="quote">یادداشت</button>
+                </div>
+
+                <div class="profile-tabs-content">
+                    <div class="profile-tab-panel active" data-profile-panel="about">
+                        <h4>سعید شیخ احمد صفاری</h4>
+                        <p>یک ذهن مستقل؛ در مسیر ساختن — A Human Project in Continuous Development.</p>
+                        <p>من فقط به استفاده از ابزارها علاقه ندارم؛ دوست دارم ابزارهای خودم را بسازم. مسیر من ترکیبی از تحلیل، تکنولوژی، بازارهای مالی، خلاقیت و شناخت عمیق‌تر خودم است.</p>
+                        <div class="profile-tags">
+                            <span class="profile-tag">Independent Thinker</span>
+                            <span class="profile-tag">Trader</span>
+                            <span class="profile-tag">Creator</span>
+                            <span class="profile-tag">Always Learning</span>
+                        </div>
+                        <p style="margin-top:12px;">من سعید هستم؛ کسی که ترجیح می‌دهد به‌جای دنبال کردن مسیرهای آماده، مسیر خودش را طراحی کند. ذهنی تحلیلگر دارم، عاشق کشف الگوها هستم و از کنار جزئیات به‌سادگی عبور نمی‌کنم. دنیای من ترکیبی از تکنولوژی، بازارهای مالی، روان‌شناسی، خلاقیت و جست‌وجوی معناست. برای من یادگیری فقط جمع‌آوری اطلاعات نیست؛ یادگیری یعنی تبدیل ایده به چیزی واقعی و کاربردی.</p>
+                    </div>
+
+                    <div class="profile-tab-panel" data-profile-panel="mind">
+                        <h4>معماری ذهن و شخصیت | Core Architecture</h4>
+                        <div class="profile-grid">
+                            <div class="profile-item"><strong>🧠 طرز فکر</strong><span>تحلیلگر، کنجکاو و علاقه‌مند به کشف الگوها</span></div>
+                            <div class="profile-item"><strong>🧭 شخصیت</strong><span>مستقل، عمیق و علاقه‌مند به ساخت مسیر شخصی</span></div>
+                            <div class="profile-item"><strong>⚡ انگیزه</strong><span>تبدیل ایده‌ها به سیستم‌ها و دستاوردهای واقعی</span></div>
+                            <div class="profile-item"><strong>🎯 چشم‌انداز</strong><span>استقلال مالی، رشد فردی و کسب‌وکار بین‌المللی</span></div>
+                            <div class="profile-item"><strong>🛠️ نقطه قوت</strong><span>پشتکار، خلاقیت و میل به یادگیری مستقل</span></div>
+                            <div class="profile-item"><strong>🌱 مسیر رشد</strong><span>مدیریت بیش‌فکری و ایجاد تعادل میان ذهن و احساس</span></div>
+                        </div>
+                    </div>
+
+                    <div class="profile-tab-panel" data-profile-panel="stack">
+                        <h4>جعبه‌ابزار فنی | Technical Stack</h4>
+                        <div class="profile-tags">
+                            <span class="profile-tag">Trading Systems</span>
+                            <span class="profile-tag">Market Analysis</span>
+                            <span class="profile-tag">Smart Money Concepts</span>
+                            <span class="profile-tag">Python</span>
+                            <span class="profile-tag">Automation</span>
+                            <span class="profile-tag">HTML</span>
+                            <span class="profile-tag">CSS</span>
+                            <span class="profile-tag">JavaScript</span>
+                            <span class="profile-tag">Data Analysis</span>
+                            <span class="profile-tag">Algorithmic Thinking</span>
+                            <span class="profile-tag">Custom Trading Tools</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-tab-panel" data-profile-panel="projects">
+                        <h4>پروژه‌های جاری | Current Projects</h4>
+                        <div class="profile-item" style="margin-bottom:10px;">
+                            <strong>📈 CST Trader — در حال توسعه</strong>
+                            <span>طراحی و توسعه ابزارهای اختصاصی برای تحلیل بازارهای مالی و استخراج ساختارهای قیمتی.</span>
+                        </div>
+                        <div class="profile-item" style="margin-bottom:10px;">
+                            <strong>🧠 Personal Evolution — مستمر</strong>
+                            <span>شناخت خود، مدیریت ذهن، افزایش تمرکز و ساختن شخصیتی مستقل‌تر و متعادل‌تر.</span>
+                        </div>
+                        <div class="profile-item">
+                            <strong>🌍 Global Vision — چشم‌انداز آینده</strong>
+                            <span>تبدیل دانش و تجربه به محصولات دیجیتال و ساخت یک کسب‌وکار مستقل و بین‌المللی.</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-tab-panel" data-profile-panel="roadmap">
+                        <h4>نقشه راه | Development Roadmap</h4>
+                        <div class="profile-item" style="margin-bottom:8px;"><strong>PHASE 01 — کشف و شناخت</strong><span>شناخت توانایی‌ها، علایق و نقاط قابل بهبود.</span></div>
+                        <div class="profile-item" style="margin-bottom:8px;"><strong>PHASE 02 — ساختن</strong><span>توسعه مهارت‌ها، ابزارها و سیستم‌های شخصی.</span></div>
+                        <div class="profile-item" style="margin-bottom:8px;"><strong>PHASE 03 — گسترش</strong><span>تبدیل دانش و تجربه به محصول و کسب‌وکار.</span></div>
+                        <div class="profile-item"><strong>PHASE 04 — آزادی</strong><span>حرکت به‌سوی استقلال مالی، جغرافیایی و ذهنی.</span></div>
+                    </div>
+
+                    <div class="profile-tab-panel" data-profile-panel="mission">
+                        <h4>ماموریت | Mission</h4>
+                        <p>ساختن زندگی‌ای که در آن استقلال مالی یک واقعیت باشد؛ دانش به محصول تبدیل شود؛ خلاقیت به درآمد برسد؛ آرامش جایگزین آشفتگی ذهن شود؛ روابط بر پایه عشق، احترام و ثبات باشند؛ و ایمان، تلاش و امید در کنار هم قرار بگیرند.</p>
+                    </div>
+
+                    <div class="profile-tab-panel" data-profile-panel="quote">
+                        <h4>یادداشت توسعه‌دهنده | Developer's Quote</h4>
+                        <blockquote>«من قرار نیست نسخه‌ای از دیگران باشم؛ قرار است چیزی را بسازم که قبل از من وجود نداشته است.»</blockquote>
+                        <p style="margin-top:12px;font-size:0.8rem;color:var(--profile-muted);">SAEED SHEIKH AHMAD SAFFARI — Status: Still building. Never finished.</p>
+                    </div>
+                </div>
             </div>
-            <button type="button" class="login-btn" id="verifyOtpBtn">ورود به سیستم</button>
-            <div class="error-message" id="verifyError">کد یا رمز عبور نامعتبر است</div>
-        </div>
-        
-        <div class="login-signature">
-            طراحی و ساخت توسط ❤️ سعید شیخ احمد صفاری
         </div>
     </div>
 
+    <!-- ==================== MAIN CONTENT ==================== -->
     <div class="main-content" id="mainContent">
         <div class="tabs-container" id="tabsContainer">
             <div class="tabs-scroll-container" id="tabsScrollContainer">
@@ -1075,8 +1068,6 @@
             <iframe src="cst_analyzer/index.html" data-iframe-index="4"></iframe>
             <iframe src="forex_manager/index.html" data-iframe-index="6"></iframe>
             <iframe src="calculator/index.html" data-iframe-index="7"></iframe>
-            <!-- استفاده از مجوزهای کامل برای رفع محدودیت کوکی و اسکریپت فریم -->
-
         </div>
     </div>
 
@@ -1085,7 +1076,7 @@
     <div id="settingsModal">
         <div class="settings-content">
             <span class="close-settings" onclick="toggleSettings()">&times;</span>
-            <h2 style="text-align: center; margin-bottom: 20px;">تنظیمات</h2>
+            <h2 style="text-align: center; margin-bottom: 25px; font-size: 1.3rem;">تنظیمات پیشرفته</h2>
             
             <div class="settings-section">
                 <h3>موقعیت منوی تب‌ها</h3>
@@ -1107,7 +1098,7 @@
 
             <div class="settings-section">
                 <h3>رنگ دلخواه (Hex)</h3>
-                <input type="color" id="colorInput" class="color-input" value="#735af2" onchange="handleColorChange()">
+                <input type="color" id="colorInput" class="color-input" value="#735af2" onchange="handleColorChange()" style="height: 50px; padding: 5px;">
                 <input type="text" id="hexInput" class="color-input" placeholder="#000000" value="#735af2" onchange="handleHexChange()">
             </div>
 
@@ -1133,7 +1124,7 @@
                 </label>
             </div>
 
-            <div class="contrast-warning" id="contrastWarning">⚠️ رنگ انتخابی باعث ناخوانایی متن‌ها، دکمه‌ها، تب‌ها می‌شه! لطفاً رنگ دیگه‌ای انتخاب کن تا کنتراست مناسب بشه.</div>
+            <div class="contrast-warning" id="contrastWarning">⚠️ رنگ انتخابی باعث ناخوانایی متن‌ها می‌شه! لطفاً رنگ دیگه‌ای انتخاب کن.</div>
 
             <button class="save-btn" id="saveThemeBtn" onclick="saveTheme()">ذخیره تغییرات</button>
         </div>
@@ -1145,15 +1136,14 @@
             <i class="fas fa-laptop-code"></i>
         </div>
         <div class="device-popup-box">
-            <h4>💡 پیشنهاد برای تحلیل حرفه‌ای</h4>
-            <p>این ابزار بسیار پیشرفته است. اگرچه در موبایل قابل اجراست، اما برای تسلط کامل بر چارت‌ها پیشنهاد می‌کنیم از <strong>لپ‌تاپ، تبلت یا کامپیوتر</strong> استفاده کنید.</p>
-            <button class="popup-btn" onclick="closeSimplePopup()">باشه متوجه شدم</button>
+            <h4 style="margin-bottom: 10px; color: #a78bfa;">💡 پیشنهاد حرفه‌ای</h4>
+            <p style="color: #cbd5e1;">این ابزار بسیار پیشرفته است. برای تسلط کامل بر چارت‌ها پیشنهاد می‌کنیم از <strong>لپ‌تاپ یا کامپیوتر</strong> استفاده کنید.</p>
+            <button class="popup-btn" onclick="closeSimplePopup()">متوجه شدم</button>
         </div>
     </div>
 
     <div class="tab-tooltip" id="tabTooltip"></div>
 
-    <!-- Context Menu -->
     <div id="contextMenu">
         <div class="context-menu-item" id="toggleDragModeItem" data-action="toggle-drag">
             <i class="fas fa-lock"></i>
@@ -1235,12 +1225,8 @@
         }
 
         function updateThemeColor() {
-            if (window.innerWidth <= 480) {
-                setThemeColor(getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim());
-            } else {
-                const gradient = getComputedStyle(document.documentElement).getPropertyValue('--bg-gradient').trim();
-                setThemeColor(gradient.match(/#[\da-fA-F]{6}/)?.[0] || '#735af2');
-            }
+            const primary = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim();
+            setThemeColor(primary);
         }
 
         function hexToRgb(hex) {
@@ -1266,13 +1252,13 @@
         }
 
         function analyzeElements(bgColor, textColor) {
-            const elements = document.querySelectorAll('h1, p, label, button, .tab, .tab-text, .signature, .login-signature, .login-btn, input[type="text"], input[type="tel"], .settings-section h3');
+            const elements = document.querySelectorAll('h1, p, label, button, .tab, .tab-text, .login-signature, .login-btn, input[type="text"], .settings-section h3, .profile-tab-btn, .profile-tab-panel');
             const bgLum = getLuminance(bgColor);
             const textLum = getLuminance(textColor);
             let hasIssue = false;
             for (let el of elements) {
                 if (el.textContent.trim().length > 0) {
-                    const isInteractive = el.tagName === 'BUTTON' || el.classList.contains('tab') || el.classList.contains('login-btn');
+                    const isInteractive = el.tagName === 'BUTTON' || el.classList.contains('tab') || el.classList.contains('login-btn') || el.classList.contains('profile-tab-btn');
                     const minRatio = isInteractive ? 3 : 4.5;
                     const ratio = getContrastRatio(bgLum, textLum);
                     if (ratio < minRatio) {
@@ -1299,8 +1285,8 @@
         }
 
         const presets = {
-            light: { gradient: 'linear-gradient(135deg, #735af2 0%, #5a3fd0 100%)', primary: '#735af2' },
-            dark: { gradient: 'linear-gradient(135deg, #1e1e1e 0%, #333 100%)', primary: '#333' }
+            light: { gradient: 'linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)', primary: '#735af2' },
+            dark: { gradient: 'linear-gradient(135deg, #000000 0%, #1a1a2e 100%)', primary: '#333' }
         };
         
         function loadTheme() {
@@ -1324,7 +1310,7 @@
                 document.getElementById('iconOnlySwitch').checked = false;
                 document.getElementById('menuPosSelect').value = 'top';
             }
-            setTimeout(() => validateAndUpdateSaveButton(document.documentElement.style.getPropertyValue('--bg-gradient') || '#735af2'), 100);
+            setTimeout(() => validateAndUpdateSaveButton('#0f0c29', '#ffffff'), 100);
         }
 
         function applyTheme(settings) {
@@ -1332,14 +1318,10 @@
             root.style.setProperty('--primary-color', settings.primary);
             if (settings.colorType === 'gradient' && !isMobileDevice()) {
                 root.style.setProperty('--bg-gradient', settings.gradient || presets[settings.preset]?.gradient || presets.light.gradient);
-                root.style.setProperty('--glass-bg', 'rgba(255, 255, 255, 0.05)');
             } else {
                 root.style.setProperty('--bg-gradient', settings.primary);
-                root.style.setProperty('--glass-bg', 'rgba(255, 255, 255, 0.1)');
             }
-            root.style.setProperty('--glass-border', settings.glass ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255, 255, 255, 0.1)');
-            root.setAttribute('data-glass', settings.glass ? 'true' : 'false');
-
+            
             if (settings.menuPos) {
                 document.body.setAttribute('data-menu-pos', settings.menuPos);
             } else {
@@ -1442,7 +1424,7 @@
             localStorage.setItem('themeSettings', JSON.stringify(settings));
             applyTheme(settings);
             toggleSettings();
-            alert('✅ تغییرات ذخیره شد! موقعیت منو اعمال شد.');
+            alert('✅ تغییرات ذخیره شد!');
         }
 
         function toggleSettings() {
@@ -1453,18 +1435,6 @@
         document.getElementById('settingsModal').addEventListener('click', function(e) {
             if (e.target === this) toggleSettings();
         });
-
-        function applyVisualFixes() {
-            const elements = document.querySelectorAll('.login-container, .tabs-container, .setup-guide, .signature, .login-signature, .tab');
-            elements.forEach(element => {
-                const computedStyle = window.getComputedStyle(element);
-                const borderRadius = computedStyle.borderRadius;
-                
-                if (borderRadius === '0px' && element.classList.contains('login-container')) {
-                    element.style.borderRadius = '20px';
-                }
-            });
-        }
 
         const secretKey = 'JBSWY3DPEHPK3PXP';
         const verifyOtpBtn = document.getElementById('verifyOtpBtn');
@@ -1573,7 +1543,7 @@
                 attachTabClickHandlers();
             }, 100);
         } else {
-            loginPage.style.display = 'block';
+            loginPage.style.display = 'flex';
             mainContent.style.display = 'none';
         }
 
@@ -1596,7 +1566,6 @@
             });
         };
 
-        // ==================== افزودن شنونده کلیک به تب‌ها ====================
         function attachTabClickHandlers() {
             const tabs = document.querySelectorAll('.tab');
             tabs.forEach(tab => {
@@ -1739,7 +1708,6 @@
             });
         }
 
-        /* ==================== CONTEXT MENU & DRAG MODE ==================== */
         let dragModeActive = false;
         const tabsContainer = document.getElementById('tabsContainer');
         const tabsList = document.getElementById('tabs');
@@ -1825,7 +1793,6 @@
             sortedTabs.forEach(tab => tabsList.appendChild(tab));
         }
 
-        // ==================== پیاده‌سازی Drag & Drop ====================
         let draggedTab = null;
 
         tabsList.addEventListener('mousedown', function(e) {
@@ -1855,39 +1822,25 @@
             document.addEventListener('touchend', onDragEnd);
         }, { passive: true });
 
-        /**
-         * تشخیص جهت منو (افقی یا عمودی)
-         */
         function isHorizontalMenu() {
             const pos = document.body.getAttribute('data-menu-pos') || 'top';
             return pos === 'top' || pos === 'bottom';
         }
 
-        /**
-         * پیدا کردن تب بعدی بر اساس موقعیت موس
-         * برای منوی افقی از محور X و برای منوی عمودی از محور Y استفاده می‌کند
-         */
         function getDragAfterElement(container, x, y) {
             const horizontal = isHorizontalMenu();
             const draggableElements = [...container.querySelectorAll('.tab:not(.dragging-tab)')];
             
             return draggableElements.reduce((closest, child) => {
                 const box = child.getBoundingClientRect();
-                
-                // محاسبه فاصله مرکز تب از موقعیت فعلی موس
                 let offset;
                 if (horizontal) {
-                    // فاصله موس از مرکز افقی تب
                     const centerX = box.left + box.width / 2;
                     offset = x - centerX;
                 } else {
-                    // فاصله موس از مرکز عمودی تب
                     const centerY = box.top + box.height / 2;
                     offset = y - centerY;
                 }
-                
-                // می‌خواهیم نزدیک‌ترین تب که موس در سمت "قبل" آن است را پیدا کنیم
-                // در RTL، معنای "قبل" برعکس است، بنابراین منطق را باید بر اساس جهت منو تنظیم کنیم
                 if (offset < 0 && offset > closest.offset) {
                     return { offset: offset, element: child };
                 } else {
@@ -1907,13 +1860,11 @@
             
             const allTabs = [...tabsList.querySelectorAll('.tab')];
             
-            // اضافه کردن کلاس drag-over به تب بعدی
             allTabs.forEach(t => t.classList.remove('drag-over-tab'));
             if (afterElement && afterElement !== draggedTab) {
                 afterElement.classList.add('drag-over-tab');
             }
             
-            // جابجایی در DOM
             if (afterElement == null) {
                 tabsList.appendChild(draggedTab);
             } else {
@@ -1989,14 +1940,31 @@
             });
         }
 
+        function initProfileTabs() {
+            const tabButtons = document.querySelectorAll('.profile-tab-btn');
+            const tabPanels = document.querySelectorAll('.profile-tab-panel');
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const target = this.getAttribute('data-profile-tab');
+
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    tabPanels.forEach(p => {
+                        p.classList.toggle('active', p.getAttribute('data-profile-panel') === target);
+                    });
+                });
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             detectDeviceType();
             detectSimplePopup();
             loadTheme();
             updateThemeColor();
             handleDesktopResponsiveTabs();
-            
-            setTimeout(applyVisualFixes, 100);
+            initProfileTabs();
             
             if (sessionStorage.getItem('cst_authenticated') === 'true') {
                 setTimeout(attachTabClickHandlers, 150);
@@ -2006,7 +1974,6 @@
         window.addEventListener('resize', () => {
             updateThemeColor();
             handleDesktopResponsiveTabs();
-            applyVisualFixes();
         });
     </script>
 </body>
