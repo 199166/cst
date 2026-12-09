@@ -186,7 +186,6 @@
   .micro-btn.recording{ background:#ef4444; color:#fff; border-color: #ef4444; }
   .micro-btn.connected{ background:#10b981; color:#fff; border-color: #10b981; }
 
-  /* ===== باکس کپی سقف و کف ===== */
   #fixed_numbers_box {
     background: #1e3a8a;
     border: 2px solid #3b82f6;
@@ -210,23 +209,12 @@
     padding: 2px 10px; border-radius: 12px; white-space: nowrap; font-weight: 600;
   }
   #fixed_numbers_box .date-tag {
-    font-size: 0.65rem;
-    color: #fde68a;
-    background: rgba(255,255,255,0.1);
-    padding: 1px 8px;
-    border-radius: 10px;
-    white-space: nowrap;
-    font-weight: 500;
-    margin-right: 4px;
+    font-size: 0.65rem; color: #fde68a; background: rgba(255,255,255,0.1);
+    padding: 1px 8px; border-radius: 10px; white-space: nowrap; font-weight: 500; margin-right: 4px;
   }
   #fixed_numbers_box .section-tag {
-    font-size: 0.65rem;
-    color: #a5b4fc;
-    background: rgba(99, 102, 241, 0.3);
-    padding: 1px 8px;
-    border-radius: 10px;
-    white-space: nowrap;
-    font-weight: 500;
+    font-size: 0.65rem; color: #a5b4fc; background: rgba(99, 102, 241, 0.3);
+    padding: 1px 8px; border-radius: 10px; white-space: nowrap; font-weight: 500;
   }
   #fixed_numbers_box .numbers-row {
     display: flex; align-items: stretch; justify-content: space-around;
@@ -236,8 +224,7 @@
     display: flex; flex-direction: column; align-items: center;
     background: rgba(0,0,0,0.2); border-radius: 8px;
     padding: 4px 10px; min-width: 55px; flex: 0 1 auto;
-    border: 1px solid rgba(255,255,255,0.05);
-    transition: all 0.2s ease;
+    border: 1px solid rgba(255,255,255,0.05); transition: all 0.2s ease;
   }
   #fixed_numbers_box .num-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); }
   #fixed_numbers_box .num-item {
@@ -273,11 +260,8 @@
   }
 
   .output-card {
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    border: 2px solid;
-    transition: all 0.2s ease;
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+    border: 2px solid; transition: all 0.2s ease;
   }
   .output-card.ceiling { background: rgba(6, 78, 59, 0.35); border-color: #10b981; }
   .output-card.floor { background: rgba(127, 29, 29, 0.35); border-color: #ef4444; }
@@ -301,8 +285,41 @@
     direction: ltr; unicode-bidi: embed; text-align: left;
   }
   .output-card .output-steps span { font-family: monospace; }
-  .show-in-box-btn {
-    transition: all 0.2s ease;
+  .show-in-box-btn { transition: all 0.2s ease; }
+
+  .inputs-preview-box {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px dashed rgba(148, 163, 184, 0.4);
+    border-radius: 8px; padding: 8px 10px; margin-top: 2px;
+  }
+  .inputs-preview-box .preview-title {
+    font-size: 0.7rem; color: #94a3b8; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .inputs-preview-box .preview-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .inputs-preview-box .preview-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px; padding: 6px 8px; text-align: center;
+  }
+  .inputs-preview-box .preview-item .p-label {
+    font-size: 0.65rem; color: #cbd5e1; margin-bottom: 2px; display: block;
+  }
+  .inputs-preview-box .preview-item .p-value {
+    font-size: 0.9rem; font-weight: 700; font-family: monospace;
+    direction: ltr; unicode-bidi: embed; color: #e2e8f0;
+    cursor: pointer; transition: color 0.2s ease;
+  }
+  .inputs-preview-box .preview-item .p-value:hover { color: #93c5fd; }
+  .inputs-preview-box .preview-item.ceiling-input { border-color: rgba(16, 185, 129, 0.35); }
+  .inputs-preview-box .preview-item.floor-input { border-color: rgba(239, 68, 68, 0.35); }
+  @media only screen and (max-width: 480px) {
+    .inputs-preview-box .preview-grid { gap: 6px; }
+    .inputs-preview-box .preview-item { padding: 4px 6px; }
+    .inputs-preview-box .preview-item .p-value { font-size: 0.8rem; }
+    .inputs-preview-box .preview-item .p-label { font-size: 0.6rem; }
   }
 </style>
 </head>
@@ -395,7 +412,6 @@
           <select id="pair_select" autocomplete="off"></select>
         </div>
 
-        <!-- ===== بخش انتخاب بخش محاسباتی ===== -->
         <div class="mb-3 p-3 rounded bg-[var(--input-bg)] border border-white/10">
           <div class="flex items-center justify-between mb-2">
             <label class="muted font-semibold">🧮 بخش محاسباتی</label>
@@ -456,7 +472,6 @@
           <div class="muted">کل: <span id="entries_count">0</span></div>
         </div>
 
-        <!-- باکس کپی سقف و کف -->
         <div id="fixed_numbers_box" class="fixed-numbers-container">
           <div class="header-row">
             <span class="copy-label">📊 سقف / کف</span>
@@ -541,7 +556,6 @@
     </section>
   </div>
 
-  <!-- مودال آمار -->
   <div id="stats_modal" class="hidden modal-overlay">
     <div class="modal-content p-6 max-w-md">
       <div class="flex justify-between items-center mb-4 border-b border-white/10 pb-3">
@@ -552,7 +566,6 @@
     </div>
   </div>
 
-  <!-- مودال بک‌آپ -->
   <div id="backups_modal" class="hidden modal-overlay">
     <div class="modal-content p-6 max-w-2xl">
       <div class="flex justify-between items-center mb-4 border-b border-white/10 pb-3">
@@ -563,7 +576,6 @@
     </div>
   </div>
 
-  <!-- مودال مدیریت بخش‌های محاسباتی -->
   <div id="sections_modal" class="hidden modal-overlay">
     <div class="modal-content p-6 max-w-lg">
       <div class="flex justify-between items-center mb-4 border-b border-white/10 pb-3">
@@ -679,11 +691,17 @@ function storageGet(k) {
   return null;
 }
 
+/* نکته مهم: حالا storageSet به صورت async و await-able عمل می‌کند
+   تا هنگام import بک‌آپ، قبل از renderHistory، sync کامل شود. */
+async function storageSetAsync(k, v) {
+  if (k === 'pairs') { memoryCache.pairs = v; await syncStoreToDB('pairs', v); }
+  else if (k === 'entries') { memoryCache.entries = v; await syncStoreToDB('entries', v); }
+  else if (k === 'categories') { memoryCache.categories = v; await syncStoreToDB('categories', v); }
+  else if (k === 'sections') { memoryCache.sections = v; await syncStoreToDB('sections', v); }
+}
+
 function storageSet(k, v) {
-  if (k === 'pairs') { memoryCache.pairs = v; syncStoreToDB('pairs', v); }
-  else if (k === 'entries') { memoryCache.entries = v; syncStoreToDB('entries', v); }
-  else if (k === 'categories') { memoryCache.categories = v; syncStoreToDB('categories', v); }
-  else if (k === 'sections') { memoryCache.sections = v; syncStoreToDB('sections', v); }
+  storageSetAsync(k, v).catch(e => console.error('storageSetAsync error:', e));
 }
 
 async function syncStoreToDB(storeName, data) {
@@ -830,15 +848,12 @@ const fixedDateTag = $('fixed_date_tag');
 const fixedSectionTag = $('fixed_section_tag');
 
 /* ============================================================
-   State برای انتخاب رکورد فعال در باکس آبی
+   State
 ============================================================ */
-let activeDisplayEntryId = null; // id رکوردی که در باکس آبی نمایش داده می‌شود
+let activeDisplayEntryId = null;
 
-/* ============================================================
-   Multi-date state
-============================================================ */
 let isMultiDate = false;
-let dateRanges = []; // { id, date, sectionId }
+let dateRanges = [];
 
 function resetMultiDateUI() {
   if (dateRangesContainer) dateRangesContainer.innerHTML = '';
@@ -869,29 +884,23 @@ function addMultiDateRangeUI() {
   const input = div.querySelector('.multi-date-input');
   const sectionSel = div.querySelector('.multi-section-select');
   const removeBtn = div.querySelector('.remove-range');
-  if (input) {
-    input.addEventListener('change', (e) => {
-      const rid = e.target.dataset.id;
-      const item = dateRanges.find(r => r.id === rid);
-      if (item) item.date = e.target.value;
-    });
-  }
-  if (sectionSel) {
-    sectionSel.addEventListener('change', (e) => {
-      const rid = e.target.dataset.id;
-      const item = dateRanges.find(r => r.id === rid);
-      if (item) item.sectionId = e.target.value;
-    });
-  }
-  if (removeBtn) {
-    removeBtn.addEventListener('click', (e) => {
-      const rid = e.target.dataset.id;
-      dateRanges = dateRanges.filter(r => r.id !== rid);
-      const row = document.getElementById('range_' + rid);
-      if (row && row.parentNode) row.parentNode.removeChild(row);
-      renderHistory();
-    });
-  }
+  if (input) input.addEventListener('change', (e) => {
+    const rid = e.target.dataset.id;
+    const item = dateRanges.find(r => r.id === rid);
+    if (item) item.date = e.target.value;
+  });
+  if (sectionSel) sectionSel.addEventListener('change', (e) => {
+    const rid = e.target.dataset.id;
+    const item = dateRanges.find(r => r.id === rid);
+    if (item) item.sectionId = e.target.value;
+  });
+  if (removeBtn) removeBtn.addEventListener('click', (e) => {
+    const rid = e.target.dataset.id;
+    dateRanges = dateRanges.filter(r => r.id !== rid);
+    const row = document.getElementById('range_' + rid);
+    if (row && row.parentNode) row.parentNode.removeChild(row);
+    renderHistory();
+  });
 }
 
 if (toggleMultiDateBtn) {
@@ -973,9 +982,7 @@ function formatOutputByInputFormat(intNumber, inputFormat) {
   if (isNaN(intNumber)) return '';
   const numStr = Math.abs(intNumber).toString();
   const isNegative = intNumber < 0;
-  if (!inputFormat || !inputFormat.hasDot) {
-    return isNegative ? '-' + numStr : numStr;
-  }
+  if (!inputFormat || !inputFormat.hasDot) return isNegative ? '-' + numStr : numStr;
   const { right } = inputFormat;
   if (right <= 0) return isNegative ? '-' + numStr : numStr;
   let padded = numStr.padStart(right + 1, '0');
@@ -1007,7 +1014,6 @@ function calcFloor(num) {
 function renderOutputs(ceilingData, floorData, ceilingFormat, floorFormat) {
   if (!outputsArea) return;
   outputsArea.innerHTML = '';
-
   const ceilingIntValue = Math.floor(ceilingData.finalResult);
   const floorIntValue = Math.floor(floorData.finalResult);
   const ceilingFormatted = formatOutputByInputFormat(ceilingIntValue, ceilingFormat);
@@ -1324,14 +1330,10 @@ function deleteSection(id) {
   const entries = storageGet('entries') || [];
   let movedCount = 0;
   entries.forEach(e => {
-    if ((e.sectionId || 'section1') === id) {
-      e.sectionId = firstSection.id;
-      movedCount++;
-    }
+    if ((e.sectionId || 'section1') === id) { e.sectionId = firstSection.id; movedCount++; }
   });
   storageSet('entries', entries);
-  const updatedSections = sections.filter(s => s.id !== id);
-  storageSet('sections', updatedSections);
+  storageSet('sections', sections.filter(s => s.id !== id));
   renderSections();
   renderSectionsList();
   renderHistory();
@@ -1416,7 +1418,6 @@ function saveEntry(pairId, inputs, outputs, note, dateISO, sectionId) {
   entries.push(entry);
   storageSet('entries', entries);
   if (AUTO_PRUNE_ENABLED) pruneOldEntries();
-  // اگر رکورد جدید در فیلتر فعلی قابل مشاهده است، آن را به عنوان رکورد فعال باکس آبی انتخاب کن
   activeDisplayEntryId = entry.id;
   renderHistory();
 }
@@ -1482,22 +1483,10 @@ if (calculateButton) {
           floorFormat: parsedFloor.format
         },
         {
-          ceiling: {
-            value: ceilingData.finalResult,
-            formatted: ceilingFormatted,
-            sqrt: ceilingData.sqrt,
-            step2: ceilingData.step2
-          },
-          floor: {
-            value: floorData.finalResult,
-            formatted: floorFormatted,
-            sqrt: floorData.sqrt,
-            step2: floorData.step2
-          }
+          ceiling: { value: ceilingData.finalResult, formatted: ceilingFormatted, sqrt: ceilingData.sqrt, step2: ceilingData.step2 },
+          floor: { value: floorData.finalResult, formatted: floorFormatted, sqrt: floorData.sqrt, step2: floorData.step2 }
         },
-        note,
-        chosenISO,
-        sectionId
+        note, chosenISO, sectionId
       );
 
       showNotification('✅ محاسبه و ذخیره شد');
@@ -1518,7 +1507,7 @@ if (resetButton) {
 }
 
 /* ============================================================
-   باکس کپی سقف و کف (با پشتیبانی از انتخاب رکورد)
+   باکس کپی سقف و کف
 ============================================================ */
 function updateFixedBoxFromEntry(entry) {
   if (!fixedNum1 || !fixedNum2) return;
@@ -1538,10 +1527,8 @@ function updateFixedBoxFromEntry(entry) {
       if (entry.outputs.floor && entry.outputs.floor.formatted) floor = entry.outputs.floor.formatted;
     }
     if (entry.dateISO) {
-      try {
-        const d = new Date(entry.dateISO);
-        dateStr = d.toLocaleDateString('en-CA');
-      } catch (_) { dateStr = entry.dateDisplay || '---'; }
+      try { dateStr = new Date(entry.dateISO).toLocaleDateString('en-CA'); }
+      catch (_) { dateStr = entry.dateDisplay || '---'; }
     }
   }
 
@@ -1552,43 +1539,28 @@ function updateFixedBoxFromEntry(entry) {
   if (fixedPairName) fixedPairName.textContent = pairName;
   if (fixedDateTag) fixedDateTag.textContent = dateStr;
   if (fixedSectionTag) {
-    if (sectionName) {
-      fixedSectionTag.textContent = sectionName;
-      fixedSectionTag.classList.remove('hidden');
-    } else {
-      fixedSectionTag.textContent = '---';
-      fixedSectionTag.classList.add('hidden');
-    }
+    if (sectionName) { fixedSectionTag.textContent = sectionName; fixedSectionTag.classList.remove('hidden'); }
+    else { fixedSectionTag.textContent = '---'; fixedSectionTag.classList.add('hidden'); }
   }
 }
 
 function extractAndDisplayAllNumbers() {
   if (!fixedNum1 || !fixedNum2) return;
 
-  // اگر رکورد فعال وجود دارد و در entries هست، همان را نمایش بده
   const entries = storageGet('entries') || [];
   if (activeDisplayEntryId) {
     const activeEntry = entries.find(e => e.id === activeDisplayEntryId);
-    if (activeEntry) {
-      updateFixedBoxFromEntry(activeEntry);
-      return;
-    }
-    // اگر پیدا نشد، پاک کن
+    if (activeEntry) { updateFixedBoxFromEntry(activeEntry); return; }
     activeDisplayEntryId = null;
   }
 
-  // در غیر این صورت، رکورد اول را بر اساس فیلتر فعلی پیدا کن
   let pairId = null;
   let selectedDate = null;
 
   if (isMultiDate && multiDateSection && !multiDateSection.classList.contains('hidden')) {
-    if (multiDatePairFilter && multiDatePairFilter.value) {
-      pairId = multiDatePairFilter.value;
-    }
+    if (multiDatePairFilter && multiDatePairFilter.value) pairId = multiDatePairFilter.value;
     const filledDates = dateRanges.filter(r => r.date).map(r => r.date).sort();
-    if (filledDates.length > 0) {
-      selectedDate = filledDates[filledDates.length - 1];
-    }
+    if (filledDates.length > 0) selectedDate = filledDates[filledDates.length - 1];
   } else {
     if (historyPairFilter && historyPairFilter.selectedIndex >= 0) {
       const selectedOption = historyPairFilter.options[historyPairFilter.selectedIndex];
@@ -1612,11 +1584,8 @@ function extractAndDisplayAllNumbers() {
   }
   filteredEntries.sort((a, b) => new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime());
 
-  if (filteredEntries.length > 0) {
-    updateFixedBoxFromEntry(filteredEntries[0]);
-  } else {
-    updateFixedBoxFromEntry(null);
-  }
+  if (filteredEntries.length > 0) updateFixedBoxFromEntry(filteredEntries[0]);
+  else updateFixedBoxFromEntry(null);
 }
 
 function copyNumber1() {
@@ -1658,7 +1627,7 @@ if (multiDatePairFilter) {
 }
 
 /* ============================================================
-   تابع کمکی: ساخت دکمه «نمایش در باکس» برای هر رکورد
+   دکمه «نمایش در باکس»
 ============================================================ */
 function buildShowInBoxBtn(entryId, isActive) {
   const btn = document.createElement('button');
@@ -1678,7 +1647,36 @@ function buildShowInBoxBtn(entryId, isActive) {
 }
 
 /* ============================================================
-   مقایسه چند تاریخ - با تفکیک بخش
+   باکس نمایش ورودی‌های سقف و کف
+============================================================ */
+function buildInputsPreviewBox(entry) {
+  const ceilingOriginal = entry.inputs?.ceilingOriginal || '---';
+  const floorOriginal = entry.inputs?.floorOriginal || '---';
+
+  const box = document.createElement('div');
+  box.className = 'inputs-preview-box';
+  box.innerHTML = `
+    <div class="preview-title">📝 اعداد ورودی (سقف و کف)</div>
+    <div class="preview-grid">
+      <div class="preview-item ceiling-input">
+        <span class="p-label">سقف ورودی</span>
+        <span class="p-value" title="کلیک برای کپی">${ceilingOriginal}</span>
+      </div>
+      <div class="preview-item floor-input">
+        <span class="p-label">کف ورودی</span>
+        <span class="p-value" title="کلیک برای کپی">${floorOriginal}</span>
+      </div>
+    </div>
+  `;
+  const ceilingEl = box.querySelector('.preview-item.ceiling-input .p-value');
+  const floorEl = box.querySelector('.preview-item.floor-input .p-value');
+  if (ceilingEl && ceilingOriginal !== '---') ceilingEl.addEventListener('click', (e) => { e.stopPropagation(); copyToClipboard(ceilingOriginal); });
+  if (floorEl && floorOriginal !== '---') floorEl.addEventListener('click', (e) => { e.stopPropagation(); copyToClipboard(floorOriginal); });
+  return box;
+}
+
+/* ============================================================
+   مقایسه چند تاریخ
 ============================================================ */
 function buildMultiDateComparisonHTML(entriesByDate, normDates, pairs, sections) {
   const allValues = [];
@@ -1690,22 +1688,10 @@ function buildMultiDateComparisonHTML(entriesByDate, normDates, pairs, sections)
       const sec = sections.find(s => s.id === (entry.sectionId || 'section1'));
       const sectionName = sec?.name || 'بخش اول';
       if (entry.outputs?.ceiling?.value !== undefined) {
-        allValues.push({
-          dateKey, pairName, sectionName,
-          label: 'سقف',
-          value: entry.outputs.ceiling.value,
-          display: entry.outputs.ceiling.formatted,
-          dateDisplay: entry.dateDisplay
-        });
+        allValues.push({ dateKey, pairName, sectionName, label: 'سقف', value: entry.outputs.ceiling.value, display: entry.outputs.ceiling.formatted, dateDisplay: entry.dateDisplay });
       }
       if (entry.outputs?.floor?.value !== undefined) {
-        allValues.push({
-          dateKey, pairName, sectionName,
-          label: 'کف',
-          value: entry.outputs.floor.value,
-          display: entry.outputs.floor.formatted,
-          dateDisplay: entry.dateDisplay
-        });
+        allValues.push({ dateKey, pairName, sectionName, label: 'کف', value: entry.outputs.floor.value, display: entry.outputs.floor.formatted, dateDisplay: entry.dateDisplay });
       }
     });
   });
@@ -1725,10 +1711,7 @@ function buildMultiDateComparisonHTML(entriesByDate, normDates, pairs, sections)
     return { pairs: closestPairs, minDistance };
   };
 
-  const fmtValue = (v) => {
-    if (typeof v !== 'number' || isNaN(v)) return '---';
-    return v.toFixed(4);
-  };
+  const fmtValue = (v) => (typeof v !== 'number' || isNaN(v)) ? '---' : v.toFixed(4);
 
   const { pairs: globalClosest, minDistance: globalMin } = findClosest(allValues);
   let html = '';
@@ -1754,7 +1737,7 @@ function buildMultiDateComparisonHTML(entriesByDate, normDates, pairs, sections)
   const groupKeys = Object.keys(groups);
   if (groupKeys.length > 0 && normDates.length > 1) {
     html += `<div class="bg-white/5 p-3 rounded mb-3">`;
-    html += `<div class="text-sm font-semibold mb-2">📊 مقایسه هر نوع (سقف/کف) بین تاریخ‌های مختلف (به تفکیک بخش)</div>`;
+    html += `<div class="text-sm font-semibold mb-2">📊 مقایسه هر نوع (سقف/کف) بین تاریخ‌های مختلف</div>`;
     groupKeys.forEach(key => {
       const list = groups[key].sort((a, b) => a.dateKey.localeCompare(b.dateKey));
       if (list.length < 2) return;
@@ -1774,7 +1757,6 @@ function buildMultiDateComparisonHTML(entriesByDate, normDates, pairs, sections)
     html += `</div>`;
   }
 
-  // مقایسه بین بخش‌های مختلف در یک تاریخ
   const sectionsPerDate = {};
   normDates.forEach(dateKey => {
     const dayEntries = entriesByDate[dateKey] || [];
@@ -1799,9 +1781,7 @@ function buildMultiDateComparisonHTML(entriesByDate, normDates, pairs, sections)
     sectionsInDate.forEach((secA, idxA) => {
       for (let idxB = idxA + 1; idxB < sectionsInDate.length; idxB++) {
         const secB = sectionsInDate[idxB];
-        const listA = sectionsPerDate[dateKey][secA];
-        const listB = sectionsPerDate[dateKey][secB];
-        const allCross = [...listA, ...listB];
+        const allCross = [...sectionsPerDate[dateKey][secA], ...sectionsPerDate[dateKey][secB]];
         const { pairs: crossClosest, minDistance: crossMin } = findClosest(allCross);
         if (crossClosest.length > 0) {
           hasCrossSection = true;
@@ -1884,7 +1864,8 @@ function renderMultiDateHistory(selectedPair, dateRangesArr) {
     group.className = 'comparison-group';
     const title = document.createElement('div');
     title.className = 'text-xs muted mb-2 font-semibold';
-    try { title.textContent = 'تاریخ: ' + new Date(dateKey).toLocaleDateString('en-CA'); } catch (_) { title.textContent = 'تاریخ: ' + dateKey; }
+    try { title.textContent = 'تاریخ: ' + new Date(dateKey).toLocaleDateString('en-CA'); }
+    catch (_) { title.textContent = 'تاریخ: ' + dateKey; }
     group.appendChild(title);
     if (groupEntries.length === 0) {
       const empty = document.createElement('div');
@@ -1925,9 +1906,9 @@ function renderMultiDateHistory(selectedPair, dateRangesArr) {
             </div>
           </div>
         `;
+        wrapper.appendChild(buildInputsPreviewBox(e));
         const bottom = document.createElement('div');
         bottom.className = 'flex gap-2 justify-end flex-wrap';
-        // دکمه نمایش در باکس
         bottom.appendChild(buildShowInBoxBtn(e.id, isActive));
         const viewBtn = document.createElement('button');
         viewBtn.className = 'small-btn bg-indigo-600 hover:bg-indigo-700 rounded transition-colors';
@@ -1944,33 +1925,59 @@ function renderMultiDateHistory(selectedPair, dateRangesArr) {
   setTimeout(extractAndDisplayAllNumbers, 200);
 }
 
+/* ============================================================
+   renderHistory — اصلاح اصلی برای رفع مشکل بک‌آپ
+============================================================
+   تغییرات کلیدی:
+   ۱. اگر امروز رکوردی نبود، همه رکوردها نمایش داده می‌شوند (نه پیام خالی)
+   ۲. activeDisplayEntryId اگر نامعتبر باشد پاک می‌شود
+   ۳. entries_count همیشه کل رکوردها را نشان می‌دهد
+============================================================ */
 function renderHistory() {
   if (multiDateSection && !multiDateSection.classList.contains('hidden')) {
     const selectedPair = multiDatePairFilter ? multiDatePairFilter.value : null;
     const selectedDates = dateRanges.filter(r => r.date);
     if (selectedDates.length > 0) { renderMultiDateHistory(selectedPair, selectedDates); return; }
   }
+
   const entries = (storageGet('entries') || []).slice();
   entries.sort((a, b) => new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime());
+
+  // شمارنده کل همیشه کل رکوردها را نشان می‌دهد
   if (entriesCount) entriesCount.textContent = entries.length;
+
   const filterDate = historyDate && historyDate.value ? new Date(historyDate.value).toDateString() : null;
   const filterPair = historyPairFilter && historyPairFilter.value ? historyPairFilter.value : null;
   const filterSection = historySectionFilter && historySectionFilter.value ? historySectionFilter.value : null;
+
   if (historyList) historyList.innerHTML = '';
+
   let filtered = entries;
-  if (!filterDate) {
-    const today = new Date().toDateString();
-    filtered = entries.filter(e => new Date(e.dateISO).toDateString() === today);
-  } else {
+
+  // اگر تاریخ انتخابی وجود دارد، فیلتر بر اساس آن
+  if (filterDate) {
     filtered = entries.filter(e => new Date(e.dateISO).toDateString() === filterDate);
+  } else {
+    // اگر امروز رکوردی هست، همان را نشان بده؛ در غیر این صورت همه را نشان بده
+    const today = new Date().toDateString();
+    const todayEntries = entries.filter(e => new Date(e.dateISO).toDateString() === today);
+    if (todayEntries.length > 0) {
+      filtered = todayEntries;
+    } else {
+      // مهم: اگر امروز رکوردی نیست (مثلاً بعد از import بک‌آپ قدیمی)، همه رکوردها را نشان بده
+      filtered = entries;
+    }
   }
+
   if (filterPair) filtered = filtered.filter(e => e.pairId === filterPair);
   if (filterSection) filtered = filtered.filter(e => (e.sectionId || 'section1') === filterSection);
+
   if (filtered.length === 0) {
     if (historyList) historyList.innerHTML = '<div class="muted text-sm text-center py-4">رکوردی جهت نمایش وجود ندارد.</div>';
     setTimeout(extractAndDisplayAllNumbers, 100);
     return;
   }
+
   const sections = storageGet('sections') || [];
   safeForEach(filtered, e => {
     const pair = (storageGet('pairs') || []).find(p => p.id === e.pairId);
@@ -2003,9 +2010,9 @@ function renderHistory() {
         </div>
       </div>
     `;
+    wrapper.appendChild(buildInputsPreviewBox(e));
     const bottom = document.createElement('div');
     bottom.className = 'flex gap-2 justify-end flex-wrap';
-    // دکمه نمایش در باکس
     bottom.appendChild(buildShowInBoxBtn(e.id, isActive));
     const viewBtn = document.createElement('button');
     viewBtn.className = 'small-btn bg-indigo-600 hover:bg-indigo-700 rounded transition-colors';
@@ -2015,9 +2022,13 @@ function renderHistory() {
     wrapper.appendChild(bottom);
     historyList.appendChild(wrapper);
   });
+
   setTimeout(extractAndDisplayAllNumbers, 200);
 }
 
+/* ============================================================
+   جزئیات رکورد
+============================================================ */
 function showDetail(entryId) {
   const entries = storageGet('entries') || [];
   const e = entries.find(x => x.id === entryId);
@@ -2059,7 +2070,6 @@ function showDetail(entryId) {
         </div>
       </div>
     </div>
-
     <div class="bg-white/5 p-4 rounded">
       <div class="text-xs muted mb-3">ورودی‌ها</div>
       <div class="grid grid-cols-2 gap-3 text-sm">
@@ -2067,7 +2077,6 @@ function showDetail(entryId) {
         <div>عدد کف: <span class="font-mono">${e.inputs?.floorOriginal || 'نامشخص'}</span></div>
       </div>
     </div>
-
     <div class="bg-emerald-900/30 border border-emerald-500/40 rounded p-4">
       <div class="text-sm text-emerald-300 font-bold mb-2">🔺 خروجی سقف (صعودی + ۰.۶۱۸)</div>
       <div class="text-center font-mono font-bold text-emerald-400 text-xl mb-3" style="direction:ltr">${ceilingVal}</div>
@@ -2077,7 +2086,6 @@ function showDetail(entryId) {
         ² = <span class="font-mono">${e.outputs?.ceiling?.value !== undefined ? e.outputs.ceiling.value.toFixed(6) : '---'}</span>
       </div>
     </div>
-
     <div class="bg-rose-900/30 border border-rose-500/40 rounded p-4">
       <div class="text-sm text-rose-300 font-bold mb-2">🔻 خروجی کف (نزولی − ۰.۶۱۸)</div>
       <div class="text-center font-mono font-bold text-rose-400 text-xl mb-3" style="direction:ltr">${floorVal}</div>
@@ -2113,14 +2121,13 @@ function editRecord(id) {
   const entries = storageGet('entries') || [];
   const e = entries.find(x => x.id === id);
   if (!e) return;
-  if (!confirm('مقادیر رکورد در فرم بارگذاری خواهد شد. پس از ویرایش دکمهٔ محاسبه را بزنید تا رکورد جدید ذخیره شود. رکورد قدیمی حذف می‌شود. ادامه می‌دهید؟')) return;
+  if (!confirm('مقادیر رکورد در فرم بارگذاری خواهد شد. ادامه می‌دهید؟')) return;
   if (pairSelect) pairSelect.value = e.pairId || '';
   if (sectionSelect) sectionSelect.value = e.sectionId || 'section1';
   if (inputCeiling) inputCeiling.value = e.inputs?.ceilingOriginal || '';
   if (inputFloor) inputFloor.value = e.inputs?.floorOriginal || '';
   if (noteInput) noteInput.value = e.note || '';
   if (datePicker) datePicker.value = e.dateDisplay.split(' ')[0] || '';
-
   const idx = entries.findIndex(x => x.id === id);
   if (idx !== -1) { entries.splice(idx, 1); storageSet('entries', entries); }
   if (activeDisplayEntryId === id) activeDisplayEntryId = null;
@@ -2184,303 +2191,144 @@ if (exportBtn) {
 
 if (importBtn) importBtn.addEventListener('click', () => { if (importFile) importFile.click(); });
 
+/* ============================================================
+   importFile — اصلاح اصلی برای رفع مشکل نمایش ندادن تاریخچه
+============================================================
+   تغییرات کلیدی:
+   ۱. استفاده از await برای ذخیره‌سازی در IndexedDB
+   ۲. پاک کردن activeDisplayEntryId
+   ۳. پاک کردن فیلترهای تاریخ/جفت‌ارز/بخش
+   ۴. رفرش کامل UI بعد از اتمام
+============================================================ */
 if (importFile) {
   importFile.addEventListener('change', (e) => {
     const f = e.target.files[0];
     if (!f) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const obj = JSON.parse(reader.result);
         if (!obj) throw new Error('فایل نامعتبر');
-        const currentData = {
-          pairs: storageGet('pairs') || [],
-          entries: storageGet('entries') || [],
-          categories: storageGet('categories') || [],
-          sections: storageGet('sections') || []
-        };
-        try {
-          if (Array.isArray(obj.pairs)) storageSet('pairs', obj.pairs); else storageSet('pairs', []);
-          if (Array.isArray(obj.entries)) {
-            const entriesWithSection = obj.entries.map(e => ({ ...e, sectionId: e.sectionId || 'section1' }));
-            storageSet('entries', entriesWithSection);
-          } else storageSet('entries', []);
-          if (Array.isArray(obj.categories)) storageSet('categories', obj.categories); else storageSet('categories', []);
-          if (Array.isArray(obj.sections) && obj.sections.length > 0) {
-            const sectionsWithOrder = obj.sections.map((s, i) => ({ ...s, sortOrder: s.sortOrder !== undefined ? s.sortOrder : i }));
-            storageSet('sections', sectionsWithOrder);
-          } else {
-            storageSet('sections', [{id:'section1', name:'بخش اول', sortOrder: 0}, {id:'section2', name:'بخش دوم', sortOrder: 1}]);
-          }
-          activeDisplayEntryId = null;
-          renderSections();
-          renderPairs();
-          renderHistory();
-          showNotification('بک‌آپ با موفقیت بارگذاری شد', 'success');
-          let message = '✅ بک‌آپ با موفقیت بارگذاری شد!\n\n📊 اطلاعات بک‌آپ:\n';
-          message += `• ${obj.entries?.length || 0} رکورد تاریخی\n`;
-          message += `• ${obj.pairs?.length || 0} جفت‌ارز\n`;
-          message += `• ${obj.categories?.length || 0} دسته‌بندی\n`;
-          message += `• ${obj.sections?.length || 0} بخش محاسباتی`;
-          alert(message);
-        } catch (error) {
-          storageSet('pairs', currentData.pairs);
-          storageSet('entries', currentData.entries);
-          storageSet('categories', currentData.categories);
-          storageSet('sections', currentData.sections);
-          throw error;
+
+        if (!confirm('این عملیات تمام داده‌های فعلی را جایگزین می‌کند. ادامه می‌دهید؟')) {
+          if (importFile) importFile.value = '';
+          return;
         }
+
+        // ۱. آماده‌سازی داده‌ها
+        const newPairs = obj.pairs || [];
+        const newEntries = obj.entries || [];
+        const newCategories = obj.categories || [];
+        const newSections = obj.sections || [];
+
+        // ۲. ذخیره‌سازی در memoryCache و IndexedDB با await
+        await storageSetAsync('pairs', newPairs);
+        await storageSetAsync('entries', newEntries);
+        await storageSetAsync('categories', newCategories);
+        await storageSetAsync('sections', newSections);
+
+        // ۳. پاک کردن state های موقت
+        activeDisplayEntryId = null;
+        isMultiDate = false;
+        dateRanges = [];
+        if (dateRangesContainer) dateRangesContainer.innerHTML = '';
+        if (singleDateSection) singleDateSection.classList.remove('hidden');
+        if (multiDateSection) multiDateSection.classList.add('hidden');
+        if (toggleMultiDateBtn) toggleMultiDateBtn.textContent = 'فعال کردن حالت چندتاریخی';
+
+        // ۴. پاک کردن فیلترها
+        if (historyDate) historyDate.value = '';
+        if (historyPairFilter) historyPairFilter.value = '';
+        if (historySectionFilter) historySectionFilter.value = '';
+        if (multiDatePairFilter) multiDatePairFilter.value = '';
+
+        // ۵. رفرش کامل UI
+        ensureDefaults();
+        upgradePairsWithSortOrder();
+        upgradeSectionsWithSortOrder();
+        renderPairs();
+        renderSections();
+        renderSectionsList();
+        renderHistory();
+        setTimeout(extractAndDisplayAllNumbers, 300);
+
+        // ۶. اگر پنل تاریخچه بسته است، بازش کن تا کاربر ببیند
+        if (historyPanel && historyPanel.classList.contains('hidden')) {
+          historyPanel.classList.remove('hidden');
+          if (toggleHistoryBtn) {
+            toggleHistoryBtn.classList.remove('closed');
+            toggleHistoryBtn.classList.add('open');
+          }
+          const icon = document.getElementById('toggle_icon');
+          const text = document.getElementById('toggle_text');
+          if (icon) icon.textContent = '📂';
+          if (text) text.textContent = 'بستن ذخیره‌ها';
+        }
+
+        showNotification('✅ بک‌آپ با موفقیت بارگذاری شد (' + newEntries.length + ' رکورد)');
       } catch (err) {
-        alert('❌ خطا در بارگذاری فایل: ' + err.message);
+        console.error('خطا در بارگذاری بک‌آپ:', err);
+        showNotification('❌ خطا در بارگذاری فایل: ' + err.message, 'error');
+      } finally {
+        if (importFile) importFile.value = '';
       }
     };
     reader.readAsText(f);
-    importFile.value = '';
   });
 }
 
 /* ============================================================
-   کنترل پنل تاریخچه
+   نمایش/مخفی کردن بخش‌ها
 ============================================================ */
-function updateToggleButton(isOpen) {
-  const toggleIcon = document.getElementById('toggle_icon');
-  const toggleText = document.getElementById('toggle_text');
-  const toggleBtn = document.getElementById('toggle_history_btn');
-  if (isOpen) {
-    toggleIcon.textContent = '📂';
-    toggleIcon.style.transform = 'rotate(0deg) scale(1.1)';
-    toggleText.textContent = 'بستن ذخیره‌ها';
-    toggleBtn.classList.remove('closed');
-    toggleBtn.classList.add('open');
-  } else {
-    toggleIcon.textContent = '📁';
-    toggleIcon.style.transform = 'rotate(0deg) scale(1)';
-    toggleText.textContent = 'نمایش ذخیره‌ها';
-    toggleBtn.classList.remove('open');
-    toggleBtn.classList.add('closed');
-  }
+if (togglePairsHdr && boxPairs) {
+  togglePairsHdr.addEventListener('click', () => { boxPairs.classList.toggle('hidden'); });
+}
+if (toggleCalcHdr && boxCalc) {
+  toggleCalcHdr.addEventListener('click', () => { boxCalc.classList.toggle('hidden'); });
+}
+if (toggleHistoryHdr && boxHistory) {
+  toggleHistoryHdr.addEventListener('click', () => { boxHistory.classList.toggle('hidden'); });
 }
 
-if (toggleHistoryBtn) {
+/* ============================================================
+   دکمه نمایش ذخیره‌ها
+============================================================ */
+if (toggleHistoryBtn && historyPanel) {
   toggleHistoryBtn.addEventListener('click', () => {
-    const isCurrentlyHidden = historyPanel.classList.contains('hidden');
-    if (isCurrentlyHidden) {
+    const isHidden = historyPanel.classList.contains('hidden');
+    if (isHidden) {
       historyPanel.classList.remove('hidden');
-      updateToggleButton(true);
-      const today = new Date().toISOString().split('T')[0];
-      if (historyDate) historyDate.value = today;
+      toggleHistoryBtn.classList.remove('closed');
+      toggleHistoryBtn.classList.add('open');
+      const icon = document.getElementById('toggle_icon');
+      const text = document.getElementById('toggle_text');
+      if (icon) icon.textContent = '📂';
+      if (text) text.textContent = 'بستن ذخیره‌ها';
       renderHistory();
     } else {
       historyPanel.classList.add('hidden');
-      updateToggleButton(false);
+      toggleHistoryBtn.classList.remove('open');
+      toggleHistoryBtn.classList.add('closed');
+      const icon = document.getElementById('toggle_icon');
+      const text = document.getElementById('toggle_text');
+      if (icon) icon.textContent = '📁';
+      if (text) text.textContent = 'نمایش ذخیره‌ها';
     }
   });
 }
 
-if (historyDate) historyDate.addEventListener('change', renderHistory);
-if (historyPairFilter) historyPairFilter.addEventListener('change', renderHistory);
-if (historySectionFilter) historySectionFilter.addEventListener('change', renderHistory);
-if (togglePairsHdr) togglePairsHdr.addEventListener('click', () => { if (boxPairs) boxPairs.classList.toggle('hidden'); });
-if (toggleCalcHdr) toggleCalcHdr.addEventListener('click', () => { if (boxCalc) boxCalc.classList.toggle('hidden'); });
-if (toggleHistoryHdr) toggleHistoryHdr.addEventListener('click', () => { if (boxHistory) boxHistory.classList.toggle('hidden'); });
-
-/* ============================================================
-   ورود صوتی
-============================================================ */
-let recognition = null;
-let isRecording = false;
-let isVoiceActive = false;
-let currentField = null;
-const numericFields = [inputCeiling, inputFloor];
-
-function parseNumberFromTranscript(transcript) {
-  if (!transcript) return null;
-  const persianDigits = { '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4', '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9' };
-  let normalized = transcript.replace(/[۰-۹]/g, d => persianDigits[d]);
-  normalized = normalized.replace(/[^\d.-]/g, '');
-  const match = normalized.match(/-?\d*\.?\d+/);
-  return match ? match[0] : null;
+if (statsModal) {
+  const closeStats = $('close_stats');
+  if (closeStats) closeStats.addEventListener('click', () => statsModal.classList.add('hidden'));
 }
-
-function startVoiceRecognition() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) { if (voiceStatus) voiceStatus.textContent = 'مرورگر شما از تشخیص صوت پشتیبانی نمی‌کند.'; return; }
-  recognition = new SpeechRecognition();
-  recognition.lang = 'fa-IR';
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-  recognition.continuous = false;
-  recognition.onstart = () => {
-    isRecording = true;
-    if (microToggle) microToggle.classList.add('recording');
-    if (voiceStatus && currentField) voiceStatus.textContent = `🎤 در حال گوش دادن...`;
-  };
-  recognition.onend = () => {
-    isRecording = false;
-    if (microToggle) microToggle.classList.remove('recording');
-    if (isVoiceActive && currentField) {
-      setTimeout(() => { if (!isRecording && isVoiceActive) startVoiceRecognition(); }, 300);
-    }
-  };
-  recognition.onerror = () => {
-    isRecording = false;
-    if (microToggle) microToggle.classList.remove('recording');
-    if (isVoiceActive && currentField) {
-      setTimeout(() => { if (!isRecording && isVoiceActive) startVoiceRecognition(); }, 1000);
-    }
-  };
-  recognition.onresult = (event) => {
-    const transcript = event.results[0][0].transcript;
-    const numStr = parseNumberFromTranscript(transcript);
-    if (numStr && currentField) {
-      currentField.value = numStr;
-      if (voiceStatus) voiceStatus.textContent = `✅ عدد "${numStr}" وارد شد`;
-      const currentIndex = numericFields.indexOf(currentField);
-      if (currentIndex < numericFields.length - 1) {
-        setTimeout(() => { numericFields[currentIndex + 1].focus(); }, 500);
-      }
-    } else if (voiceStatus) voiceStatus.textContent = '❌ عدد تشخیص داده نشد. دوباره تلاش کنید.';
-  };
-  try { recognition.start(); } catch (e) { console.log('خطا در شروع ضبط:', e); }
-}
-
-function stopVoiceRecognition() {
-  isVoiceActive = false;
-  try { if (recognition) recognition.stop(); } catch (e) {}
-  recognition = null;
-  isRecording = false;
-  if (microToggle) { microToggle.classList.remove('recording'); microToggle.classList.remove('connected'); }
-  if (voiceStatus) voiceStatus.textContent = 'اتصال صوتی قطع شد';
-}
-
-safeForEach(numericFields, (field) => {
-  if (!field) return;
-  field.addEventListener('focus', () => {
-    currentField = field;
-    if (isVoiceActive && !isRecording) startVoiceRecognition();
-  });
-});
-
-if (microToggle) {
-  microToggle.addEventListener('click', () => {
-    if (isVoiceActive) {
-      stopVoiceRecognition();
-      microToggle.textContent = '🎙 فعال کردن صوت';
-    } else {
-      isVoiceActive = true;
-      microToggle.textContent = '🎙 قطع صوت';
-      microToggle.classList.add('connected');
-      if (voiceStatus) voiceStatus.textContent = 'اتصال صوتی فعال شد. روی فیلد مورد نظر کلیک کنید.';
-      const emptyField = numericFields.find(field => !field.value || field.value.trim() === '');
-      if (emptyField) emptyField.focus();
-      else numericFields[0].focus();
-    }
-  });
+if (backupsModal) {
+  const closeBackups = $('close_backups');
+  if (closeBackups) closeBackups.addEventListener('click', () => backupsModal.classList.add('hidden'));
 }
 
 /* ============================================================
-   مودال آمار
+   شروع برنامه
 ============================================================ */
-if ($('show_stats_btn')) {
-  $('show_stats_btn').addEventListener('click', () => {
-    if (statsModal) {
-      statsModal.classList.remove('hidden');
-      const pairs = storageGet('pairs') || [];
-      const entries = storageGet('entries') || [];
-      const categories = storageGet('categories') || [];
-      const sections = sortSectionsByOrder(storageGet('sections') || []);
-      statsContent.innerHTML = `
-        <div class="stats-grid">
-          <div class="stat-item"><div class="text-lg font-bold">${pairs.length}</div><div class="text-xs muted">جفت‌ارز</div></div>
-          <div class="stat-item"><div class="text-lg font-bold">${entries.length}</div><div class="text-xs muted">رکورد تاریخی</div></div>
-          <div class="stat-item"><div class="text-lg font-bold">${categories.length}</div><div class="text-xs muted">دسته‌بندی</div></div>
-          <div class="stat-item"><div class="text-lg font-bold">${sections.length}</div><div class="text-xs muted">بخش محاسباتی</div></div>
-        </div>
-        <div class="mt-3 p-2 bg-white/5 rounded text-xs">
-          <div class="font-semibold mb-1">رکوردها به تفکیک بخش:</div>
-          ${sections.map(s => `<div>${s.name}: ${entries.filter(e => (e.sectionId || 'section1') === s.id).length} رکورد</div>`).join('')}
-        </div>
-      `;
-    }
-  });
-}
-if ($('close_stats')) $('close_stats').addEventListener('click', () => { if (statsModal) statsModal.classList.add('hidden'); });
-
-/* ============================================================
-   مودال بک‌آپ
-============================================================ */
-if ($('manage_backups_btn')) {
-  $('manage_backups_btn').addEventListener('click', () => {
-    if (!backupsModal || !backupsContent) return;
-    backupsModal.classList.remove('hidden');
-    backupsContent.innerHTML = `
-      <div class="bg-white/5 p-4 rounded mb-3">
-        <div class="font-semibold mb-2">💾 بک‌آپ فعلی</div>
-        <div class="stats-grid">
-          <div class="stat-item"><div class="text-lg font-bold">${(storageGet('entries') || []).length}</div><div class="text-xs muted">رکورد</div></div>
-          <div class="stat-item"><div class="text-lg font-bold">${(storageGet('pairs') || []).length}</div><div class="text-xs muted">جفت‌ارز</div></div>
-          <div class="stat-item"><div class="text-lg font-bold">${(storageGet('categories') || []).length}</div><div class="text-xs muted">دسته‌بندی</div></div>
-          <div class="stat-item"><div class="text-lg font-bold">${(storageGet('sections') || []).length}</div><div class="text-xs muted">بخش</div></div>
-        </div>
-        <button onclick="document.getElementById('export_btn').click()" class="small-btn bg-green-600 hover:bg-green-700 w-full mt-3">📥 دانلود بک‌آپ کامل</button>
-      </div>
-      <div class="bg-white/5 p-3 rounded text-xs space-y-2">
-        <div>✅ <strong>بارگذاری:</strong> از دکمه «بارگذاری بک‌آپ» در بخش مدیریت جفت‌ارز استفاده کنید.</div>
-        <div>⚠️ <strong>هشدار:</strong> بازیابی بک‌آپ، داده‌های فعلی را جایگزین می‌کند.</div>
-        <div>🔒 فایل‌های بک‌آپ حاوی تمام اطلاعات شما هستند، آنها را در مکان امن نگه دارید.</div>
-      </div>
-    `;
-  });
-}
-if ($('close_backups')) $('close_backups').addEventListener('click', () => { if (backupsModal) backupsModal.classList.add('hidden'); });
-
-/* ============================================================
-   حذف رکوردهای قدیمی
-============================================================ */
-if ($('manual_prune_btn')) {
-  $('manual_prune_btn').addEventListener('click', () => {
-    const days = parseInt($('manual_prune_days').value) || 365;
-    if (days < 1) { alert('تعداد روز باید بیشتر از ۰ باشد'); return; }
-    if (confirm(`آیا از حذف رکوردهای قدیمی‌تر از ${days} روز مطمئن هستید؟\nاین عمل غیرقابل بازگشت است.`)) {
-      const entries = storageGet('entries') || [];
-      const cutoff = Date.now() - (days * 24 * 60 * 60 * 1000);
-      const kept = entries.filter(e => new Date(e.dateISO).getTime() >= cutoff);
-      const deleted = entries.length - kept.length;
-      if (deleted > 0) {
-        storageSet('entries', kept);
-        if (activeDisplayEntryId && !kept.some(e => e.id === activeDisplayEntryId)) activeDisplayEntryId = null;
-        renderHistory();
-        alert(`✅ ${deleted} رکورد قدیمی حذف شد.`);
-      } else {
-        alert('ℹ️ هیچ رکورد قدیمی‌ای برای حذف یافت نشد.');
-      }
-    }
-  });
-}
-
-/* ============================================================
-   مودال بیرونی
-============================================================ */
-window.addEventListener('click', (e) => {
-  if (e.target === statsModal) statsModal.classList.add('hidden');
-  if (e.target === backupsModal) backupsModal.classList.add('hidden');
-  if (e.target === detailModal) detailModal.classList.add('hidden');
-  if (e.target === sectionsModal) sectionsModal.classList.add('hidden');
-});
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    if (statsModal) statsModal.classList.add('hidden');
-    if (backupsModal) backupsModal.classList.add('hidden');
-    if (detailModal) detailModal.classList.add('hidden');
-    if (sectionsModal) sectionsModal.classList.add('hidden');
-  }
-});
-
-/* ============================================================
-   راه‌اندازی اولیه
-============================================================ */
-initializeBoxStates();
-
 async function initApp() {
   try {
     await openDB();
@@ -2488,36 +2336,16 @@ async function initApp() {
     ensureDefaults();
     upgradePairsWithSortOrder();
     upgradeSectionsWithSortOrder();
-    const entries = storageGet('entries') || [];
-    let needsUpdate = false;
-    entries.forEach(e => {
-      if (!e.sectionId) { e.sectionId = 'section1'; needsUpdate = true; }
-    });
-    if (needsUpdate) storageSet('entries', entries);
-
-    if ((storageGet('pairs') || []).length === 0) {
-      storageSet('pairs', [
-        { id: uid(), name: 'EURUSD', categoryId: 'forex', sortOrder: 0 },
-        { id: uid(), name: 'GBPUSD', categoryId: 'forex', sortOrder: 1 },
-        { id: uid(), name: 'BTCUSD', categoryId: 'crypto', sortOrder: 2 },
-        { id: uid(), name: 'ETHUSD', categoryId: 'crypto', sortOrder: 3 }
-      ]);
-    }
-    renderSections();
     renderPairs();
+    renderSections();
+    initializeBoxStates();
     renderHistory();
-    const today = new Date().toISOString().split('T')[0];
-    if (historyDate) historyDate.value = today;
-    setTimeout(() => {
-      if (inputCeiling) inputCeiling.focus();
-      extractAndDisplayAllNumbers();
-    }, 800);
-    console.log('✅ Calculator pro program 2 - فرمول کد ۲ (سقف و کف) با بخش‌های محاسباتی آماده است!');
+    setTimeout(extractAndDisplayAllNumbers, 300);
   } catch (e) {
-    console.error('Error initializing app:', e);
-    alert('خطا در راه‌اندازی برنامه. لطفاً صفحه را مجدداً بارگذاری کنید.');
+    console.error('خطا در راه‌اندازی برنامه:', e);
   }
 }
+
 initApp();
 </script>
 </body>
