@@ -46,6 +46,11 @@
     input::placeholder{ color:#9ca3af; }
     .box-out{ padding:.35rem .6rem; border-radius:6px; display:inline-block; cursor:pointer; margin:.25rem 0; border: 1px solid transparent; transition: all 0.2s ease; }
     .box-gray{ background:#4b5563; color:#fff; border-color: #6b7280; }
+    
+    /* استایل‌های جدید برای باکس‌های رنگی در تاریخچه */
+    .box-closest { background: #064e3b; color: #6ee7b7; border-color: #10b981; }
+    .box-farthest { background: #7c2d12; color: #fdba74; border-color: #f97316; }
+
     .num-label{ font-weight:700; margin-left:.45rem; opacity:.95; }
     .small-btn{ 
       padding:0.5rem 0.75rem; border-radius:0.5rem; font-size:0.875rem; cursor:pointer; 
@@ -998,14 +1003,28 @@
         const ds1 = (e.dotStructures && e.dotStructures.y1) || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0};
         const ds2 = (e.dotStructures && e.dotStructures.y2) || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0};
         
+        const farthest = getFarthestForEntry(e);
+        
         const results1Html = e.results1 && Array.isArray(e.results1) && e.results1.length ? e.results1.map((val, idx) => {
           const displayValue = formatNumberWithDotStructure(val, ds1);
-          return `<span class="box-out box-gray cursor-pointer" title="کلیک برای کپی: ${displayValue}" onclick="copyToClipboard('${displayValue}')"><span class="num-label">${idx + 1}.</span> ${displayValue}</span>`;
+          let colorClass = 'box-gray';
+          
+          // بررسی شرایط برای رنگ‌آمیزی
+          if (e.closest && e.closest.pair && e.closest.pair[0] === val) colorClass = 'box-closest';
+          else if (farthest && farthest.pair && farthest.pair[0] === val) colorClass = 'box-farthest';
+          
+          return `<span class="box-out ${colorClass} cursor-pointer" title="کلیک برای کپی: ${displayValue}" onclick="copyToClipboard('${displayValue}')"><span class="num-label">${idx + 1}.</span> ${displayValue}</span>`;
         }).join('') : '<span class="text-xs muted">بدون داده</span>';
         
         const results2Html = e.results2 && Array.isArray(e.results2) && e.results2.length ? e.results2.map((val, idx) => {
           const displayValue = formatNumberWithDotStructure(val, ds2);
-          return `<span class="box-out box-gray cursor-pointer" title="کلیک برای کپی: ${displayValue}" onclick="copyToClipboard('${displayValue}')"><span class="num-label">${idx + 1}.</span> ${displayValue}</span>`;
+          let colorClass = 'box-gray';
+          
+          // بررسی شرایط برای رنگ‌آمیزی
+          if (e.closest && e.closest.pair && e.closest.pair[1] === val) colorClass = 'box-closest';
+          else if (farthest && farthest.pair && farthest.pair[1] === val) colorClass = 'box-farthest';
+          
+          return `<span class="box-out ${colorClass} cursor-pointer" title="کلیک برای کپی: ${displayValue}" onclick="copyToClipboard('${displayValue}')"><span class="num-label">${idx + 1}.</span> ${displayValue}</span>`;
         }).join('') : '<span class="text-xs muted">بدون داده</span>';
         
         const analysisHtml = buildAnalysisHtmlForEntry(e);
@@ -1085,14 +1104,28 @@
           const ds1 = (e.dotStructures && e.dotStructures.y1) || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0};
           const ds2 = (e.dotStructures && e.dotStructures.y2) || {hasDot: false, leftDigits: 0, rightDigits: 0, totalLength: 0};
           
+          const farthest = getFarthestForEntry(e);
+          
           const results1Html = e.results1 && Array.isArray(e.results1) ? e.results1.map((val, idx) => {
             const dv = formatNumberWithDotStructure(val, ds1);
-            return `<span class="box-out box-gray cursor-pointer" onclick="copyToClipboard('${dv}')"><span class="num-label">${idx + 1}.</span> ${dv}</span>`;
+            let colorClass = 'box-gray';
+            
+            // بررسی شرایط برای رنگ‌آمیزی
+            if (e.closest && e.closest.pair && e.closest.pair[0] === val) colorClass = 'box-closest';
+            else if (farthest && farthest.pair && farthest.pair[0] === val) colorClass = 'box-farthest';
+
+            return `<span class="box-out ${colorClass} cursor-pointer" onclick="copyToClipboard('${dv}')"><span class="num-label">${idx + 1}.</span> ${dv}</span>`;
           }).join('') : '<span class="text-xs muted">بدون داده</span>';
           
           const results2Html = e.results2 && Array.isArray(e.results2) ? e.results2.map((val, idx) => {
             const dv = formatNumberWithDotStructure(val, ds2);
-            return `<span class="box-out box-gray cursor-pointer" onclick="copyToClipboard('${dv}')"><span class="num-label">${idx + 1}.</span> ${dv}</span>`;
+            let colorClass = 'box-gray';
+            
+            // بررسی شرایط برای رنگ‌آمیزی
+            if (e.closest && e.closest.pair && e.closest.pair[1] === val) colorClass = 'box-closest';
+            else if (farthest && farthest.pair && farthest.pair[1] === val) colorClass = 'box-farthest';
+
+            return `<span class="box-out ${colorClass} cursor-pointer" onclick="copyToClipboard('${dv}')"><span class="num-label">${idx + 1}.</span> ${dv}</span>`;
           }).join('') : '<span class="text-xs muted">بدون داده</span>';
           
           const analysisHtml = buildAnalysisHtmlForEntry(e);
