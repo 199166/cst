@@ -686,6 +686,13 @@
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
     }
 
+    function localDateKey(dtISO) {
+      const d = new Date(dtISO);
+      if (isNaN(d.getTime())) return null;
+      const pad = n => n.toString().padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
     // ---------- IndexedDB Wrapper ----------
     const DB_NAME = 'CalcProDB_v3';
     const DB_VERSION = 2;
@@ -772,15 +779,27 @@
       else if (k === 'sections') { memoryCache.sections = v; syncStoreToDB('sections', v); }
     }
 
-    async function syncStoreToDB(storeName, data) {
-      try {
-        const tx = db.transaction(storeName, 'readwrite');
-        const store = tx.objectStore(storeName);
-        await new Promise((resolve, reject) => { const req = store.clear(); req.onsuccess = () => resolve(); req.onerror = () => reject(req.error); });
-        for (const item of data) {
-          await new Promise((resolve, reject) => { const req = store.put(item); req.onsuccess = () => resolve(); req.onerror = () => reject(req.error); });
+    /* رفع باگ ذخیره‌سازی: نوشتن اتمیک در یک تراکنش + صف ترتیبی */
+    let dbWriteQueue = Promise.resolve();
+
+    function syncStoreToDB(storeName, data) {
+      const snapshot = JSON.parse(JSON.stringify(data || []));
+      dbWriteQueue = dbWriteQueue.then(() => new Promise((resolve) => {
+        if (!db) { console.error('Database not open'); resolve(); return; }
+        try {
+          const tx = db.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          store.clear();
+          snapshot.forEach(item => store.put(item));
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => { console.error('Error syncing store to IndexedDB:', tx.error); resolve(); };
+          tx.onabort = () => { console.error('IndexedDB transaction aborted:', tx.error); resolve(); };
+        } catch (e) {
+          console.error('Error syncing store to IndexedDB:', e);
+          resolve();
         }
-      } catch (e) { console.error('Error syncing store to IndexedDB:', e); }
+      }));
+      return dbWriteQueue;
     }
 
     function ensureDefaults() {
@@ -1277,7 +1296,7 @@
       if (pairId) filteredEntries = filteredEntries.filter(e => e.pairId === pairId);
       if (selectedDate) {
         filteredEntries = filteredEntries.filter(e => {
-          const entryDate = e.dateISO ? e.dateISO.split('T')[0] : null;
+          const entryDate = e.dateISO ? localDateKey(e.dateISO) : null;
           return entryDate === selectedDate;
         });
       }
@@ -1898,7 +1917,7 @@
               const fmt = sampleEntry ? sampleEntry.inputFormat : null;
               const displayDist = formatOutputByInputFormat(crossMin, fmt);
               crossSectionHTML += `<div class="mb-2 p-2 bg-white/5 rounded">`;
-              crossSectionHTML += `<div class="text-xs font-semibold text-yellow-300 mb-1">تاریخ: ${new Date(dateKey).toLocaleDateString('en-CA')} — ${secA} ⟷ ${secB}</div>`;
+              crossSectionHTML += `<div class="text-xs font-semibold text-yellow-300 mb-1">تاریخ: ${dateKey} — ${secA} ⟷ ${secB}</div>`;
               crossSectionHTML += `<div class="text-xs">نزدیک‌ترین فاصله: <span class="text-yellow-300">${displayDist}</span></div>`;
               crossSectionHTML += `<div class="text-xs space-y-1 mt-1">`;
               crossClosest.forEach(pair => {
@@ -1953,7 +1972,7 @@
         return;
       }
       const dateSectionPairs = dateRangesArr.filter(r => r.date).map(r => ({
-        dateKey: new Date(r.date).toISOString().split('T')[0],
+        dateKey: r.date,
         sectionId: r.sectionId || ''
       }));
       if (dateSectionPairs.length === 0) {
@@ -1973,7 +1992,7 @@
       entries.forEach(e => {
         const dt = new Date(e.dateISO);
         if (isNaN(dt.getTime())) return;
-        const key = dt.toISOString().split('T')[0];
+        const key = localDateKey(e.dateISO);
         if (!entriesByDate[key]) return;
         if (selectedPair && e.pairId !== selectedPair) return;
         const relevantSelections = dateSectionPairs.filter(p => p.dateKey === key);
@@ -1998,7 +2017,7 @@
         group.className = 'comparison-group';
         const title = document.createElement('div');
         title.className = 'text-xs muted mb-2 font-semibold';
-        try { title.textContent = 'تاریخ: ' + new Date(dateKey).toLocaleDateString('en-CA'); } catch (_) { title.textContent = 'تاریخ: ' + dateKey; }
+        try { title.textContent = 'تاریخ: ' + dateKey; } catch (_) { title.textContent = 'تاریخ: ' + dateKey; }
         group.appendChild(title);
         if (groupEntries.length === 0) {
           const empty = document.createElement('div');
@@ -2067,16 +2086,16 @@
       const entries = (storageGet('entries') || []).slice();
       entries.sort((a, b) => new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime());
       if (entriesCount) entriesCount.textContent = entries.length;
-      const filterDate = historyDate && historyDate.value ? new Date(historyDate.value).toDateString() : null;
+      const filterDate = historyDate && historyDate.value ? historyDate.value : null;
       const filterPair = historyPairFilter && historyPairFilter.value ? historyPairFilter.value : null;
       const filterSection = historySectionFilter && historySectionFilter.value ? historySectionFilter.value : null;
       if (historyList) historyList.innerHTML = '';
       let filtered = entries;
       if (!filterDate) {
-        const today = new Date().toDateString();
-        filtered = entries.filter(e => new Date(e.dateISO).toDateString() === today);
+        const today = localDateKey(new Date().toISOString());
+        filtered = entries.filter(e => localDateKey(e.dateISO) === today);
       } else {
-        filtered = entries.filter(e => new Date(e.dateISO).toDateString() === filterDate);
+        filtered = entries.filter(e => localDateKey(e.dateISO) === filterDate);
       }
       if (filterPair) filtered = filtered.filter(e => e.pairId === filterPair);
       if (filterSection) filtered = filtered.filter(e => (e.sectionId || 'section1') === filterSection);
@@ -2334,7 +2353,7 @@
         if (isCurrentlyHidden) {
           historyPanel.classList.remove('hidden');
           updateToggleButton(true);
-          const today = new Date().toISOString().split('T')[0];
+          const today = localDateKey(new Date().toISOString());
           if (historyDate) historyDate.value = today;
           renderHistory();
         } else {
@@ -2790,7 +2809,7 @@
           ]);
         }
         window.addEventListener('load', () => {
-          const today = new Date().toISOString().split('T')[0];
+          const today = localDateKey(new Date().toISOString());
           if (historyDate) historyDate.value = today;
           setTimeout(() => { if (inputY1) inputY1.focus(); extractAndDisplayAllNumbers(); }, 1000);
         });
