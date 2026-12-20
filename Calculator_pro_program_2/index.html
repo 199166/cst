@@ -224,7 +224,7 @@
     display: flex; flex-direction: column; align-items: center;
     background: rgba(0,0,0,0.2); border-radius: 8px;
     padding: 4px 10px; min-width: 55px; flex: 0 1 auto;
-    border: 1px solid rgba(255,255,255,0.05); transition: all 0.2s ease;
+    border: 1px solid rgba(255,255,255,0.05); transition: all 0.2s ease; cursor: pointer;
   }
   #fixed_numbers_box .num-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); }
   #fixed_numbers_box .num-item {
@@ -1611,8 +1611,8 @@ function copyNumber2() {
   copyToClipboard(val);
 }
 
-if (fixedNum1) fixedNum1.addEventListener('click', copyNumber1);
-if (fixedNum2) fixedNum2.addEventListener('click', copyNumber2);
+if (fixedNum1) (fixedNum1.closest('.num-card') || fixedNum1).addEventListener('click', copyNumber1);
+if (fixedNum2) (fixedNum2.closest('.num-card') || fixedNum2).addEventListener('click', copyNumber2);
 
 /* ============================================================
    دکمه «نمایش در باکس»
@@ -1656,8 +1656,10 @@ function buildInputsPreviewBox(entry) {
       </div>
     </div>
   `;
-  const ceilingEl = box.querySelector('.preview-item.ceiling-input .p-value');
-  const floorEl = box.querySelector('.preview-item.floor-input .p-value');
+  const ceilingEl = box.querySelector('.preview-item.ceiling-input');
+  const floorEl = box.querySelector('.preview-item.floor-input');
+  if (ceilingEl) ceilingEl.style.cursor = 'pointer';
+  if (floorEl) floorEl.style.cursor = 'pointer';
   if (ceilingEl && ceilingOriginal !== '---') ceilingEl.addEventListener('click', (e) => { e.stopPropagation(); copyToClipboard(ceilingOriginal); });
   if (floorEl && floorOriginal !== '---') floorEl.addEventListener('click', (e) => { e.stopPropagation(); copyToClipboard(floorOriginal); });
   return box;
@@ -1837,13 +1839,13 @@ function renderMultiDateHistory(selectedPair, dateRangesArr) {
             <div class="text-xs muted">${e.dateDisplay}</div>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <div class="bg-emerald-900/40 border border-emerald-500/40 rounded p-2 text-center">
+            <div class="bg-emerald-900/40 border border-emerald-500/40 rounded p-2 text-center cursor-pointer" onclick="copyToClipboard('${ceilingVal}')">
               <div class="text-xs text-emerald-300 mb-1">🔺 سقف</div>
-              <div class="font-mono font-bold text-emerald-400 cursor-pointer" style="direction:ltr" onclick="copyToClipboard('${ceilingVal}')">${ceilingVal}</div>
+              <div class="font-mono font-bold text-emerald-400" style="direction:ltr">${ceilingVal}</div>
             </div>
-            <div class="bg-rose-900/40 border border-rose-500/40 rounded p-2 text-center">
+            <div class="bg-rose-900/40 border border-rose-500/40 rounded p-2 text-center cursor-pointer" onclick="copyToClipboard('${floorVal}')">
               <div class="text-xs text-rose-300 mb-1">🔻 کف</div>
-              <div class="font-mono font-bold text-rose-400 cursor-pointer" style="direction:ltr" onclick="copyToClipboard('${floorVal}')">${floorVal}</div>
+              <div class="font-mono font-bold text-rose-400" style="direction:ltr">${floorVal}</div>
             </div>
           </div>
         `;
@@ -1938,13 +1940,13 @@ function renderHistory() {
         <div class="text-xs muted">${e.dateDisplay}</div>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <div class="bg-emerald-900/40 border border-emerald-500/40 rounded p-2 text-center">
+        <div class="bg-emerald-900/40 border border-emerald-500/40 rounded p-2 text-center cursor-pointer" onclick="copyToClipboard('${ceilingVal}')">
           <div class="text-xs text-emerald-300 mb-1">🔺 سقف</div>
-          <div class="font-mono font-bold text-emerald-400 cursor-pointer" style="direction:ltr" onclick="copyToClipboard('${ceilingVal}')">${ceilingVal}</div>
+          <div class="font-mono font-bold text-emerald-400" style="direction:ltr">${ceilingVal}</div>
         </div>
-        <div class="bg-rose-900/40 border border-rose-500/40 rounded p-2 text-center">
+        <div class="bg-rose-900/40 border border-rose-500/40 rounded p-2 text-center cursor-pointer" onclick="copyToClipboard('${floorVal}')">
           <div class="text-xs text-rose-300 mb-1">🔻 کف</div>
-          <div class="font-mono font-bold text-rose-400 cursor-pointer" style="direction:ltr" onclick="copyToClipboard('${floorVal}')">${floorVal}</div>
+          <div class="font-mono font-bold text-rose-400" style="direction:ltr">${floorVal}</div>
         </div>
       </div>
     `;
