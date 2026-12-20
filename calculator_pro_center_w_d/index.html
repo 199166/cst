@@ -467,11 +467,27 @@
       else if (k === 'categories') { memoryCache.categories = v; await syncStoreToDB('categories', v); }
     }
 
-    async function syncStoreToDB(storeName, data) {
-      try {
-        await dbClear(storeName);
-        for (const item of data) await dbPut(storeName, item);
-      } catch (e) { console.error('Error syncing store:', e); }
+    /* رفع باگ ذخیره‌سازی: نوشتن اتمیک در یک تراکنش + صف ترتیبی */
+    let dbWriteQueue = Promise.resolve();
+
+    function syncStoreToDB(storeName, data) {
+      const snapshot = JSON.parse(JSON.stringify(data || []));
+      dbWriteQueue = dbWriteQueue.then(() => new Promise((resolve) => {
+        if (!db) { console.error('Database not open'); resolve(); return; }
+        try {
+          const tx = db.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          store.clear();
+          snapshot.forEach(item => store.put(item));
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => { console.error('Error syncing store:', tx.error); resolve(); };
+          tx.onabort = () => { console.error('IndexedDB transaction aborted:', tx.error); resolve(); };
+        } catch (e) {
+          console.error('Error syncing store:', e);
+          resolve();
+        }
+      }));
+      return dbWriteQueue;
     }
 
     /* ============================================================
@@ -482,6 +498,13 @@
       const d = new Date(dtISO);
       const pad = n => n.toString().padStart(2,'0');
       return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+    
+    function localDateKey(dtISO){
+      const d = new Date(dtISO);
+      if (isNaN(d.getTime())) return null;
+      const pad = n => n.toString().padStart(2,'0');
+      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
     }
     
     function extractDotStructure(inputStr) {
@@ -974,16 +997,16 @@
       const entries = (storageGet('entries')||[]).slice();
       entries.sort((a,b)=> new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime());
       if(entriesCount) entriesCount.textContent = entries.length;
-      const filterDate = historyDate && historyDate.value ? new Date(historyDate.value).toDateString() : null;
+      const filterDate = historyDate && historyDate.value ? historyDate.value : null;
       const filterPair = historyPairFilter && historyPairFilter.value ? historyPairFilter.value : null;
       if(historyList) historyList.innerHTML = '';
 
       let filtered = entries;
       if(!filterDate){
-        const today = new Date().toDateString();
-        filtered = entries.filter(e => new Date(e.dateISO).toDateString() === today);
+        const today = localDateKey(new Date().toISOString());
+        filtered = entries.filter(e => localDateKey(e.dateISO) === today);
       } else {
-        filtered = entries.filter(e => new Date(e.dateISO).toDateString() === filterDate);
+        filtered = entries.filter(e => localDateKey(e.dateISO) === filterDate);
       }
       if(filterPair) filtered = filtered.filter(e => e.pairId === filterPair);
 
@@ -1066,7 +1089,7 @@
       
       let filtered = entries;
       if(pairFilter) filtered = filtered.filter(e => e.pairId === pairFilter);
-      const dateFiltered = filtered.filter(e => dates.includes(e.dateISO.split('T')[0]));
+      const dateFiltered = filtered.filter(e => dates.includes(localDateKey(e.dateISO)));
       
       if(dateFiltered.length === 0){ 
         if(historyList) historyList.innerHTML = '<div class="muted text-sm text-center py-4">رکوردی جهت نمایش وجود ندارد.</div>'; 
@@ -1747,7 +1770,7 @@
         initializeBoxStates();
         renderPairs();
         
-        const today = new Date().toISOString().slice(0, 10);
+        const today = localDateKey(new Date().toISOString());
         if(datePicker) datePicker.value = today;
         if(historyDate) historyDate.value = today;
         
