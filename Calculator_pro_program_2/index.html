@@ -614,6 +614,13 @@ function formatGregorian(dtISO) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
 
+function localDateKey(dtISO) {
+  const d = new Date(dtISO);
+  if (isNaN(d.getTime())) return null;
+  const pad = n => n.toString().padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 /* ============================================================
    IndexedDB Wrapper
 ============================================================ */
@@ -702,13 +709,29 @@ function storageSet(k, v) {
   storageSetAsync(k, v).catch(e => console.error('storageSetAsync error:', e));
 }
 
-async function syncStoreToDB(storeName, data) {
-  try {
-    await dbClear(storeName);
-    for (const item of data) {
-      await dbPut(storeName, item);
+/* رفع باگ ذخیره‌سازی:
+   ۱) هر بار پاک‌کردن + نوشتن همه رکوردها در «یک تراکنش» انجام می‌شود (اتمیک)
+   ۲) نوشتن‌ها پشت سر هم و در صف انجام می‌شوند تا همپوشانی و از دست رفتن داده رخ ندهد */
+let dbWriteQueue = Promise.resolve();
+
+function syncStoreToDB(storeName, data) {
+  const snapshot = JSON.parse(JSON.stringify(data || []));
+  dbWriteQueue = dbWriteQueue.then(() => new Promise((resolve) => {
+    if (!db) { console.error('Database not open'); resolve(); return; }
+    try {
+      const tx = db.transaction(storeName, 'readwrite');
+      const store = tx.objectStore(storeName);
+      store.clear();
+      snapshot.forEach(item => store.put(item));
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => { console.error('Error syncing store to IndexedDB:', tx.error); resolve(); };
+      tx.onabort = () => { console.error('IndexedDB transaction aborted:', tx.error); resolve(); };
+    } catch (e) {
+      console.error('Error syncing store to IndexedDB:', e);
+      resolve();
     }
-  } catch (e) { console.error('Error syncing store to IndexedDB:', e); }
+  }));
+  return dbWriteQueue;
 }
 
 function ensureDefaults() {
@@ -1567,7 +1590,7 @@ function extractAndDisplayAllNumbers() {
   if (selectedSection) filteredEntries = filteredEntries.filter(e => (e.sectionId || 'section1') === selectedSection);
   if (selectedDate) {
     filteredEntries = filteredEntries.filter(e => {
-      const entryDate = e.dateISO ? e.dateISO.split('T')[0] : null;
+      const entryDate = e.dateISO ? localDateKey(e.dateISO) : null;
       return entryDate === selectedDate;
     });
   }
@@ -1737,7 +1760,7 @@ function renderMultiDateHistory(selectedPair, dateRangesArr) {
     return;
   }
   const dateSectionPairs = dateRangesArr.filter(r => r.date).map(r => ({
-    dateKey: new Date(r.date).toISOString().split('T')[0],
+    dateKey: r.date,
     sectionId: r.sectionId || ''
   }));
   if (dateSectionPairs.length === 0) {
@@ -1757,7 +1780,7 @@ function renderMultiDateHistory(selectedPair, dateRangesArr) {
   entries.forEach(e => {
     const dt = new Date(e.dateISO);
     if (isNaN(dt.getTime())) return;
-    const key = dt.toISOString().split('T')[0];
+    const key = localDateKey(e.dateISO);
     if (!entriesByDate[key]) return;
     if (selectedPair && e.pairId !== selectedPair) return;
     const relevantSelections = dateSectionPairs.filter(p => p.dateKey === key);
@@ -1782,7 +1805,7 @@ function renderMultiDateHistory(selectedPair, dateRangesArr) {
     group.className = 'comparison-group';
     const title = document.createElement('div');
     title.className = 'text-xs muted mb-2 font-semibold';
-    try { title.textContent = 'تاریخ: ' + new Date(dateKey).toLocaleDateString('en-CA'); }
+    try { title.textContent = 'تاریخ: ' + dateKey; }
     catch (_) { title.textContent = 'تاریخ: ' + dateKey; }
     group.appendChild(title);
     if (groupEntries.length === 0) {
@@ -1865,7 +1888,7 @@ function renderHistory() {
 
   if (entriesCount) entriesCount.textContent = entries.length;
 
-  const filterDate = historyDate && historyDate.value ? new Date(historyDate.value).toDateString() : null;
+  const filterDate = historyDate && historyDate.value ? historyDate.value : null;
   const filterPair = historyPairFilter && historyPairFilter.value ? historyPairFilter.value : null;
   const filterSection = historySectionFilter && historySectionFilter.value ? historySectionFilter.value : null;
 
@@ -1881,7 +1904,7 @@ function renderHistory() {
     filtered = filtered.filter(e => (e.sectionId || 'section1') === filterSection);
   }
   if (filterDate) {
-    filtered = filtered.filter(e => new Date(e.dateISO).toDateString() === filterDate);
+    filtered = filtered.filter(e => localDateKey(e.dateISO) === filterDate);
   }
 
   // اگر هیچ فیلتری انتخاب نشده، همه رکوردها نمایش داده می‌شوند (نه فقط امروز)
