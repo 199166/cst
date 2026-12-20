@@ -791,15 +791,27 @@ function storageSet(k, v) {
   }
 }
 
-async function syncStoreToDB(storeName, data) {
-  try {
-    await dbClear(storeName);
-    for (const item of data) {
-      await dbPut(storeName, item);
+/* رفع باگ ذخیره‌سازی: نوشتن اتمیک در یک تراکنش + صف ترتیبی */
+let dbWriteQueue = Promise.resolve();
+
+function syncStoreToDB(storeName, data) {
+  const snapshot = JSON.parse(JSON.stringify(data || []));
+  dbWriteQueue = dbWriteQueue.then(() => new Promise((resolve) => {
+    if (!db) { console.error('Database not open'); resolve(); return; }
+    try {
+      const tx = db.transaction(storeName, 'readwrite');
+      const store = tx.objectStore(storeName);
+      store.clear();
+      snapshot.forEach(item => store.put(item));
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => { console.error('Error syncing store to IndexedDB:', tx.error); resolve(); };
+      tx.onabort = () => { console.error('IndexedDB transaction aborted:', tx.error); resolve(); };
+    } catch (e) {
+      console.error('Error syncing store to IndexedDB:', e);
+      resolve();
     }
-  } catch (e) {
-    console.error('Error syncing store to IndexedDB:', e);
-  }
+  }));
+  return dbWriteQueue;
 }
 
 const AUTO_PRUNE_ENABLED = false;
@@ -809,6 +821,12 @@ function formatGregorian(dtISO){
   const d = new Date(dtISO);
   const pad = n => n.toString().padStart(2,'0');
   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+function localDateKey(dtISO){
+  const d = new Date(dtISO);
+  if (isNaN(d.getTime())) return null;
+  const pad = n => n.toString().padStart(2,'0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 }
 function ensureDefaults(){ 
   if(!storageGet('pairs')) storageSet('pairs',[]); 
@@ -1357,7 +1375,7 @@ function extractAndDisplayFixedNumbers() {
   // فیلتر بر اساس تاریخ
   if (selectedDate) {
     filteredEntries = filteredEntries.filter(e => {
-      const entryDate = e.dateISO ? e.dateISO.split('T')[0] : null;
+      const entryDate = e.dateISO ? localDateKey(e.dateISO) : null;
       return entryDate === selectedDate;
     });
   }
@@ -1763,15 +1781,15 @@ function renderHistory(){
   const entries = (storageGet('entries')||[]).slice();
   entries.sort((a,b)=> new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime());
   if(entriesCount) entriesCount.textContent = entries.length;
-  const filterDate = historyDate && historyDate.value ? new Date(historyDate.value).toDateString() : null;
+  const filterDate = historyDate && historyDate.value ? historyDate.value : null;
   const filterPair = historyPairFilter && historyPairFilter.value ? historyPairFilter.value : null;
   if(historyList) historyList.innerHTML = '';
   let filtered = entries;
   if(!filterDate){
-    const today = new Date().toDateString();
-    filtered = entries.filter(e => new Date(e.dateISO).toDateString() === today);
+    const today = localDateKey(new Date().toISOString());
+    filtered = entries.filter(e => localDateKey(e.dateISO) === today);
   } else {
-    filtered = entries.filter(e => new Date(e.dateISO).toDateString() === filterDate);
+    filtered = entries.filter(e => localDateKey(e.dateISO) === filterDate);
   }
   if(filterPair) filtered = filtered.filter(e => e.pairId === filterPair);
   if(filtered.length === 0){ 
@@ -2102,7 +2120,7 @@ if(toggleHistoryBtn) toggleHistoryBtn.addEventListener('click', ()=>{
   if(isCurrentlyHidden){
     historyPanel.classList.remove('hidden'); 
     updateToggleButton(true);
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateKey(new Date().toISOString());
     if(historyDate) historyDate.value = today;
     renderHistory();
   } else { 
@@ -2314,7 +2332,7 @@ function renderMultiDateHistory(pairFilter = null, dates = []) {
   let filtered = entries;
   if(pairFilter) filtered = filtered.filter(e => e.pairId === pairFilter);
   const dateFiltered = filtered.filter(e => {
-    const entryDate = e.dateISO.split('T')[0];
+    const entryDate = localDateKey(e.dateISO);
     return dates.includes(entryDate);
   });
   if(dateFiltered.length === 0){ 
@@ -2566,7 +2584,7 @@ if((storageGet('pairs')||[]).length === 0){
   ]); 
 }
 window.addEventListener('load', () => {
-  const today = new Date().toISOString().split('T')[0];
+  const today = localDateKey(new Date().toISOString());
   if(historyDate) historyDate.value = today;
   setTimeout(() => { 
     if(numericFields[0]) numericFields[0].focus(); 
