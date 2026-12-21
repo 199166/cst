@@ -18,9 +18,9 @@
     <link rel="apple-touch-icon" sizes="192x192" href="/cst/icons/android-chrome-192x192.png">
     <link rel="apple-touch-icon" sizes="512x512" href="/cst/icons/android-chrome-512x512.png">
     
-    <meta name="theme-color" content="#0f0c29">
-    <meta name="msapplication-TileColor" content="#0f0c29">
-    <meta name="msapplication-navbutton-color" content="#0f0c29">
+    <meta name="theme-color" content="#003333">
+    <meta name="msapplication-TileColor" content="#003333">
+    <meta name="msapplication-navbutton-color" content="#003333">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ربات CST">
@@ -36,8 +36,8 @@
 
     <style>
         :root {
-            --bg-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-            --primary-color: #735af2;
+            --bg-gradient: #003333;
+            --primary-color: #003333;
             --glass-bg: rgba(255, 255, 255, 0.03);
             --glass-blur: blur(16px) saturate(200%);
             --glass-border: rgba(255, 255, 255, 0.08);
@@ -1100,8 +1100,8 @@
 
             <div class="settings-section">
                 <h3>رنگ دلخواه (Hex)</h3>
-                <input type="color" id="colorInput" class="color-input" value="#735af2" onchange="handleColorChange()" style="height: 50px; padding: 5px;">
-                <input type="text" id="hexInput" class="color-input" placeholder="#000000" value="#735af2" onchange="handleHexChange()">
+                <input type="color" id="colorInput" class="color-input" value="#003333" onchange="handleColorChange()" style="height: 50px; padding: 5px;">
+                <input type="text" id="hexInput" class="color-input" placeholder="#000000" value="#003333" onchange="handleHexChange()">
             </div>
 
             <div class="settings-section desktop-only">
@@ -1287,8 +1287,8 @@
         }
 
         const presets = {
-            light: { gradient: 'linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)', primary: '#735af2' },
-            dark: { gradient: 'linear-gradient(135deg, #000000 0%, #1a1a2e 100%)', primary: '#333' }
+            light: { gradient: '#003333', primary: '#003333' },
+            dark: { gradient: '#003333', primary: '#003333' }
         };
         
         function loadTheme() {
@@ -1307,12 +1307,12 @@
                 document.getElementById('menuPosSelect').value = settings.menuPos || 'top';
             } else {
                 document.getElementById('presetSelect').value = 'light';
-                document.getElementById('hexInput').value = '#735af2';
-                document.getElementById('colorInput').value = '#735af2';
+                document.getElementById('hexInput').value = '#003333';
+                document.getElementById('colorInput').value = '#003333';
                 document.getElementById('iconOnlySwitch').checked = false;
                 document.getElementById('menuPosSelect').value = 'top';
             }
-            setTimeout(() => validateAndUpdateSaveButton('#0f0c29', '#ffffff'), 100);
+            setTimeout(() => validateAndUpdateSaveButton('#003333', '#ffffff'), 100);
         }
 
         function applyTheme(settings) {
