@@ -214,6 +214,8 @@
     .show-picker-btn{ color:var(--text-light) !important; background:rgba(255,255,255,0.15) !important; border:1px solid rgba(255,255,255,0.2) !important; padding: 0.5rem; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; }
     .show-picker-btn:hover { background: rgba(255, 255, 255, 0.25) !important; border-color: rgba(255, 255, 255, 0.3) !important; }
     .center-modal{ display:flex !important; align-items:center; justify-content:center; }
+    .center-modal.hidden{ display:none !important; }
+    .section-badge{ background:#4f46e5; color:#fff; font-size:.75rem; padding:.25rem .5rem; border-radius:.25rem; }
     .category-item{ background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); }
     .resizable-container { resize: vertical; overflow: auto; min-height: 120px; max-height: 400px; }
     .history-compact { max-height: none !important; overflow: visible !important; }
@@ -523,6 +525,14 @@
           </div>
           <select id="pair_select"></select>
         </div>
+        <div class="mb-3 p-3 rounded bg-[var(--input-bg)] border border-white/10">
+          <div class="flex items-center justify-between mb-2">
+            <label class="muted font-semibold">🧮 بخش محاسباتی</label>
+            <button id="manage_sections_btn" type="button" class="small-btn bg-indigo-600 hover:bg-indigo-700 text-xs">مدیریت بخش‌ها</button>
+          </div>
+          <select id="section_select" autocomplete="off"></select>
+          <p class="muted text-xs mt-1">محاسبات خود را در کدام بخش ذخیره می‌کنید؟</p>
+        </div>
         <div class="grid grid-cols-2 gap-3 mb-3">
           <div>
             <label class="muted">عدد سقف</label>
@@ -596,6 +606,7 @@
           <span class="separator">|</span>
           <span id="fixed_num_2" class="num-item" title="کلیک برای کپی عدد دوم">---</span>
           <span id="fixed_pair_name" class="pair-name">---</span>
+          <span id="fixed_section_name" class="pair-name hidden"></span>
           <span class="hint-text">(هر عدد جداگانه)</span>
         </div>
 
@@ -621,12 +632,22 @@
                   <option value="">همه جفت‌ارزها</option>
                 </select>
               </div>
+              <div class="mb-2">
+                <select id="history_section_filter" autocomplete="off">
+                  <option value="">همه بخش‌ها</option>
+                </select>
+              </div>
             </div>
             <div id="multi_date_section" class="hidden">
               <div class="mb-3">
                 <div class="flex items-center gap-2 mb-2">
                   <select id="multi_date_pair_filter" class="flex-1">
                     <option value="">همه جفت‌ارزها</option>
+                  </select>
+                </div>
+                <div class="mb-2">
+                  <select id="multi_date_section_filter" autocomplete="off">
+                    <option value="">همه بخش‌ها</option>
                   </select>
                 </div>
                 <div id="date_ranges_container" class="space-y-2">
@@ -681,13 +702,33 @@
       </div>
     </div>
   </div>
+  <div id="sections_modal" class="hidden modal-overlay">
+    <div class="modal-content bg-[var(--card)] p-6 rounded-lg max-w-lg w-full mx-4 border border-white/10">
+      <div class="flex justify-between items-center mb-4 border-b border-white/10 pb-3">
+        <h4 class="font-bold text-lg">🧮 مدیریت بخش‌های محاسباتی</h4>
+        <button id="close_sections" class="small-btn bg-slate-600 hover:bg-slate-700">✕</button>
+      </div>
+      <div class="mb-3">
+        <label class="muted text-xs block mb-1">افزودن بخش جدید:</label>
+        <div class="flex gap-2">
+          <input id="new_section_name" type="text" placeholder="نام بخش جدید" class="flex-1"/>
+          <button id="add_section_btn" class="small-btn bg-emerald-600 hover:bg-emerald-700">افزودن</button>
+        </div>
+      </div>
+      <div>
+        <label class="muted text-xs block mb-1">بخش‌های موجود:</label>
+        <div id="sections_list" class="space-y-2 max-h-60 overflow-y-auto thin-scroll"></div>
+      </div>
+      <p class="muted text-xs mt-3">توجه: حذف بخش، رکوردهای آن را حذف نمی‌کند بلکه به اولین بخش باقی‌مانده منتقل می‌کند.</p>
+    </div>
+  </div>
 <script>
 // ---------- helpers ----------
 const uid = ()=> Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 // ---- IndexedDB wrapper ----
 const DB_NAME = 'CalcProDB_v1';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 let db = null;
 
 function openDB() {
@@ -704,10 +745,17 @@ function openDB() {
       if (!db.objectStoreNames.contains('categories')) {
         db.createObjectStore('categories', { keyPath: 'id' });
       }
+      if (!db.objectStoreNames.contains('sections')) {
+        db.createObjectStore('sections', { keyPath: 'id' });
+      }
     };
     request.onsuccess = (e) => {
       db = e.target.result;
+      db.onversionchange = () => db.close();
       resolve(db);
+    };
+    request.onblocked = () => {
+      alert('لطفاً تب‌ها یا پنجره‌های دیگرِ این برنامه را ببندید تا به‌روزرسانی انجام شود.');
     };
     request.onerror = (e) => {
       reject(e.target.error);
@@ -752,19 +800,22 @@ function dbPut(storeName, data) {
 let memoryCache = {
   pairs: [],
   entries: [],
-  categories: []
+  categories: [],
+  sections: []
 };
 
 async function loadAllData() {
   try {
-    const [pairs, entries, categories] = await Promise.all([
+    const [pairs, entries, categories, sections] = await Promise.all([
       dbGetAll('pairs'),
       dbGetAll('entries'),
-      dbGetAll('categories')
+      dbGetAll('categories'),
+      dbGetAll('sections')
     ]);
     memoryCache.pairs = pairs || [];
     memoryCache.entries = entries || [];
     memoryCache.categories = categories || [];
+    memoryCache.sections = sections || [];
   } catch (e) {
     console.error('Error loading data from IndexedDB:', e);
   }
@@ -775,6 +826,7 @@ function storageGet(k) {
   if (k === 'pairs') return memoryCache.pairs;
   if (k === 'entries') return memoryCache.entries;
   if (k === 'categories') return memoryCache.categories;
+  if (k === 'sections') return memoryCache.sections;
   return [];
 }
 
@@ -788,6 +840,9 @@ function storageSet(k, v) {
   } else if (k === 'categories') {
     memoryCache.categories = v;
     syncStoreToDB('categories', v);
+  } else if (k === 'sections') {
+    memoryCache.sections = v;
+    syncStoreToDB('sections', v);
   }
 }
 
@@ -1142,6 +1197,169 @@ function upgradeClosestInfoForAllEntries() {
   }
 }
 
+// ============================================================
+// === بخش‌های محاسباتی ===
+// ============================================================
+function defaultSections() {
+  return [
+    { id: 'section1', name: 'بخش اول', sortOrder: 0 },
+    { id: 'section2', name: 'بخش دوم', sortOrder: 1 }
+  ];
+}
+
+function escapeHtml(v) {
+  return String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+function getSortedSections() {
+  return sortPairsByOrder(storageGet('sections') || []);
+}
+
+// بخشِ یک رکورد؛ رکورد بدون بخش (داده قدیمی) در اولین بخش حساب می‌شود
+function getEntrySectionId(e) {
+  const sections = getSortedSections();
+  if (sections.some(s => s.id === e.sectionId)) return e.sectionId;
+  return sections.length ? sections[0].id : 'section1';
+}
+
+function getSectionName(e) {
+  const s = getSortedSections().find(x => x.id === getEntrySectionId(e));
+  return s ? s.name : 'بخش اول';
+}
+
+// فعال‌سازی روی داده‌های قدیمی
+function upgradeDataWithSections() {
+  let sections = storageGet('sections') || [];
+  if (sections.length === 0) {
+    storageSet('sections', defaultSections());
+  } else if (sections.some(s => s.sortOrder === undefined)) {
+    sections.forEach((s, i) => { if (s.sortOrder === undefined) s.sortOrder = i; });
+    storageSet('sections', sections);
+  }
+  const entries = storageGet('entries') || [];
+  let changed = false;
+  entries.forEach(e => {
+    const id = getEntrySectionId(e);
+    if (e.sectionId !== id) { e.sectionId = id; changed = true; }
+  });
+  if (changed) storageSet('entries', entries);
+}
+
+function fillSectionSelect(select, sections, allOption) {
+  if (!select) return;
+  const current = select.value;
+  select.innerHTML = allOption ? '<option value="">همه بخش‌ها</option>' : '';
+  sections.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = s.name;
+    select.appendChild(opt);
+  });
+  if (sections.some(s => s.id === current)) select.value = current;
+  else select.value = allOption || !sections.length ? '' : sections[0].id;
+}
+
+function renderSections() {
+  const sections = getSortedSections();
+  fillSectionSelect(sectionSelect, sections, false);
+  fillSectionSelect(historySectionFilter, sections, true);
+  fillSectionSelect(multiDateSectionFilter, sections, true);
+}
+
+function renderSectionsList() {
+  if (!sectionsList) return;
+  const sections = getSortedSections();
+  const entries = storageGet('entries') || [];
+  sectionsList.innerHTML = '';
+  sections.forEach((s, index) => {
+    const count = entries.filter(e => getEntrySectionId(e) === s.id).length;
+    const div = document.createElement('div');
+    div.className = 'flex justify-between items-center gap-2 p-2 rounded bg-white/5 border border-white/10';
+    div.innerHTML = `
+      <div class="flex-1">
+        <div class="text-sm font-semibold">${escapeHtml(s.name)}</div>
+        <div class="text-xs muted">${count} رکورد</div>
+      </div>
+      <div class="flex gap-1">
+        <button class="small-btn bg-slate-600" data-action="up" data-id="${s.id}" title="بالا" ${index === 0 ? 'disabled' : ''}>▲</button>
+        <button class="small-btn bg-slate-600" data-action="down" data-id="${s.id}" title="پایین" ${index === sections.length - 1 ? 'disabled' : ''}>▼</button>
+        <button class="small-btn bg-yellow-600" data-action="edit" data-id="${s.id}" title="تغییر نام">✎</button>
+        <button class="small-btn bg-rose-600" data-action="delete" data-id="${s.id}" title="حذف">🗑</button>
+      </div>
+    `;
+    sectionsList.appendChild(div);
+  });
+}
+
+function refreshSectionViews() {
+  renderSections();
+  renderSectionsList();
+  renderHistory();
+}
+
+function addSection(name) {
+  const clean = (name || '').trim();
+  if (!clean) return;
+  const sections = getSortedSections();
+  if (sections.some(s => s.name === clean)) { alert('این نام بخش قبلاً وجود دارد!'); return; }
+  const maxOrder = sections.length ? Math.max(...sections.map(s => s.sortOrder || 0)) : -1;
+  const section = { id: uid(), name: clean, sortOrder: maxOrder + 1 };
+  sections.push(section);
+  storageSet('sections', sections);
+  refreshSectionViews();
+}
+
+function renameSection(id) {
+  const sections = getSortedSections();
+  const section = sections.find(s => s.id === id);
+  if (!section) return;
+  const clean = (prompt('نام جدید:', section.name) || '').trim();
+  if (!clean || clean === section.name) return;
+  if (sections.some(s => s.id !== id && s.name === clean)) { alert('این نام بخش قبلاً وجود دارد!'); return; }
+  section.name = clean;
+  storageSet('sections', sections);
+  refreshSectionViews();
+}
+
+function deleteSection(id) {
+  const sections = getSortedSections();
+  if (sections.length <= 1) { alert('حداقل یک بخش باید وجود داشته باشد.'); return; }
+  const section = sections.find(s => s.id === id);
+  if (!section) return;
+  const target = sections.find(s => s.id !== id);
+  if (!confirm(`آیا از حذف بخش "${section.name}" مطمئن هستید؟ رکوردهای آن به "${target.name}" منتقل می‌شوند.`)) return;
+  const entries = storageGet('entries') || [];
+  let moved = 0;
+  entries.forEach(e => {
+    if (getEntrySectionId(e) === id) { e.sectionId = target.id; moved++; }
+  });
+  storageSet('entries', entries);
+  storageSet('sections', sections.filter(s => s.id !== id));
+  refreshSectionViews();
+  if (moved > 0) showNotification(`✅ ${moved} رکورد به بخش "${escapeHtml(target.name)}" منتقل شد`);
+}
+
+function moveSection(id, step) {
+  const sections = getSortedSections();
+  const i = sections.findIndex(s => s.id === id);
+  const j = i + step;
+  if (i < 0 || j < 0 || j >= sections.length) return;
+  [sections[i], sections[j]] = [sections[j], sections[i]];
+  sections.forEach((s, k) => { s.sortOrder = k; });
+  storageSet('sections', sections);
+  refreshSectionViews();
+}
+
+function changeEntrySection(entryId, sectionId) {
+  const entries = storageGet('entries') || [];
+  const e = entries.find(x => x.id === entryId);
+  if (!e) return;
+  e.sectionId = sectionId;
+  storageSet('entries', entries);
+  renderHistory();
+  showDetail(entryId);
+}
+
 function isMobileOrTablet() {
     return window.innerWidth <= 1024;
 }
@@ -1212,6 +1430,40 @@ const multiDatePairFilter = $('multi_date_pair_filter');
 const dateRangesContainer = $('date_ranges_container');
 const addDateBtn = $('add_date_btn');
 const applyMultiDateBtn = $('apply_multi_date_btn');
+
+const sectionSelect = $('section_select');
+const historySectionFilter = $('history_section_filter');
+const multiDateSectionFilter = $('multi_date_section_filter');
+const sectionsModal = $('sections_modal');
+const sectionsList = $('sections_list');
+const newSectionName = $('new_section_name');
+const fixedSectionName = $('fixed_section_name');
+
+function closeSectionsModal() {
+  sectionsModal.classList.add('hidden');
+  sectionsModal.classList.remove('center-modal');
+}
+$('manage_sections_btn').addEventListener('click', () => {
+  renderSectionsList();
+  sectionsModal.classList.remove('hidden');
+  sectionsModal.classList.add('center-modal');
+});
+$('close_sections').addEventListener('click', closeSectionsModal);
+sectionsModal.addEventListener('click', e => { if (e.target === sectionsModal) closeSectionsModal(); });
+window.addEventListener('keydown', e => { if (e.key === 'Escape') closeSectionsModal(); });
+$('add_section_btn').addEventListener('click', () => { addSection(newSectionName.value); newSectionName.value = ''; });
+newSectionName.addEventListener('keydown', e => { if (e.key === 'Enter') $('add_section_btn').click(); });
+sectionsList.addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn || btn.disabled) return;
+  const { action, id } = btn.dataset;
+  if (action === 'edit') renameSection(id);
+  if (action === 'delete') deleteSection(id);
+  if (action === 'up') moveSection(id, -1);
+  if (action === 'down') moveSection(id, 1);
+});
+historySectionFilter.addEventListener('change', () => renderHistory());
+multiDateSectionFilter.addEventListener('change', () => renderHistory());
 
 // ---------- عناصر باکس کپی اعداد ثابت (در تاریخچه) ----------
 const fixedNum1 = $('fixed_num_1');
@@ -1372,6 +1624,11 @@ function extractAndDisplayFixedNumbers() {
     filteredEntries = filteredEntries.filter(e => e.pairId === pairId);
   }
 
+  // فیلتر بر اساس بخش
+  if (historySectionFilter && historySectionFilter.value) {
+    filteredEntries = filteredEntries.filter(e => getEntrySectionId(e) === historySectionFilter.value);
+  }
+
   // فیلتر بر اساس تاریخ
   if (selectedDate) {
     filteredEntries = filteredEntries.filter(e => {
@@ -1381,9 +1638,11 @@ function extractAndDisplayFixedNumbers() {
   }
 
   // مرتب‌سازی بر اساس تاریخ (جدیدترین اول)
-  filteredEntries.sort((a, b) => 
+  filteredEntries = filteredEntries.slice().sort((a, b) => 
     new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime()
   );
+
+  let sourceEntry = null;
 
   // 4. استخراج اعداد از اولین رکوردی که closestInfo دارد
   let found = false;
@@ -1392,6 +1651,7 @@ function extractAndDisplayFixedNumbers() {
       const extracted = extractNumbersFromClosestInfo(entry.closestInfo, entry.inputFormat);
       if (extracted && extracted.length >= 2 && extracted[0] !== '---' && extracted[1] !== '---') {
         numbers = extracted;
+        sourceEntry = entry;
         found = true;
         break;
       }
@@ -1415,6 +1675,7 @@ function extractAndDisplayFixedNumbers() {
         while (extracted.length < 2) extracted.push('---');
         if (extracted[0] !== '---' && extracted[1] !== '---') {
           numbers = extracted;
+          sourceEntry = entry;
           found = true;
           break;
         }
@@ -1433,6 +1694,10 @@ function extractAndDisplayFixedNumbers() {
   
   if (fixedPairName) {
     fixedPairName.textContent = pairName !== '---' ? pairName : '---';
+  }
+  if (fixedSectionName) {
+    fixedSectionName.textContent = sourceEntry ? getSectionName(sourceEntry) : '';
+    fixedSectionName.classList.toggle('hidden', !sourceEntry);
   }
 }
 
@@ -1610,7 +1875,7 @@ function copyToClipboard(text) {
 }
 
 // ---------- مدیریت داده‌ها ----------
-function saveEntry(pairId, inputs, outputsDisplay, note='', dateISO=null, inputFormat=null, closestInfoData=null){
+function saveEntry(pairId, inputs, outputsDisplay, note='', dateISO=null, inputFormat=null, closestInfoData=null, sectionId=null){
   const entries = storageGet('entries')||[];
   const si = dateISO || nowISO();
   const entry = { 
@@ -1623,6 +1888,7 @@ function saveEntry(pairId, inputs, outputsDisplay, note='', dateISO=null, inputF
     note,
     inputFormat: inputFormat,
     closestInfo: closestInfoData || null
+    ,sectionId: getEntrySectionId({ sectionId })
   };
   entries.push(entry); 
   storageSet('entries', entries);
@@ -1709,7 +1975,7 @@ if(calculateButton) calculateButton.addEventListener('click', ()=>{
       minDistance: minDistance,
       secondPairs: secondPairs,
       secondDistance: secondDistance
-    });
+    }, sectionSelect.value);
   }catch(err){ 
     if(errorMessage) errorMessage.textContent = 'خطا: '+err.message; 
   }
@@ -1792,6 +2058,7 @@ function renderHistory(){
     filtered = entries.filter(e => localDateKey(e.dateISO) === filterDate);
   }
   if(filterPair) filtered = filtered.filter(e => e.pairId === filterPair);
+  if(historySectionFilter.value) filtered = filtered.filter(e => getEntrySectionId(e) === historySectionFilter.value);
   if(filtered.length === 0){ 
     if(historyList) historyList.innerHTML = '<div class="muted text-sm text-center py-4">رکوردی جهت نمایش وجود ندارد.</div>'; 
     setTimeout(extractAndDisplayFixedNumbers, 100);
@@ -1839,6 +2106,7 @@ function renderHistory(){
         <div class="flex items-center gap-2">
           <div class="text-sm font-semibold">${pairName}</div>
           ${category ? `<span class="text-xs bg-blue-600 px-2 py-1 rounded">${category.name}</span>` : ''}
+          <span class="section-badge">${escapeHtml(getSectionName(e))}</span>
         </div>
         <div class="text-xs muted">${e.dateDisplay}</div>
       </div>
@@ -1923,6 +2191,12 @@ function showDetail(entryId){
           <div class="text-xs muted mb-1">تاریخ (میلادی)</div>
           <div class="font-semibold">${e.dateDisplay}</div>
         </div>
+        <div class="bg-white/5 p-3 rounded">
+          <div class="text-xs muted mb-1">بخش محاسباتی (قابل تغییر)</div>
+          <select id="detail_section_select">
+            ${getSortedSections().map(s => `<option value="${s.id}" ${s.id === getEntrySectionId(e) ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}
+          </select>
+        </div>
       </div>
       <div class="space-y-3">
         <div class="bg-white/5 p-3 rounded">
@@ -1954,6 +2228,7 @@ function showDetail(entryId){
     </div>
     ${closestHTML}
   `;
+  $('detail_section_select').addEventListener('change', ev => changeEntrySection(e.id, ev.target.value));
   if(detailModal) {
     detailModal.classList.remove('hidden');
     detailModal.classList.add('center-modal');
@@ -1985,6 +2260,7 @@ function editRecord(id){
   const entries = storageGet('entries')||[]; const e = entries.find(x=>x.id===id); if(!e) return;
   if(!confirm('مقادیر رکورد در فرم بارگذاری خواهد شد. پس از ویرایش دکمهٔ محاسبه را بزنید تا رکورد جدید ذخیره شود. رکورد قدیمی حذف می‌شود. ادامه می‌دهید؟')) return;
   if(pairSelect) pairSelect.value = e.pairId || '';
+  sectionSelect.value = getEntrySectionId(e);
   if(inputY1) inputY1.value = e.inputs.originalY1; 
   if(inputCurrentHigh) inputCurrentHigh.value = e.inputs.originalCurrentHigh; 
   if(inputY2) inputY2.value = e.inputs.originalY2; 
@@ -2016,6 +2292,7 @@ function showNotification(message, type = 'success') {
   const toast = document.createElement('div');
   toast.className = `fixed top-4 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-lg shadow-lg z-50 animate-bounce ${type === 'success' ? 'bg-green-600 text-white' : 'bg-red-600 text-white'}`;
   toast.innerHTML = message;
+  toast.style.zIndex = '2000';
   document.body.appendChild(toast);
   setTimeout(() => {
     if (document.body.contains(toast)) {
@@ -2029,12 +2306,14 @@ if(exportBtn) exportBtn.addEventListener('click', ()=>{
       pairs: storageGet('pairs')||[], 
       entries: storageGet('entries')||[], 
       categories: storageGet('categories')||[],
+      sections: getSortedSections(),
       meta: {
         created: new Date().toISOString(),
-        version: '3.0',
+        version: '3.1',
         entryCount: (storageGet('entries')||[]).length,
         pairCount: (storageGet('pairs')||[]).length,
         categoryCount: (storageGet('categories')||[]).length,
+        sectionCount: getSortedSections().length,
         backupId: uid()
       }
     };
@@ -2065,7 +2344,8 @@ if(importFile) importFile.addEventListener('change', (e)=>{
       const currentData = {
         pairs: storageGet('pairs') || [],
         entries: storageGet('entries') || [],
-        categories: storageGet('categories') || []
+        categories: storageGet('categories') || [],
+        sections: storageGet('sections') || []
       };
       try {
         if(Array.isArray(obj.pairs)) storageSet('pairs', obj.pairs);
@@ -2074,6 +2354,10 @@ if(importFile) importFile.addEventListener('change', (e)=>{
         else storageSet('entries', []);
         if(Array.isArray(obj.categories)) storageSet('categories', obj.categories);
         else storageSet('categories', []);
+        // بک‌آپ قدیمی بدون بخش: بخش‌های فعلی حفظ می‌شوند
+        if(Array.isArray(obj.sections) && obj.sections.length > 0) storageSet('sections', obj.sections);
+        upgradeDataWithSections();
+        renderSections();
         showNotification('بک‌آپ با موفقیت بارگذاری شد','success');
         renderPairs(); 
         renderHistory(); 
@@ -2082,11 +2366,14 @@ if(importFile) importFile.addEventListener('change', (e)=>{
         message += `• ${obj.entries?.length || 0} رکورد تاریخی\n`;
         message += `• ${obj.pairs?.length || 0} جفت‌ارز\n`;
         message += `• ${obj.categories?.length || 0} دسته‌بندی\n`;
+        message += `• ${obj.sections?.length || 0} بخش محاسباتی\n`;
         alert(message);
       } catch (error) {
         storageSet('pairs', currentData.pairs);
         storageSet('entries', currentData.entries);
         storageSet('categories', currentData.categories);
+        storageSet('sections', currentData.sections);
+        renderSections();
         throw error;
       }
     } catch(err) { 
@@ -2331,6 +2618,7 @@ function renderMultiDateHistory(pairFilter = null, dates = []) {
   if(historyList) historyList.innerHTML = '';
   let filtered = entries;
   if(pairFilter) filtered = filtered.filter(e => e.pairId === pairFilter);
+  if(multiDateSectionFilter.value) filtered = filtered.filter(e => getEntrySectionId(e) === multiDateSectionFilter.value);
   const dateFiltered = filtered.filter(e => {
     const entryDate = localDateKey(e.dateISO);
     return dates.includes(entryDate);
@@ -2382,6 +2670,7 @@ function renderMultiDateHistory(pairFilter = null, dates = []) {
       wrapper.innerHTML = `
         <div class="flex items-center justify-between">
           <div class="text-xs muted">${e.dateDisplay}</div>
+          <span class="section-badge">${escapeHtml(getSectionName(e))}</span>
         </div>
         <div class="flex gap-2 flex-wrap justify-center">
           ${e.outputsDisplay.map(it => 
@@ -2401,6 +2690,7 @@ function renderMultiDateHistory(pairFilter = null, dates = []) {
       viewBtn.textContent = 'جزئیات'; 
       viewBtn.addEventListener('click', ()=> showDetail(e.id));
       bottom.appendChild(viewBtn);
+      wrapper.appendChild(bottom);
       groupWrapper.appendChild(wrapper);
     });
     historyList.appendChild(groupWrapper);
@@ -2455,6 +2745,10 @@ function showSystemStats() {
       <div class="stat-item">
         <div class="text-xs muted">دسته‌بندی‌ها</div>
         <div class="font-bold text-lg text-purple-400">${categories.length}</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-xs muted">بخش‌های محاسباتی</div>
+        <div class="font-bold text-lg text-cyan-400">${getSortedSections().length}</div>
       </div>
     </div>
     <div class="bg-white/5 p-3 rounded mt-4">
@@ -2530,7 +2824,8 @@ function createBackup() {
     pairs: pairs, 
     entries: entries, 
     categories: categories,
-    meta: { created: new Date().toISOString(), version: '3.0', backupId: uid() }
+    sections: getSortedSections(),
+    meta: { created: new Date().toISOString(), version: '3.1', backupId: uid() }
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json;charset=utf-8'});
   const url = URL.createObjectURL(blob); 
@@ -2575,14 +2870,6 @@ window.addEventListener('keydown', function(event) {
   }
 });
 // ---------- شروع اولیه ----------
-if((storageGet('pairs')||[]).length === 0){ 
-  storageSet('pairs', [
-    {id:uid(), name:'EURUSD', categoryId: 'forex', sortOrder: 0},
-    {id:uid(), name:'GBPUSD', categoryId: 'forex', sortOrder: 1},
-    {id:uid(), name:'BTCUSD', categoryId: 'crypto', sortOrder: 2},
-    {id:uid(), name:'ETHUSD', categoryId: 'crypto', sortOrder: 3}
-  ]); 
-}
 window.addEventListener('load', () => {
   const today = localDateKey(new Date().toISOString());
   if(historyDate) historyDate.value = today;
@@ -2598,7 +2885,16 @@ async function initApp() {
     await openDB();
     await loadAllData();
     ensureDefaults();
+    // نصب تازه: دسته‌بندی‌های پیش‌فرض ساخته شوند تا جفت‌ارزهای اولیه دیده شوند
+    if(!storageGet('pairs').length && !storageGet('categories').length){
+      storageSet('categories', [
+        {id: 'forex', name: 'فارکس'},
+        {id: 'crypto', name: 'ارز دیجیتال'}
+      ]);
+    }
     upgradePairsWithSortOrder();
+    upgradeDataWithSections();
+    renderSections();
     if((storageGet('pairs')||[]).length === 0){ 
       storageSet('pairs', [
         {id:uid(), name:'EURUSD', categoryId: 'forex', sortOrder: 0},
