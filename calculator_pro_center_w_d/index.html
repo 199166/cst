@@ -14,17 +14,22 @@
       --input-bg:#475569;
       --text-light:#f1f5f9;
     }
+    *{
+      box-sizing: border-box;
+    }
     body{
       font-family: 'Vazirmatn', sans-serif; 
       background:var(--bg); 
       color:var(--text-light); 
       min-height:100vh; 
-      padding:20px;
+      width: 100%;
+      margin: 0;
+      padding: 8px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
     input, button, select, textarea { font-family: 'Vazirmatn', sans-serif; }
-    .card{ background:var(--card); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:12px; }
+    .card{ background:var(--card); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:12px; width:100%; }
     .section-header{
       display:flex; align-items:center; justify-content:space-between; gap:8px; 
       cursor:pointer; padding:.5rem; border-radius:8px; background:var(--input-bg); 
@@ -137,6 +142,7 @@
     #toggle_history_btn.closed { background: #475569 !important; border-color: #64748b !important; }
 
     @media only screen and (max-width: 768px) {
+      body { padding: 6px; }
       .small-btn { min-height: 44px; padding: 0.75rem 1rem; font-size: 0.95rem; border-width: 2px; }
       input[type="text"], input[type="date"], input[type="number"], select, textarea { font-size: 16px; }
       #categories_container .small-btn { padding: 0.15rem 0.3rem !important; font-size: 0.75rem !important; min-height: 28px !important; }
@@ -148,7 +154,7 @@
 </style>
 </head>
 <body>
-  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-4">
+  <div class="w-full grid grid-cols-1 lg:grid-cols-3 gap-3">
 
     <aside class="card">
       <div id="hdr_pairs" class="section-header">
