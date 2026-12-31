@@ -151,6 +151,27 @@
       #categories_container .flex-1 { order: 1; width: 100%; }
       .stats-grid { grid-template-columns: 1fr; gap: 6px; }
     }
+    .signature {
+  color: white;
+  text-align: center;
+  padding: 16px;
+  font-family: 'Vazirmatn', sans-serif;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 14px;
+  font-weight: 500;
+  margin: 30px auto;
+  width: fit-content;
+}
+
+  @media (max-width: 768px) {
+  .signature {
+    font-size: 12px;
+  }
+}
+    @media only screen and (max-width: 768px) { .signature { font-size: 0.85rem; padding: 15px; } }
+    @media only screen and (max-width: 480px) { .signature { font-size: 0.8rem; padding: 13px; } }
 </style>
 </head>
 <body>
@@ -240,7 +261,11 @@
           <div class="flex items-center gap-2 mb-2">
             <label class="muted flex-1">جفت‌ارز</label>
           </div>
-          <select id="pair_select"></select>
+          <div class="flex gap-2 items-center">
+            <select id="pair_select" class="flex-1"></select>
+            <button id="pair_prev_btn" type="button" class="small-btn" title="جفت‌ارز قبلی">▲</button>
+            <button id="pair_next_btn" type="button" class="small-btn" title="جفت‌ارز بعدی">▼</button>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3 mb-3">
@@ -855,9 +880,33 @@
       renderPairs();
     }
 
+    // انتخاب دقیقاً یک گزینه قبلی یا بعدی
+    function stepSelect(select, step){
+      const next = select.selectedIndex + step;
+      if(next < 0 || next >= select.options.length) return;
+      select.selectedIndex = next;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    function movePair(id, step){
+      const pairs = sortPairsByOrder(storageGet('pairs') || []);
+      const from = pairs.findIndex(p => p.id === id);
+      if(from < 0) return;
+      const category = pairs[from].categoryId || null;
+      let to = from + step;
+      while(pairs[to] && (pairs[to].categoryId || null) !== category) to += step;
+      if(!pairs[to]) return;
+      [pairs[from], pairs[to]] = [pairs[to], pairs[from]];
+      pairs.forEach((p, k) => { p.sortOrder = k; });
+      storageSet('pairs', pairs);
+      renderPairs();
+    }
+
     function renderPairs(){
       const pairs = storageGet('pairs') || [];
       const sortedPairs = sortPairsByOrder(pairs);
+      const selects = [pairSelect, historyPairFilter, multiDatePairFilter].filter(Boolean);
+      const previous = selects.map(el => el.value);
       if(pairSelect) pairSelect.innerHTML = '';
       if(historyPairFilter) historyPairFilter.innerHTML = '<option value="">همه جفت‌ارزها</option>';
       if(multiDatePairFilter) multiDatePairFilter.innerHTML = '<option value="">همه جفت‌ارزها</option>';
@@ -869,6 +918,7 @@
       if(sortedPairs.length === 0 && pairSelect){
         const opt = document.createElement('option'); opt.value = ''; opt.textContent = 'ابتدا یک جفت‌ارز اضافه کنید'; pairSelect.appendChild(opt);
       }
+      selects.forEach((el, k) => { if(sortedPairs.some(p => p.id === previous[k])) el.value = previous[k]; });
       renderCategories();
     }
 
@@ -900,6 +950,9 @@
       }
       
       if(categoriesContainer){
+        const scrollTop = categoriesContainer.scrollTop;
+        const collapsed = Array.from(categoriesContainer.querySelectorAll('.category-content.hidden'))
+          .map(el => el.parentElement.dataset.category);
         categoriesContainer.innerHTML = '';
         const uncategorizedPairs = sortedPairs.filter(p => !p.categoryId);
         if(uncategorizedPairs.length > 0) renderCategorySection(null, 'بدون دسته‌بندی', uncategorizedPairs);
@@ -907,12 +960,17 @@
           const categoryPairs = sortedPairs.filter(p => p.categoryId === category.id);
           if(categoryPairs.length > 0) renderCategorySection(category.id, category.name, categoryPairs);
         });
+        Array.from(categoriesContainer.children).forEach(sec => {
+          if(collapsed.includes(sec.dataset.category)) sec.querySelector('.category-content').classList.add('hidden');
+        });
+        categoriesContainer.scrollTop = scrollTop;
       }
     }
 
     function renderCategorySection(categoryId, categoryName, pairs){
       const section = document.createElement('div');
       section.className = 'category-section';
+      section.dataset.category = categoryId || '';
       section.innerHTML = `
         <div class="category-header flex justify-between items-center">
           <div class="font-semibold text-sm">${categoryName} (${pairs.length})</div>
@@ -1659,6 +1717,19 @@
     if(addCategoryBtn) addCategoryBtn.addEventListener('click', () => { addCategory(newCategoryName ? newCategoryName.value : ''); if(newCategoryName) newCategoryName.value = ''; });
     if(deleteCategoryBtn) deleteCategoryBtn.addEventListener('click', deleteCategory);
 
+    // کلید فلش بالا/پایین: دقیقاً یک گزینه
+    [pairSelect, historyPairFilter, multiDatePairFilter].forEach(select => {
+      if(!select) return;
+      select.addEventListener('keydown', e => {
+        if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        if(e.altKey || e.ctrlKey || e.metaKey) return;
+        e.preventDefault();
+        stepSelect(select, e.key === 'ArrowDown' ? 1 : -1);
+      });
+    });
+    $('pair_prev_btn').addEventListener('click', () => stepSelect(pairSelect, -1));
+    $('pair_next_btn').addEventListener('click', () => stepSelect(pairSelect, 1));
+
     // رویدادهای داخل categoriesContainer
     if(categoriesContainer){
       categoriesContainer.addEventListener('click', (e)=>{
@@ -1678,25 +1749,8 @@
             if(newName && newName.trim()){ pairs[idx].name = newName.trim(); storageSet('pairs', pairs); renderPairs(); }
           }
         }
-        if(action === 'up' || action === 'down') {
-          const clickedPair = pairs.find(p => p.id === id);
-          if(!clickedPair) return;
-          const categoryPairs = sortPairsByOrder(pairs.filter(p => p.categoryId === clickedPair.categoryId));
-          const catIdx = categoryPairs.findIndex(p => p.id === id);
-          if(catIdx === -1) return;
-          if(action === 'up' && catIdx > 0) {
-            const targetPair = categoryPairs[catIdx - 1];
-            const tempOrder = clickedPair.sortOrder;
-            clickedPair.sortOrder = targetPair.sortOrder; targetPair.sortOrder = tempOrder;
-            storageSet('pairs', pairs); renderPairs();
-          }
-          if(action === 'down' && catIdx < categoryPairs.length - 1) {
-            const targetPair = categoryPairs[catIdx + 1];
-            const tempOrder = clickedPair.sortOrder;
-            clickedPair.sortOrder = targetPair.sortOrder; targetPair.sortOrder = tempOrder;
-            storageSet('pairs', pairs); renderPairs();
-          }
-        }
+        if(action === 'up') movePair(id, -1);
+        if(action === 'down') movePair(id, 1);
       });
       
       categoriesContainer.addEventListener('change', (e) => {
@@ -1784,5 +1838,10 @@
       } catch(e) { console.error('Init error:', e); }
     })();
   </script>
+<div class="signature">
+    طراحی و ساخت توسط ❤️ سعید شیخ احمد صفاری
+</div>
+  <BR>
+    <BR>
 </body>
 </html>
