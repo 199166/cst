@@ -409,7 +409,11 @@
             <label class="muted flex-1">جفت‌ارز</label>
             <button id="micro_toggle" class="micro-btn" title="شروع/توقف ورود صوتی">🎙 فعال کردن صوت</button>
           </div>
-          <select id="pair_select" autocomplete="off"></select>
+          <div class="flex gap-2 items-center">
+            <select id="pair_select" autocomplete="off" class="flex-1"></select>
+            <button id="pair_prev_btn" type="button" class="small-btn" title="جفت‌ارز قبلی">▲</button>
+            <button id="pair_next_btn" type="button" class="small-btn" title="جفت‌ارز بعدی">▼</button>
+          </div>
         </div>
 
         <div class="mb-3 p-3 rounded bg-[var(--input-bg)] border border-white/10">
@@ -1090,6 +1094,8 @@ function upgradePairsWithSortOrder() {
 function renderPairs() {
   const pairs = storageGet('pairs') || [];
   const sortedPairs = sortPairsByOrder(pairs);
+  const selects = [pairSelect, historyPairFilter, multiDatePairFilter].filter(Boolean);
+  const previous = selects.map(el => el.value);
   if (pairSelect) { pairSelect.innerHTML = ''; pairSelect.setAttribute('autocomplete', 'off'); }
   if (historyPairFilter) { historyPairFilter.innerHTML = '<option value="">همه جفت‌ارزها</option>'; historyPairFilter.setAttribute('autocomplete', 'off'); }
   if (multiDatePairFilter) { multiDatePairFilter.innerHTML = '<option value="">همه جفت‌ارزها</option>'; multiDatePairFilter.setAttribute('autocomplete', 'off'); }
@@ -1101,6 +1107,7 @@ function renderPairs() {
   if (sortedPairs.length === 0 && pairSelect) {
     const o = document.createElement('option'); o.value = ''; o.textContent = 'ابتدا یک جفت‌ارز اضافه کنید'; pairSelect.appendChild(o);
   }
+  selects.forEach((el, k) => { if (sortedPairs.some(p => p.id === previous[k])) el.value = previous[k]; });
   renderCategories();
 }
 
@@ -1113,15 +1120,27 @@ function addPair(name) {
   renderPairs();
 }
 
-function swapPairs(i, j) {
-  const pairs = storageGet('pairs') || [];
-  if (!pairs[i] || !pairs[j]) return;
-  const oi = pairs[i].sortOrder !== undefined ? pairs[i].sortOrder : i;
-  const oj = pairs[j].sortOrder !== undefined ? pairs[j].sortOrder : j;
-  pairs[i].sortOrder = oj; pairs[j].sortOrder = oi;
-  [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+// جابه‌جایی یک پله‌ای بر اساس ترتیب روی صفحه (داخل همان دسته‌بندی)
+function movePair(id, step) {
+  const pairs = sortPairsByOrder(storageGet('pairs') || []);
+  const from = pairs.findIndex(p => p.id === id);
+  if (from < 0) return;
+  const category = pairs[from].categoryId || null;
+  let to = from + step;
+  while (pairs[to] && (pairs[to].categoryId || null) !== category) to += step;
+  if (!pairs[to]) return;
+  [pairs[from], pairs[to]] = [pairs[to], pairs[from]];
+  pairs.forEach((p, k) => { p.sortOrder = k; });
   storageSet('pairs', pairs);
   renderPairs();
+}
+
+// انتخاب دقیقاً یک گزینه قبلی یا بعدی
+function stepSelect(select, step) {
+  const next = select.selectedIndex + step;
+  if (next < 0 || next >= select.options.length) return;
+  select.selectedIndex = next;
+  select.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
 function movePairToCategory(pairId, newCategoryId) {
@@ -1160,6 +1179,9 @@ function renderCategories() {
     }
   }
   if (categoriesContainer) {
+    const scrollTop = categoriesContainer.scrollTop;
+    const collapsed = Array.from(categoriesContainer.querySelectorAll('.category-content.hidden'))
+      .map(el => el.previousElementSibling.dataset.category);
     categoriesContainer.innerHTML = '';
     const uncategorizedPairs = sortedPairs.filter(p => !p.categoryId);
     if (uncategorizedPairs.length > 0) renderCategorySection(null, 'بدون دسته‌بندی', uncategorizedPairs);
@@ -1167,6 +1189,10 @@ function renderCategories() {
       const categoryPairs = sortedPairs.filter(p => p.categoryId === category.id);
       if (categoryPairs.length > 0) renderCategorySection(category.id, category.name, categoryPairs);
     });
+    categoriesContainer.querySelectorAll('.category-header').forEach(h => {
+      if (collapsed.includes(h.dataset.category)) h.nextElementSibling.classList.add('hidden');
+    });
+    categoriesContainer.scrollTop = scrollTop;
   }
 }
 
@@ -1250,8 +1276,8 @@ if (categoriesContainer) {
     const action = btn.dataset.action; const id = btn.dataset.id;
     const pairs = storageGet('pairs') || [];
     const idx = pairs.findIndex(p => p.id === id);
-    if (action === 'up' && idx > 0) swapPairs(idx, idx - 1);
-    if (action === 'down' && idx < pairs.length - 1) swapPairs(idx, idx + 1);
+    if (action === 'up') movePair(id, -1);
+    if (action === 'down') movePair(id, 1);
     if (action === 'delete') { if (!confirm('آیا حذف شود؟')) return; pairs.splice(idx, 1); storageSet('pairs', pairs); renderPairs(); }
     if (action === 'edit') {
       const newName = prompt('نام جدید:', pairs[idx].name);
@@ -2324,6 +2350,20 @@ async function initApp() {
 }
 
 initApp();
+
+// ---------- دکمه‌ها و کلیدهای بالا/پایین برای انتخاب جفت‌ارز ----------
+['pair_select', 'history_pair_filter', 'multi_date_pair_filter'].forEach(selectId => {
+  const select = document.getElementById(selectId);
+  if (!select) return;
+  select.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    stepSelect(select, e.key === 'ArrowDown' ? 1 : -1);
+  });
+});
+document.getElementById('pair_prev_btn').addEventListener('click', () => stepSelect(document.getElementById('pair_select'), -1));
+document.getElementById('pair_next_btn').addEventListener('click', () => stepSelect(document.getElementById('pair_select'), 1));
 </script>
 </body>
 </html>
