@@ -928,14 +928,17 @@ function addPair(name){
   renderPairs();
 }
 
-function swapPairs(i,j){
-  const pairs = storageGet('pairs')||[];
-  if(!pairs[i] || !pairs[j]) return;
-  const orderI = pairs[i].sortOrder !== undefined ? pairs[i].sortOrder : i;
-  const orderJ = pairs[j].sortOrder !== undefined ? pairs[j].sortOrder : j;
-  pairs[i].sortOrder = orderJ;
-  pairs[j].sortOrder = orderI;
-  [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+// جابه‌جایی یک پله‌ای بر اساس همان ترتیبی که روی صفحه دیده می‌شود (داخل همان دسته‌بندی)
+function movePair(id, step){
+  const pairs = sortPairsByOrder(storageGet('pairs') || []);
+  const from = pairs.findIndex(p => p.id === id);
+  if(from < 0) return;
+  const category = pairs[from].categoryId || null;
+  let to = from + step;
+  while(pairs[to] && (pairs[to].categoryId || null) !== category) to += step;
+  if(!pairs[to]) return;
+  [pairs[from], pairs[to]] = [pairs[to], pairs[from]];
+  pairs.forEach((p, k) => { p.sortOrder = k; });
   storageSet('pairs', pairs);
   renderPairs();
 }
@@ -943,6 +946,8 @@ function swapPairs(i,j){
 function renderPairs(){
   const pairs = storageGet('pairs') || [];
   const sortedPairs = sortPairsByOrder(pairs);
+  const selects = [pairSelect, historyPairFilter, multiDatePairFilter].filter(Boolean);
+  const previous = selects.map(el => el.value);
   
   if(pairSelect) pairSelect.innerHTML = '';
   if(historyPairFilter) historyPairFilter.innerHTML = '<option value="">همه جفت‌ارزها</option>';
@@ -974,6 +979,9 @@ function renderPairs(){
     opt.textContent = 'ابتدا یک جفت‌ارز اضافه کنید';
     pairSelect.appendChild(opt);
   }
+  selects.forEach((el, k) => {
+    if(sortedPairs.some(p => p.id === previous[k])) el.value = previous[k];
+  });
   renderCategories();
 }
 
@@ -1008,6 +1016,9 @@ function renderCategories(){
     }
   }
   if(categoriesContainer){
+    const scrollTop = categoriesContainer.scrollTop;
+    const collapsed = Array.from(categoriesContainer.querySelectorAll('.category-content.hidden'))
+      .map(el => el.previousElementSibling.dataset.category);
     categoriesContainer.innerHTML = '';
     const uncategorizedPairs = sortedPairs.filter(p => !p.categoryId);
     if(uncategorizedPairs.length > 0){
@@ -1019,6 +1030,10 @@ function renderCategories(){
         renderCategorySection(category.id, category.name, categoryPairs);
       }
     });
+    categoriesContainer.querySelectorAll('.category-header').forEach(h => {
+      if(collapsed.includes(h.dataset.category)) h.nextElementSibling.classList.add('hidden');
+    });
+    categoriesContainer.scrollTop = scrollTop;
   }
 }
 
@@ -2010,8 +2025,8 @@ if(categoriesContainer){
     const btn = e.target.closest('button'); if(!btn) return;
     const action = btn.dataset.action; const id = btn.dataset.id;
     const pairs = storageGet('pairs')||[]; const idx = pairs.findIndex(p => p.id === id);
-    if(action === 'up' && idx > 0) swapPairs(idx, idx-1);
-    if(action === 'down' && idx < pairs.length-1) swapPairs(idx, idx+1);
+    if(action === 'up') movePair(id, -1);
+    if(action === 'down') movePair(id, 1);
     if(action === 'delete'){ if(!confirm('آیا حذف شود؟')) return; pairs.splice(idx,1); storageSet('pairs', pairs); renderPairs(); }
     if(action === 'edit'){ const newName = prompt('نام جدید:', pairs[idx].name); if(newName && newName.trim()){ pairs[idx].name = newName.trim(); storageSet('pairs', pairs); renderPairs(); } }
   });
