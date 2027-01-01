@@ -377,6 +377,11 @@
   .hl-range-result .hl-high { color: #f0c000; }
   .hl-range-result .hl-low { color: #ef4444; }
   .hl-range-result .hl-date { color: #64748b; font-size: 0.78rem; }
+
+  /* کادر انتخاب جفت‌ارز همراه دکمه‌های قبلی/بعدی */
+  .pair-picker { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .pair-picker select { flex: 1; min-width: 0; margin: 0; }
+  .pair-picker button.pair-step { flex: 0 0 44px; width: 44px; min-width: 44px; height: 42px; padding: 0; margin: 0; }
 </style>
 </head>
 <body>
@@ -397,7 +402,11 @@
         <div class="row">
           <div class="col">
             <label>جفت انتخاب‌شده</label>
-            <select id="selectedSymbol"></select>
+            <div class="pair-picker">
+              <select id="selectedSymbol"></select>
+              <button type="button" class="pair-step" data-select="selectedSymbol" data-step="-1" title="جفت‌ارز قبلی" aria-label="جفت‌ارز قبلی">▲</button>
+              <button type="button" class="pair-step" data-select="selectedSymbol" data-step="1" title="جفت‌ارز بعدی" aria-label="جفت‌ارز بعدی">▼</button>
+            </div>
           </div>
           <div class="col">
             <label>تاریخ (اختیاری)</label>
@@ -436,7 +445,11 @@
         <div class="row">
           <div class="col">
             <label>جفت انتخاب‌شده برای تحلیل</label>
-            <select id="selectedSymbol3"></select>
+            <div class="pair-picker">
+              <select id="selectedSymbol3"></select>
+              <button type="button" class="pair-step" data-select="selectedSymbol3" data-step="-1" title="جفت‌ارز قبلی" aria-label="جفت‌ارز قبلی">▲</button>
+              <button type="button" class="pair-step" data-select="selectedSymbol3" data-step="1" title="جفت‌ارز بعدی" aria-label="جفت‌ارز بعدی">▼</button>
+            </div>
           </div>
         </div>
 
@@ -613,7 +626,11 @@
         <div class="row">
           <div class="col">
             <label>جفت‌ارز</label>
-            <select id="hlSymbol"></select>
+            <div class="pair-picker">
+              <select id="hlSymbol"></select>
+              <button type="button" class="pair-step" data-select="hlSymbol" data-step="-1" title="جفت‌ارز قبلی" aria-label="جفت‌ارز قبلی">▲</button>
+              <button type="button" class="pair-step" data-select="hlSymbol" data-step="1" title="جفت‌ارز بعدی" aria-label="جفت‌ارز بعدی">▼</button>
+            </div>
           </div>
           <div class="col">
             <label>تاریخ شروع</label>
@@ -653,7 +670,11 @@
         <div class="row">
           <div class="col">
             <label>جفت‌ارز</label>
-            <select id="hlStatSymbol"></select>
+            <div class="pair-picker">
+              <select id="hlStatSymbol"></select>
+              <button type="button" class="pair-step" data-select="hlStatSymbol" data-step="-1" title="جفت‌ارز قبلی" aria-label="جفت‌ارز قبلی">▲</button>
+              <button type="button" class="pair-step" data-select="hlStatSymbol" data-step="1" title="جفت‌ارز بعدی" aria-label="جفت‌ارز بعدی">▼</button>
+            </div>
           </div>
           <div class="col">
             <label>تاریخ شروع</label>
@@ -2611,6 +2632,27 @@ function loadSectionOpenState(sectionId) {
     return false;
   }
 }
+
+// ---------- دکمه‌ها و کلیدهای بالا/پایین برای کادرهای جفت‌ارز ----------
+// هر بار دقیقاً یک گزینه؛ در ابتدا و انتهای لیست متوقف می‌شود
+function stepPairSelect(select, step) {
+  const next = select.selectedIndex + step;
+  if (next < 0 || next >= select.options.length) return;
+  select.selectedIndex = next;
+  select.dispatchEvent(new Event('change', { bubbles: true }));
+}
+document.querySelectorAll('.pair-step').forEach(btn => {
+  btn.addEventListener('click', () => stepPairSelect(document.getElementById(btn.dataset.select), Number(btn.dataset.step)));
+});
+['selectedSymbol', 'selectedSymbol3', 'hlSymbol', 'hlStatSymbol'].forEach(id => {
+  const select = document.getElementById(id);
+  select.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    stepPairSelect(select, e.key === 'ArrowDown' ? 1 : -1);
+  });
+});
 </script>
 
 <div class="footer">
