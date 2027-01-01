@@ -99,6 +99,11 @@
       color:#fff; 
       border-color: #a16207;
     }
+    .box-purple{ 
+      background:#5b3a75; 
+      color:#fff; 
+      border-color: #7a559a;
+    }
     .num-label{ 
       font-weight:700; 
       margin-left:.45rem; 
@@ -1556,51 +1561,70 @@ function formatOutputByInputFormat(number, inputFormat) {
   return result;
 }
 
+// همیشه حداکثر ۴ فرمول رنگی می‌شود:
+//  - نزدیک‌ترین فاصله ← قهوه‌ای
+//  - اگر قهوه‌ای‌ها کمتر از ۴ فرمول بودند، نزدیک‌ترین جفتِ بعدی از فرمول‌های دیگر ← بنفش تیره
 function findClosestNumbers(numbers) {
   if (numbers.length < 2) {
-    return { pairs: [], minDistance: 0, secondPairs: [], secondDistance: null };
+    return { pairs: [], minDistance: 0, secondPairs: [], secondDistance: null, colorSecond: false };
   }
-  let minDistance = Infinity;
-  let secondDistance = Infinity;
-  const closestPairs = [];
-  const secondPairs = [];
+  // ترتیب ثابت بر اساس شماره فرمول تا نتیجه محاسبه زنده و تاریخچه یکی باشد
+  const list = numbers.slice().sort((a, b) => a.label < b.label ? -1 : a.label > b.label ? 1 : 0);
+  const all = [];
+  for (let i = 0; i < list.length; i++) {
+    for (let j = i + 1; j < list.length; j++) {
+      all.push({ pair: [list[i], list[j]], distance: Math.abs(list[i].value - list[j].value) });
+    }
+  }
+  all.sort((a, b) => a.distance - b.distance);
 
-  for (let i = 0; i < numbers.length; i++) {
-    for (let j = i + 1; j < numbers.length; j++) {
-      const distance = Math.abs(numbers[i].value - numbers[j].value);
+  const minDistance = all[0].distance;
+  const pairs = all.filter(x => x.distance === minDistance).map(x => x.pair);
+  const used = new Set();
+  pairs.forEach(pair => pair.forEach(p => used.add(p.label)));
 
-      if (distance < minDistance) {
-        secondDistance = minDistance;
-        secondPairs.length = 0;
-        Array.prototype.push.apply(secondPairs, closestPairs);
-
-        minDistance = distance;
-        closestPairs.length = 0;
-        closestPairs.push([numbers[i], numbers[j]]);
-      } else if (distance === minDistance) {
-        closestPairs.push([numbers[i], numbers[j]]);
-      } else if (distance > minDistance) {
-        if (distance < secondDistance) {
-          secondDistance = distance;
-          secondPairs.length = 0;
-          secondPairs.push([numbers[i], numbers[j]]);
-        } else if (distance === secondDistance) {
-          secondPairs.push([numbers[i], numbers[j]]);
-        }
-      }
+  if (used.size < 4) {
+    // تعداد فرمول‌های جدیدی که برای رسیدن به ۴ لازم است (۲ یا ۱)
+    const needed = Math.min(2, 4 - used.size);
+    const next = all.find(x => x.pair.filter(p => !used.has(p.label)).length === needed);
+    if (next) {
+      return { pairs, minDistance, secondPairs: [next.pair], secondDistance: next.distance, colorSecond: true };
     }
   }
 
-  if (!isFinite(secondDistance)) {
-    secondDistance = null;
-  }
+  // ۴ فرمول کامل است: فاصله بعدی فقط نوشته می‌شود و رنگی نمی‌شود
+  const other = all.find(x => x.distance > minDistance);
+  const secondDistance = other ? other.distance : null;
+  const secondPairs = other ? all.filter(x => x.distance === secondDistance).map(x => x.pair) : [];
+  return { pairs, minDistance, secondPairs, secondDistance, colorSecond: false };
+}
 
-  return { 
-    pairs: closestPairs, 
-    minDistance, 
-    secondPairs, 
-    secondDistance 
-  };
+function nearColorClass(label, near) {
+  const has = pairs => pairs.some(pair => pair.some(p => p.label === label));
+  if (has(near.pairs)) return 'box-yellow';
+  if (near.colorSecond && has(near.secondPairs)) return 'box-purple';
+  return null;
+}
+
+// رنگ‌ها هنگام نمایش دوباره محاسبه می‌شوند، پس رکوردهای قدیمی و بک‌آپ‌ها هم اصلاح می‌شوند
+function applyNearColors(entry) {
+  if (!Array.isArray(entry.outputsDisplay)) return;
+  const numbers = entry.outputsDisplay
+    .map(it => ({ label: it.label, value: it.raw }))
+    .filter(x => typeof x.value === 'number' && !isNaN(x.value));
+  if (numbers.length < 2) return;
+  const near = findClosestNumbers(numbers);
+  entry.closestInfo = Object.assign({}, entry.closestInfo, {
+    closestPairs: near.pairs,
+    minDistance: near.minDistance,
+    secondPairs: near.secondPairs,
+    secondDistance: near.secondDistance
+  });
+  entry.outputsDisplay.forEach(it => {
+    const suffix = it.suffix || '';
+    const base = suffix.includes('↓') ? 'box-red' : (suffix.includes('↑') ? 'box-green' : 'box-gray');
+    it.color = nearColorClass(it.label, near) || base;
+  });
 }
 
 upgradeClosestInfoForAllEntries();
@@ -1837,7 +1861,7 @@ function decideColor(v, currentLow, currentHigh){
   return 'box-gray'; 
 }
 
-function buildDisplayOutputs(outputs, currentLow, currentHigh, inputFormat, closestPairs = []) {
+function buildDisplayOutputs(outputs, currentLow, currentHigh, inputFormat, near) {
   const results = [];
   if (!isNaN(outputs[0])) results.push({ label: "فرمول ۱ (سقف)", value: outputs[0] });
   if (!isNaN(outputs[1])) results.push({ label: "فرمول ۲ (سقف)", value: outputs[1] });
@@ -1850,9 +1874,6 @@ function buildDisplayOutputs(outputs, currentLow, currentHigh, inputFormat, clos
   results.sort((a, b) => a.value - b.value);
   return results.map((result, index) => {
     const color = decideColor(result.value, currentLow, currentHigh);
-    const isClosest = closestPairs.some(pair => 
-      pair.some(p => p.label === result.label && p.value === result.value)
-    );
     const displayVal = formatOutputByInputFormat(result.value, inputFormat);
     const suffix = (result.value < currentLow ? ' ↓ زیر کف فعلی' : (result.value > currentHigh ? ' ↑ بالای سقف فعلی' : ''));
     return { 
@@ -1860,7 +1881,7 @@ function buildDisplayOutputs(outputs, currentLow, currentHigh, inputFormat, clos
       label: result.label,
       raw: result.value, 
       display: displayVal, 
-      color: isClosest ? 'box-yellow' : color, 
+      color: nearColorClass(result.label, near) || color, 
       suffix: suffix 
     };
   });
@@ -1970,9 +1991,10 @@ if(calculateButton) calculateButton.addEventListener('click', ()=>{
     if (!isNaN(outputs[6])) resultsForClosest.push({ label: "فرمول ۷ (کف روزانه)", value: outputs[6] });
     if (!isNaN(outputs[7])) resultsForClosest.push({ label: "فرمول ۸ (کف روزانه)", value: outputs[7] });
 
-    const { pairs: closestPairs, minDistance, secondPairs, secondDistance } = findClosestNumbers(resultsForClosest);
+    const near = findClosestNumbers(resultsForClosest);
+    const { pairs: closestPairs, minDistance, secondPairs, secondDistance } = near;
 
-    const displays = buildDisplayOutputs(outputs, currentLow, currentHigh, parsedY1.format, closestPairs);
+    const displays = buildDisplayOutputs(outputs, currentLow, currentHigh, parsedY1.format, near);
     renderResultsDisplay(displays);
     renderClosestInfo(closestPairs, minDistance, parsedY1.format, secondPairs, secondDistance);
 
@@ -2092,6 +2114,7 @@ function renderHistory(){
     return; 
   }
   safeForEach(filtered, e=>{
+    applyNearColors(e);
     const pair = (storageGet('pairs')||[]).find(p=>p.id===e.pairId);
     const pairName = pair?.name || '—';
     const category = pair ? (storageGet('categories')||[]).find(c=>c.id===pair.categoryId) : null;
@@ -2164,6 +2187,7 @@ function showDetail(entryId){
   const entries = storageGet('entries')||[]; 
   const e = entries.find(x=>x.id===entryId); 
   if(!e) return;
+  applyNearColors(e);
   const pair = (storageGet('pairs')||[]).find(p=>p.id===e.pairId);
   const pairName = pair?.name || '—';
   const category = pair ? (storageGet('categories')||[]).find(c=>c.id===pair.categoryId) : null;
@@ -2677,6 +2701,7 @@ function renderMultiDateHistory(pairFilter = null, dates = []) {
       </div>
     `;
     pairEntries.forEach(e => {
+      applyNearColors(e);
       const wrapper = document.createElement('div'); 
       wrapper.className = 'history-entry-compact flex flex-col gap-3 hover:border-white/20 transition-colors mt-2';
       let closestHTML = '';
