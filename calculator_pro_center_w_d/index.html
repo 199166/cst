@@ -347,18 +347,26 @@
             <div id="single_date_section">
               <div class="mb-2 grid grid-cols-2 gap-2">
                 <input id="history_date" type="date"/>
-                <select id="history_pair_filter">
+                <div class="flex gap-2 items-center" style="grid-column:1/-1">
+<select class="flex-1" id="history_pair_filter" style="min-width:0">
                   <option value="">همه جفت‌ارزها</option>
                 </select>
+<button id="history_pair_prev_btn" type="button" class="small-btn" title="جفت‌ارز قبلی" aria-label="جفت‌ارز قبلی">▲</button>
+<button id="history_pair_next_btn" type="button" class="small-btn" title="جفت‌ارز بعدی" aria-label="جفت‌ارز بعدی">▼</button>
+</div>
               </div>
             </div>
             
             <div id="multi_date_section" class="hidden">
               <div class="mb-3">
                 <div class="flex items-center gap-2 mb-2">
-                  <select id="multi_date_pair_filter" class="flex-1">
+                  <div class="flex gap-2 items-center">
+<select id="multi_date_pair_filter" class="flex-1" style="min-width:0">
                     <option value="">همه جفت‌ارزها</option>
                   </select>
+<button id="multi_pair_prev_btn" type="button" class="small-btn" title="جفت‌ارز قبلی" aria-label="جفت‌ارز قبلی">▲</button>
+<button id="multi_pair_next_btn" type="button" class="small-btn" title="جفت‌ارز بعدی" aria-label="جفت‌ارز بعدی">▼</button>
+</div>
                 </div>
                 <div id="date_ranges_container" class="space-y-2"></div>
                 <div class="flex gap-2 mt-3">
@@ -1729,6 +1737,10 @@
     });
     $('pair_prev_btn').addEventListener('click', () => stepSelect(pairSelect, -1));
     $('pair_next_btn').addEventListener('click', () => stepSelect(pairSelect, 1));
+    $('history_pair_prev_btn').addEventListener('click', () => stepSelect(historyPairFilter, -1));
+    $('history_pair_next_btn').addEventListener('click', () => stepSelect(historyPairFilter, 1));
+    $('multi_pair_prev_btn').addEventListener('click', () => stepSelect(multiDatePairFilter, -1));
+    $('multi_pair_next_btn').addEventListener('click', () => stepSelect(multiDatePairFilter, 1));
 
     // رویدادهای داخل categoriesContainer
     if(categoriesContainer){
