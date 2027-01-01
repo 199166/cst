@@ -523,7 +523,11 @@
             <label class="muted flex-1">جفت‌ارز</label>
             <button id="micro_toggle" class="micro-btn" title="شروع/توقف ورود صوتی">🎙 فعال کردن صوت</button>
           </div>
-          <select id="pair_select"></select>
+          <div class="flex gap-2 items-center">
+            <select id="pair_select" class="flex-1" style="min-width:0"></select>
+            <button id="pair_prev_btn" type="button" class="small-btn bg-slate-600 hover:bg-slate-700" title="جفت‌ارز قبلی" aria-label="جفت‌ارز قبلی">▲</button>
+            <button id="pair_next_btn" type="button" class="small-btn bg-slate-600 hover:bg-slate-700" title="جفت‌ارز بعدی" aria-label="جفت‌ارز بعدی">▼</button>
+          </div>
         </div>
         <div class="mb-3 p-3 rounded bg-[var(--input-bg)] border border-white/10">
           <div class="flex items-center justify-between mb-2">
@@ -2928,6 +2932,26 @@ async function initApp() {
   }
 }
 initApp();
+
+/* ===== دکمه‌ها و کلیدهای بالا/پایین برای انتخاب جفت‌ارز ===== */
+(function(){
+  const select = document.getElementById('pair_select');
+  // هر بار دقیقاً یک گزینه؛ در ابتدا و انتهای لیست متوقف می‌شود
+  function step(direction){
+    const next = select.selectedIndex + direction;
+    if(next < 0 || next >= select.options.length) return;
+    select.selectedIndex = next;
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  document.getElementById('pair_prev_btn').addEventListener('click', () => step(-1));
+  document.getElementById('pair_next_btn').addEventListener('click', () => step(1));
+  select.addEventListener('keydown', e => {
+    if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if(e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    step(e.key === 'ArrowDown' ? 1 : -1);
+  });
+})();
 </script>
 <div class="signature">
     طراحی و ساخت توسط ❤️ سعید شیخ احمد صفاری
