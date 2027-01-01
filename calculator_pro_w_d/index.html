@@ -632,9 +632,13 @@
             <div id="single_date_section">
               <div class="mb-2 grid grid-cols-2 gap-2">
                 <input id="history_date" type="date"/>
-                <select id="history_pair_filter">
+                <div class="flex gap-2 items-center" style="grid-column:1/-1">
+<select class="flex-1" id="history_pair_filter" style="min-width:0">
                   <option value="">همه جفت‌ارزها</option>
                 </select>
+<button id="history_pair_prev_btn" type="button" class="small-btn bg-slate-600 hover:bg-slate-700" title="جفت‌ارز قبلی" aria-label="جفت‌ارز قبلی">▲</button>
+<button id="history_pair_next_btn" type="button" class="small-btn bg-slate-600 hover:bg-slate-700" title="جفت‌ارز بعدی" aria-label="جفت‌ارز بعدی">▼</button>
+</div>
               </div>
               <div class="mb-2">
                 <select id="history_section_filter" autocomplete="off">
@@ -645,9 +649,13 @@
             <div id="multi_date_section" class="hidden">
               <div class="mb-3">
                 <div class="flex items-center gap-2 mb-2">
-                  <select id="multi_date_pair_filter" class="flex-1">
+                  <div class="flex gap-2 items-center">
+<select id="multi_date_pair_filter" class="flex-1" style="min-width:0">
                     <option value="">همه جفت‌ارزها</option>
                   </select>
+<button id="multi_pair_prev_btn" type="button" class="small-btn bg-slate-600 hover:bg-slate-700" title="جفت‌ارز قبلی" aria-label="جفت‌ارز قبلی">▲</button>
+<button id="multi_pair_next_btn" type="button" class="small-btn bg-slate-600 hover:bg-slate-700" title="جفت‌ارز بعدی" aria-label="جفت‌ارز بعدی">▼</button>
+</div>
                 </div>
                 <div class="mb-2">
                   <select id="multi_date_section_filter" autocomplete="off">
@@ -2933,9 +2941,13 @@ async function initApp() {
 }
 initApp();
 
-/* ===== دکمه‌ها و کلیدهای بالا/پایین برای انتخاب جفت‌ارز ===== */
-(function(){
-  const select = document.getElementById('pair_select');
+/* ===== دکمه‌ها و کلیدهای بالا/پایین برای همه کادرهای انتخاب جفت‌ارز ===== */
+[
+  ['pair_select', 'pair'],
+  ['history_pair_filter', 'history_pair'],
+  ['multi_date_pair_filter', 'multi_pair']
+].forEach(([selectId, prefix]) => {
+  const select = document.getElementById(selectId);
   // هر بار دقیقاً یک گزینه؛ در ابتدا و انتهای لیست متوقف می‌شود
   function step(direction){
     const next = select.selectedIndex + direction;
@@ -2943,15 +2955,15 @@ initApp();
     select.selectedIndex = next;
     select.dispatchEvent(new Event('change', { bubbles: true }));
   }
-  document.getElementById('pair_prev_btn').addEventListener('click', () => step(-1));
-  document.getElementById('pair_next_btn').addEventListener('click', () => step(1));
+  document.getElementById(prefix + '_prev_btn').addEventListener('click', () => step(-1));
+  document.getElementById(prefix + '_next_btn').addEventListener('click', () => step(1));
   select.addEventListener('keydown', e => {
     if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     if(e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     step(e.key === 'ArrowDown' ? 1 : -1);
   });
-})();
+});
 </script>
 <div class="signature">
     طراحی و ساخت توسط ❤️ سعید شیخ احمد صفاری
