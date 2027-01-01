@@ -514,9 +514,13 @@
             <div id="single_date_section">
               <div class="mb-2 grid grid-cols-2 gap-2">
                 <input id="history_date" type="date"/>
-                <select id="history_pair_filter" autocomplete="off">
+                <div class="flex gap-2 items-center" style="grid-column:1/-1">
+<select class="flex-1" id="history_pair_filter" autocomplete="off" style="min-width:0">
                   <option value="">همه جفت‌ارزها</option>
                 </select>
+<button id="history_pair_prev_btn" type="button" class="small-btn" title="جفت‌ارز قبلی" aria-label="جفت‌ارز قبلی">▲</button>
+<button id="history_pair_next_btn" type="button" class="small-btn" title="جفت‌ارز بعدی" aria-label="جفت‌ارز بعدی">▼</button>
+</div>
               </div>
               <div class="mb-2">
                 <select id="history_section_filter" autocomplete="off">
@@ -527,9 +531,13 @@
             <div id="multi_date_section" class="hidden">
               <div class="mb-3">
                 <div class="flex items-center gap-2 mb-2">
-                  <select id="multi_date_pair_filter" autocomplete="off" class="flex-1">
+                  <div class="flex gap-2 items-center">
+<select id="multi_date_pair_filter" autocomplete="off" class="flex-1" style="min-width:0">
                     <option value="">همه جفت‌ارزها</option>
                   </select>
+<button id="multi_pair_prev_btn" type="button" class="small-btn" title="جفت‌ارز قبلی" aria-label="جفت‌ارز قبلی">▲</button>
+<button id="multi_pair_next_btn" type="button" class="small-btn" title="جفت‌ارز بعدی" aria-label="جفت‌ارز بعدی">▼</button>
+</div>
                 </div>
                 <div id="date_ranges_container" class="space-y-2"></div>
                 <div class="flex gap-2 mt-3">
@@ -2364,6 +2372,11 @@ initApp();
 });
 document.getElementById('pair_prev_btn').addEventListener('click', () => stepSelect(document.getElementById('pair_select'), -1));
 document.getElementById('pair_next_btn').addEventListener('click', () => stepSelect(document.getElementById('pair_select'), 1));
+['history_pair', 'multi_pair'].forEach(prefix => {
+  const select = document.getElementById(prefix === 'history_pair' ? 'history_pair_filter' : 'multi_date_pair_filter');
+  document.getElementById(prefix + '_prev_btn').addEventListener('click', () => stepSelect(select, -1));
+  document.getElementById(prefix + '_next_btn').addEventListener('click', () => stepSelect(select, 1));
+});
 </script>
 </body>
 </html>
